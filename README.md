@@ -18,23 +18,17 @@
 
 <picture><source media="(prefers-color-scheme: light)" srcset="./assets/title-work-light.svg"><img src="./assets/title-work.svg" width="100%" alt="03 Selected work — Products, not tutorials."/></picture>
 
+<a href="https://chatverce.com"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-big-1-light.svg"><img src="./assets/project-big-1.svg" width="100%" alt="Chatverce Platform: production CRM and automation platform at Siharilabs. Real-time WebSocket data, WhatsApp Business API and React Query." /></picture></a>
+
+<a href="https://acadma.com"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-big-2-light.svg"><img src="./assets/project-big-2.svg" width="100%" alt="Acadma: production LMS with video streaming, payments and JWT/OTP auth on Next.js, Node, Express, Prisma and PostgreSQL." /></picture></a>
+
+<a href="https://intellix-ai-orcin.vercel.app/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-big-3-light.svg"><img src="./assets/project-big-3.svg" width="100%" alt="Intellix-AI: real-time AI chat with Socket.io, Redis caching and OAuth email notifications." /></picture></a>
+
+<a href="https://ak-atelier-topaz.vercel.app/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-big-4-light.svg"><img src="./assets/project-big-4.svg" width="100%" alt="AK Atelier: creative dev studio with GSAP, Lenis scroll physics and Three.js 3D." /></picture></a>
+
 <table>
-  <tr>
-    <td width="50%"><a href="https://chatverce.com"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-1-light.svg"><img src="./assets/project-1.svg" width="100%" alt="Chatverce Platform: production CRM and automation platform at Siharilabs. Next.js, TypeScript, React Query, WhatsApp API."/></picture></a></td>
-    <td width="50%"><a href="https://acadma.com"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-2-light.svg"><img src="./assets/project-2.svg" width="100%" alt="Acadma: production LMS with course management, video streaming and payments. Next.js, Node.js, Prisma, PostgreSQL."/></picture></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://siharilabs.com"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-3-light.svg"><img src="./assets/project-3.svg" width="100%" alt="SihariLabs Studio website with GSAP interactions. Next.js, GSAP, Tailwind, TypeScript."/></picture></a></td>
-    <td width="50%"><a href="https://ak-atelier-topaz.vercel.app/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-4-light.svg"><img src="./assets/project-4.svg" width="100%" alt="AK Atelier: creative dev studio with GSAP, Lenis and Three.js."/></picture></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://intellix-ai-orcin.vercel.app/"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-5-light.svg"><img src="./assets/project-5.svg" width="100%" alt="Intellix-AI: real-time AI chat with Socket.io, MongoDB and Redis."/></picture></a></td>
-    <td width="50%"><a href="https://foodii-app.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-6-light.svg"><img src="./assets/project-6.svg" width="100%" alt="Foodii: full-stack food delivery app. Next.js, Node.js, MongoDB, Tailwind."/></picture></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://k72-clone.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-7-light.svg"><img src="./assets/project-7.svg" width="100%" alt="K72 website clone with advanced GSAP animations. React, GSAP, Tailwind."/></picture></a></td>
-    <td width="50%"><a href="https://portfolio-chi-navy-36.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-more-light.svg"><img src="./assets/project-more.svg" width="100%" alt="See the full case studies on the portfolio."/></picture></a></td>
-  </tr>
+  <tr><td width="50%"><a href="https://siharilabs.com"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-small-1-light.svg"><img src="./assets/project-small-1.svg" width="100%" alt="SihariLabs Studio website with GSAP interactions." /></picture></a></td><td width="50%"><a href="https://foodii-app.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-small-2-light.svg"><img src="./assets/project-small-2.svg" width="100%" alt="Foodii: full-stack food delivery app." /></picture></a></td></tr>
+  <tr><td width="50%"><a href="https://k72-clone.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-small-3-light.svg"><img src="./assets/project-small-3.svg" width="100%" alt="K72 website clone with advanced GSAP animations." /></picture></a></td><td width="50%"><a href="https://portfolio-chi-navy-36.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/project-small-4-light.svg"><img src="./assets/project-small-4.svg" width="100%" alt="See the full case studies on the portfolio." /></picture></a></td></tr>
 </table>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="./assets/title-toolkit-light.svg"><img src="./assets/title-toolkit.svg" width="100%" alt="04 Toolkit — The tools I reach for."/></picture>

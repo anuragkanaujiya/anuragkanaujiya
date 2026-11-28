@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 232" width="590" height="232" role="img" aria-labelledby="project-more-t">
-  <title id="project-more-t">project-more</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 232" width="590" height="232" role="img" aria-labelledby="project-small-4-t">
+  <title id="project-small-4-t">project-small-4</title>
   <defs>
-    <linearGradient id="project-more-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8FAFC"/></linearGradient>
-    <radialGradient id="project-more-glow" cx="90%" cy="0%" r="75%"><stop offset="0" stop-color="#0070F3" stop-opacity="0.1"/><stop offset="1" stop-color="#0070F3" stop-opacity="0"/></radialGradient>
-    <radialGradient id="project-more-glow2" cx="4%" cy="105%" r="50%"><stop offset="0" stop-color="#0891B2" stop-opacity="0.07"/><stop offset="1" stop-color="#0891B2" stop-opacity="0"/></radialGradient>
-    <linearGradient id="project-more-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#0070F3"/></linearGradient>
+    <linearGradient id="project-small-4-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8FAFC"/></linearGradient>
+    <radialGradient id="project-small-4-glow" cx="90%" cy="0%" r="75%"><stop offset="0" stop-color="#0070F3" stop-opacity="0.1"/><stop offset="1" stop-color="#0070F3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="project-small-4-glow2" cx="4%" cy="105%" r="50%"><stop offset="0" stop-color="#0891B2" stop-opacity="0.07"/><stop offset="1" stop-color="#0891B2" stop-opacity="0"/></radialGradient>
+    <linearGradient id="project-small-4-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#0070F3"/></linearGradient>
   </defs>
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
@@ -29,14 +29,14 @@
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw, .ring { stroke-dashoffset: 0; } .write { stroke-dashoffset: 0; fill-opacity: 1; } }
   </style>
-  <rect width="590" height="232" rx="20" fill="url(#project-more-bg)"/>
-  <rect width="590" height="232" rx="20" fill="url(#project-more-glow)"/><rect width="590" height="232" rx="20" fill="url(#project-more-glow2)"/>
+  <rect width="590" height="232" rx="20" fill="url(#project-small-4-bg)"/>
+  <rect width="590" height="232" rx="20" fill="url(#project-small-4-glow)"/><rect width="590" height="232" rx="20" fill="url(#project-small-4-glow2)"/>
   <rect x=".5" y=".5" width="589" height="231" rx="19.5" fill="none" stroke="#0F172A" stroke-opacity=".1"/>
   
   <g><rect x="0" y="0" width="72" height="3" rx="1.5" fill="#0070F3"/><animateTransform attributeName="transform" type="translate" values="22 0;496 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="6s" repeatCount="indefinite"/></g>
   <text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="#2563EB">PORTFOLIO</text>
   <text class="sans" x="28" y="76" font-size="26" font-weight="700" letter-spacing="-.5" fill="#0F172A">See the full</text>
-  <text class="sans" x="28" y="108" font-size="26" font-weight="700" letter-spacing="-.5" fill="url(#project-more-grad)">case studies →</text>
+  <text class="sans" x="28" y="108" font-size="26" font-weight="700" letter-spacing="-.5" fill="url(#project-small-4-grad)">case studies →</text>
   <text class="sans" x="28" y="146" font-size="13" fill="#475569">Screenshots, stack breakdowns and highlights for every project.</text>
   <text class="mono" x="28" y="212" font-size="10.5" fill="#2563EB">portfolio-chi-navy-36.vercel.app ↗</text>
   <g transform="translate(500 120)"><circle r="42" fill="none" stroke="#0070F3" stroke-opacity=".4" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></circle><circle r="26" fill="#F1F5F9" stroke="#0070F3" stroke-opacity=".6"/><text class="mono" y="5" font-size="14" font-weight="600" text-anchor="middle" fill="#0F172A">AK</text></g>

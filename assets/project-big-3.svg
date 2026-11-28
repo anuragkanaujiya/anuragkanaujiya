@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="project-big-3-t">
+  <title id="project-big-3-t">project-big-3</title>
+  <defs>
+    <linearGradient id="project-big-3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0A0B"/><stop offset="1" stop-color="#000000"/></linearGradient>
+    <radialGradient id="project-big-3-glow" cx="90%" cy="0%" r="75%"><stop offset="0" stop-color="#0080FF" stop-opacity="0.38"/><stop offset="1" stop-color="#0080FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="project-big-3-glow2" cx="4%" cy="105%" r="50%"><stop offset="0" stop-color="#67E8F9" stop-opacity="0.16"/><stop offset="1" stop-color="#67E8F9" stop-opacity="0"/></radialGradient>
+    <linearGradient id="project-big-3-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4DA6FF"/><stop offset="1" stop-color="#0080FF"/></linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}
+    .pop { animation: pop .7s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+    .trace { stroke-dasharray: 12 88; stroke-dashoffset: 100; animation: trace 7s linear infinite; }
+    @keyframes trace { to { stroke-dashoffset: 0; } }
+    .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
+    .photo-in { animation: photo-in 1.8s cubic-bezier(.16,1,.3,1) .2s both; }
+    @keyframes photo-in { from { opacity: 0; transform: translateX(36px) scale(1.04); } to { opacity: 1; transform: none; } }
+    .ring { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: ring 2.8s cubic-bezier(.65,0,.35,1) .6s forwards; }
+    @keyframes ring { to { stroke-dashoffset: 0; } }
+    .write { fill-opacity: 0; stroke-dasharray: 1700; stroke-dashoffset: 1700; animation: write 3.6s cubic-bezier(.65,0,.35,1) .3s forwards; }
+    @keyframes write { 0% { stroke-dashoffset: 1700; fill-opacity: 0; } 70% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 1; } }
+    .d7{animation-delay:1.05s}
+    .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s cubic-bezier(.65,0,.35,1) .6s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw, .ring { stroke-dashoffset: 0; } .write { stroke-dashoffset: 0; fill-opacity: 1; } }
+  </style>
+  <rect width="1200" height="340" rx="20" fill="url(#project-big-3-bg)"/>
+  <rect width="1200" height="340" rx="20" fill="url(#project-big-3-glow)"/><rect width="1200" height="340" rx="20" fill="url(#project-big-3-glow2)"/>
+  <rect x=".5" y=".5" width="1199" height="339" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
+  
+  <defs><pattern id="project-big-3-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2DD4BF" stroke-opacity=".13"/></pattern>
+    <linearGradient id="project-big-3-gf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff"/></linearGradient>
+    <mask id="project-big-3-gm"><rect x="700" width="500" height="340" fill="url(#project-big-3-gf)"/></mask>
+    <radialGradient id="project-big-3-g2" cx="92%" cy="10%" r="60%"><stop offset="0" stop-color="#2DD4BF" stop-opacity="0.22"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1200" height="340" rx="20" fill="url(#project-big-3-g2)"/>
+  <rect x="700" width="500" height="340" fill="url(#project-big-3-grid)" mask="url(#project-big-3-gm)"/>
+  <g class="rise d1"><text class="mono" x="56" y="54" font-size="12" letter-spacing="2.6" fill="#2DD4BF">03 · FULL STACK · AI + WEBSOCKETS · APR 2026</text>
+  <text class="sans" x="54" y="108" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#FFFFFF">Intellix-AI</text></g>
+  <g class="rise d2"><text x="56" y="142" class="sans" font-size="16" fill="#A1A1A6">Real-time AI chat platform between users and AI models.</text>
+  <text class="mono" x="56" y="170" font-size="12.5" fill="#8E8E93"><tspan fill="#2DD4BF">BUILT ›</tspan> Socket.io messaging, Redis caching, OAuth email notifications</text></g>
+  <path d="M56 214 H680" stroke="#2DD4BF" stroke-opacity=".35" stroke-width="1.2" fill="none" pathLength="100" class="draw" style="animation-delay:.8s"/>
+  <g transform="translate(56 250)"><g class="rise d3"><text class="sans" font-size="28" font-weight="700" letter-spacing="-.6" fill="#FFFFFF">Socket.io</text><text class="sans" y="22" font-size="12" fill="#A1A1A6">low-latency messaging</text></g></g><g transform="translate(261 250)"><g class="rise d4"><text class="sans" font-size="28" font-weight="700" letter-spacing="-.6" fill="#FFFFFF">Redis</text><text class="sans" y="22" font-size="12" fill="#A1A1A6">fast data retrieval</text></g></g><g transform="translate(466 250)"><g class="rise d5"><text class="sans" font-size="28" font-weight="700" letter-spacing="-.6" fill="#FFFFFF">OAuth</text><text class="sans" y="22" font-size="12" fill="#A1A1A6">Nodemailer alerts</text></g></g>
+  <g class="pop d5"><g transform="translate(56 290)"><rect width="70" height="26" rx="13" fill="rgba(45,212,191,0.1)" stroke="rgba(45,212,191,0.4)"/><text class="mono" x="35" y="17" font-size="11" text-anchor="middle" fill="#2DD4BF">Next.js</text></g><g transform="translate(134 290)"><rect width="91" height="26" rx="13" fill="rgba(45,212,191,0.1)" stroke="rgba(45,212,191,0.4)"/><text class="mono" x="45.5" y="17" font-size="11" text-anchor="middle" fill="#2DD4BF">TypeScript</text></g><g transform="translate(233 290)"><rect width="84" height="26" rx="13" fill="rgba(45,212,191,0.1)" stroke="rgba(45,212,191,0.4)"/><text class="mono" x="42" y="17" font-size="11" text-anchor="middle" fill="#2DD4BF">Socket.io</text></g><g transform="translate(325 290)"><rect width="70" height="26" rx="13" fill="rgba(45,212,191,0.1)" stroke="rgba(45,212,191,0.4)"/><text class="mono" x="35" y="17" font-size="11" text-anchor="middle" fill="#2DD4BF">MongoDB</text></g><g transform="translate(403 290)"><rect width="57" height="26" rx="13" fill="rgba(45,212,191,0.1)" stroke="rgba(45,212,191,0.4)"/><text class="mono" x="28.5" y="17" font-size="11" text-anchor="middle" fill="#2DD4BF">Redis</text></g></g>
+  <g transform="translate(740 46)"><g class="rise d2"><path d="M96 70 H190" fill="none" stroke="#2DD4BF" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="4 6"/><path d="M96 70 H190" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" pathLength="100" class="draw" style="animation-delay:1.2s"/><path d="M270 70 H340" fill="none" stroke="#2DD4BF" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="4 6"/><path d="M270 70 H340" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" pathLength="100" class="draw" style="animation-delay:1.5s"/><path d="M230 90 V170" fill="none" stroke="#2DD4BF" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="4 6"/><path d="M230 90 V170" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" pathLength="100" class="draw" style="animation-delay:1.8s"/>
+      <rect x="0" y="20" width="96" height="100" rx="14" fill="#0C0C0E" stroke="rgba(255,255,255,0.14)"/>
+      <rect x="12" y="34" width="0" height="10" rx="5" fill="rgba(255,255,255,0.25)"><animate attributeName="width" values="0;60;60;0" keyTimes="0;.3;.85;1" dur="5s" begin="0s" repeatCount="indefinite"/></rect><rect x="12" y="58" width="0" height="10" rx="5" fill="#2DD4BF"><animate attributeName="width" values="0;44;44;0" keyTimes="0;.3;.85;1" dur="5s" begin="0.5s" repeatCount="indefinite"/></rect><rect x="12" y="82" width="0" height="10" rx="5" fill="rgba(255,255,255,0.25)"><animate attributeName="width" values="0;70;70;0" keyTimes="0;.3;.85;1" dur="5s" begin="1s" repeatCount="indefinite"/></rect>
+      <rect x="190" y="50" width="80" height="40" rx="20" fill="rgba(45,212,191,0.16)" stroke="#2DD4BF" /><text class="mono" x="230" y="75" font-size="12" text-anchor="middle" fill="#2DD4BF">socket.io</text>
+      <circle cx="380" cy="70" r="42" fill="rgba(45,212,191,0.14)" stroke="#2DD4BF"/><circle cx="380" cy="70" r="30" fill="none" stroke="#2DD4BF" stroke-opacity=".5" stroke-dasharray="3 6"><animateTransform attributeName="transform" type="rotate" from="0 380 70" to="360 380 70" dur="14s" repeatCount="indefinite"/></circle><text class="mono" x="380" y="76" font-size="18" font-weight="700" text-anchor="middle" fill="#2DD4BF">AI</text>
+      <rect x="180" y="170" width="100" height="40" rx="20" fill="#0C0C0E" stroke="rgba(255,255,255,0.14)" /><text class="mono" x="230" y="195" font-size="12" text-anchor="middle" fill="#FFFFFF">Redis</text><rect x="310" y="170" width="110" height="40" rx="20" fill="#0C0C0E" stroke="rgba(255,255,255,0.14)" /><text class="mono" x="365" y="195" font-size="12" text-anchor="middle" fill="#FFFFFF">MongoDB</text><path d="M280 190 H310" fill="none" stroke="#2DD4BF" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="4 6"/><path d="M280 190 H310" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" pathLength="100" class="draw" style="animation-delay:2.1s"/>
+      <circle r="4.5" fill="#2DD4BF" opacity="0"><set attributeName="opacity" to="1" begin="2.2s" fill="freeze"/><animateMotion path="M96 70 H190" dur="1.6s" begin="2.2s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#2DD4BF" opacity="0"><set attributeName="opacity" to="1" begin="2.6s" fill="freeze"/><animateMotion path="M270 70 H340" dur="1.6s" begin="2.6s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#2DD4BF" opacity="0"><set attributeName="opacity" to="1" begin="3s" fill="freeze"/><animateMotion path="M230 90 V170" dur="1.4s" begin="3s" repeatCount="indefinite"/></circle>
+      <text class="mono" x="420" y="238" font-size="10.5" letter-spacing="1.5" text-anchor="end" fill="#8E8E93">OAUTH · NODEMAILER</text></g></g>
+  <a href="https://intellix-ai-orcin.vercel.app/"><text class="mono" x="1160" y="312" font-size="11" text-anchor="end" fill="#2DD4BF">intellix-ai-orcin.vercel.app ↗</text></a>
+  <rect x=".5" y=".5" width="1199" height="339" rx="19.5" fill="none" stroke="#2DD4BF" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace"/>
+</svg>
