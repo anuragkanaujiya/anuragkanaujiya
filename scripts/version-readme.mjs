@@ -1,26 +1,32 @@
 #!/usr/bin/env node
 /**
- * Cache-busting for the README. GitHub's image proxy caches by URL, so a
- * changed SVG can keep showing its old version. This stamps every
- * ./assets/*.svg reference with ?v=<content hash>, so the URL changes exactly
- * when the file changes. The contribution snake is skipped: the workflow
- * refreshes it on its own and it must keep a stable URL.
+ * Pins every README image to the commit that last changed it:
+ *   https://raw.githubusercontent.com/<owner>/<repo>/<sha>/assets/<file>.svg
+ * A commit-pinned URL is immutable, so GitHub's CDN can never serve a stale copy
+ * (the plain `main` URL, even with ?v=, can lag behind by minutes).
+ * The contribution snake is skipped: the workflow refreshes it and it must follow `main`.
  *
+ * Run AFTER committing the assets (the SHA must exist), then commit the README:
  *   node scripts/version-readme.mjs
  */
 import fs from "node:fs";
-import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
 
+const OWNER_REPO = "anuragkanaujiya/anuragkanaujiya";
 const README = "README.md";
 let md = fs.readFileSync(README, "utf8");
-const seen = new Set();
-md = md.replace(/\.\/assets\/([\w-]+\.svg)(\?v=[0-9a-f]+)?/g, (m, file) => {
+const re = /(?:\.\/assets\/|https:\/\/raw\.githubusercontent\.com\/anuragkanaujiya\/anuragkanaujiya\/[0-9a-f]{40}\/assets\/)([\w-]+\.svg)(?:\?v=[0-9a-f]+)?/g;
+const dirty = execFileSync("git", ["status", "--porcelain", "--", "assets"], { encoding: "utf8" }).trim();
+if (dirty) console.warn("Warning: assets have uncommitted changes; commit them first so the pinned SHA contains them.");
+let n = 0;
+md = md.replace(re, (m, file) => {
   if (file.startsWith("contribution-snake")) return `./assets/${file}`;
   const p = `assets/${file}`;
   if (!fs.existsSync(p)) return m;
-  seen.add(file);
-  const hash = crypto.createHash("sha1").update(fs.readFileSync(p)).digest("hex").slice(0, 8);
-  return `./assets/${file}?v=${hash}`;
+  const sha = execFileSync("git", ["log", "-n1", "--format=%H", "--", p], { encoding: "utf8" }).trim();
+  if (!sha) return m;
+  n++;
+  return `https://raw.githubusercontent.com/${OWNER_REPO}/${sha}/assets/${file}`;
 });
 fs.writeFileSync(README, md);
-console.log(`Versioned ${seen.size} asset references in ${README}`);
+console.log(`Pinned ${n} asset references in ${README}`);
