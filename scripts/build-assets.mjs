@@ -89,6 +89,8 @@ function frame(w, h, id, body, { orb = true } = {}) {
 `;
 }
 
+const b64 = (f) => fs.readFileSync(path.join(OUT, f)).toString("base64");
+const duotone = (id, rgb) => `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0 ${rgb[0]}"/><feFuncG type="table" tableValues="0 ${rgb[1]}"/><feFuncB type="table" tableValues="0 ${rgb[2]}"/></feComponentTransfer></filter>`;
 const write = (name, svg) => {
   fs.writeFileSync(path.join(OUT, name), svg, "utf8");
   console.log("wrote assets/" + name);
@@ -153,8 +155,8 @@ for (const [name, n, label, a, b] of titles) {
 /* ------------------------------ ABOUT ------------------------------- */
 {
   const bio = wrap(
-    "Full Stack Developer building scalable, high-performance web apps with Next.js, React, GSAP, Tailwind and Node.js. I ship production features end to end — responsive UI, real-time communication, REST APIs and database work — with a strong focus on clean architecture and smooth, animated experiences.",
-    74
+    "Full Stack Developer building scalable, high-performance web apps with Next.js, React, GSAP, Tailwind and Node.js. I ship production features end to end: responsive UI, real-time communication, REST APIs and database work, with a strong focus on clean architecture and smooth, animated experiences.",
+    88
   );
   const stats = [
     ["7", "projects shipped", "live on the web"],
@@ -162,29 +164,33 @@ for (const [name, n, label, a, b] of titles) {
     ["3,593", "contributions", "in the last year"],
   ];
   const statSvg = stats
-    .map(([v, l, s], i) => `<g transform="translate(${680 + i * 168} 70)">
+    .map(([v, l, s2], i) => `<g transform="translate(${310 + i * 168} 214)">
     <rect width="156" height="116" rx="16" fill="${C.surface}" stroke="#FFF" stroke-opacity=".08"/>
     <text class="sans" x="18" y="52" font-size="30" font-weight="700" letter-spacing="-.5" fill="${C.text}">${v}</text>
     <text class="mono" x="18" y="76" font-size="10.5" letter-spacing="1" fill="${C.accentSoft}">${l.toUpperCase()}</text>
-    <text class="sans" x="18" y="96" font-size="11.5" fill="${C.dim}">${s}</text>
+    <text class="sans" x="18" y="96" font-size="11.5" fill="${C.dim}">${s2}</text>
   </g>`)
     .join("\n  ");
+  const facts = [
+    ["ROLE", "Software Engineer @ Siharilabs"],
+    ["EDUCATION", "B.C.A. · S.R. College · 2023 – 2026"],
+    ["BASED IN", "Jhansi, Uttar Pradesh"],
+    ["EXPLORING", "AI agents · real-time · 3D web"],
+  ]
+    .map(([k, v], i) => `<g transform="translate(0 ${i * 44})"><text class="mono" font-size="10.5" letter-spacing="2" fill="${C.accentSoft}">${k}</text><text class="sans" y="20" font-size="14.5" fill="${C.text}">${esc(v)}</text></g>`)
+    .join("\n    ");
   const body = `
-  <g class="rise">
-    ${lines(bio, 56, 92, 27, `class="sans" font-size="16" fill="${C.muted}"`)}
-  </g>
+  <defs><clipPath id="about-face"><circle cx="150" cy="190" r="92"/></clipPath></defs>
+  <circle cx="150" cy="190" r="118" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animateTransform attributeName="transform" type="rotate" from="0 150 190" to="360 150 190" dur="40s" repeatCount="indefinite"/></circle>
+  <circle cx="150" cy="190" r="98" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6" stroke-width="2"/>
+  <image href="data:image/jpeg;base64,${b64("anurag-face.jpg")}" x="52" y="92" width="196" height="196" clip-path="url(#about-face)" preserveAspectRatio="xMidYMid slice"/>
+  <g transform="translate(150 190)"><circle cx="118" r="7" fill="${C.glow}"/><animateTransform attributeName="transform" type="rotate" from="0 150 190" to="360 150 190" dur="16s" repeatCount="indefinite"/></g>
+  <g class="rise">${lines(bio, 310, 82, 27, `class="sans" font-size="16" fill="${C.muted}"`)}</g>
   ${statSvg}
-  <g transform="translate(56 252)">
-    ${[
-      ["ROLE", "Software Engineer @ Siharilabs"],
-      ["EDUCATION", "B.C.A. · S.R. College · 2023 – 2026"],
-      ["BASED IN", "Jhansi, Uttar Pradesh"],
-      ["EXPLORING", "AI agents · real-time systems · 3D web"],
-    ]
-      .map(([k, v], i) => `<g transform="translate(${(i % 2) * 400} ${Math.floor(i / 2) * 44})"><text class="mono" font-size="10.5" letter-spacing="2" fill="${C.accentSoft}">${k}</text><text class="sans" y="20" font-size="14.5" fill="${C.text}">${esc(v)}</text></g>`)
-      .join("\n    ")}
+  <g transform="translate(830 214)">
+    ${facts}
   </g>`;
-  write("about.svg", frame(1200, 356, "about", body));
+  write("about.svg", frame(1200, 396, "about", body));
 }
 
 /* ---------------------------- EXPERIENCE ---------------------------- */
@@ -305,18 +311,42 @@ write(
 /* ------------------------------ CONNECT ----------------------------- */
 write(
   "connect.svg",
-  frame(1200, 200, "connect", `
-  <text class="mono" x="56" y="64" font-size="12" letter-spacing="3" fill="${C.accentSoft}">OPEN TO COLLABS · OPEN SOURCE · FEEDBACK</text>
-  <text class="sans" x="54" y="118" font-size="42" font-weight="700" letter-spacing="-1.2" fill="${C.text}">Got something <tspan fill="url(#connect-grad)">worth building?</tspan></text>
-  <text class="sans" x="56" y="156" font-size="16" fill="${C.muted}">Reach out through any of the links below. I reply fast.</text>
-  <g transform="translate(1060 100)"><circle r="46" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 8"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/></circle><g><circle cx="46" r="6" fill="${C.glow}"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/></g></g>`)
+  frame(1200, 240, "connect", `
+  <text class="mono" x="56" y="74" font-size="12" letter-spacing="3" fill="${C.accentSoft}">OPEN TO COLLABS · OPEN SOURCE · FEEDBACK</text>
+  <text class="sans" x="54" y="130" font-size="42" font-weight="700" letter-spacing="-1.2" fill="${C.text}">Got something <tspan fill="url(#connect-grad)">worth building?</tspan></text>
+  <text class="sans" x="56" y="170" font-size="16" fill="${C.muted}">Reach out through any of the links below. I reply fast.</text>
+  <defs>${duotone("duo-blue", [0.25, 0.62, 1])}<clipPath id="connect-clip"><rect width="1200" height="240" rx="20"/></clipPath><linearGradient id="connect-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#fff"/></linearGradient><mask id="connect-fade" maskUnits="userSpaceOnUse" x="760" y="0" width="440" height="240"><rect x="760" y="0" width="440" height="240" fill="url(#connect-mf)"/></mask></defs>
+  <g clip-path="url(#connect-clip)"><image href="data:image/jpeg;base64,${b64("anurag-face.jpg")}" x="790" y="-30" width="410" height="410" filter="url(#duo-blue)" opacity=".95" mask="url(#connect-fade)"/></g>`)
 );
+
+/* --------------------------- PROFILE CARD --------------------------- */
+{
+  let total = "3,593", active = "0";
+  try {
+    const d = JSON.parse(fs.readFileSync("data/contributions.json", "utf8"));
+    total = d.days.reduce((n, x) => n + x.count, 0).toLocaleString("en-US");
+    active = String(d.days.filter((x) => x.count > 0).length);
+  } catch {}
+  const items = [[total, "CONTRIBUTIONS"], [active, "ACTIVE DAYS"], ["7", "PROJECTS"], ["2026", "SIHARILABS"]];
+  const body = `
+  <defs><clipPath id="card-clip"><rect x="24" y="24" width="400" height="212" rx="14"/></clipPath></defs>
+  <image href="data:image/jpeg;base64,${b64("anurag-detail.jpg")}" x="24" y="24" width="400" height="212" preserveAspectRatio="xMidYMid slice" clip-path="url(#card-clip)"/>
+  <rect x="24" y="24" width="400" height="212" rx="14" fill="none" stroke="${C.accent}" stroke-opacity=".6"/>
+  <text class="mono" x="460" y="58" font-size="11" letter-spacing="3" fill="${C.accentSoft}">BUILDER ID · ANURAG KANAUJIYA</text>
+  <text class="sans" x="458" y="104" font-size="34" font-weight="700" letter-spacing="-1" fill="${C.text}">Software Engineer, <tspan fill="url(#card-grad)">Siharilabs</tspan></text>
+  <text class="sans" x="460" y="134" font-size="15" fill="${C.muted}">Public dashboard · snapshot ${new Date().toISOString().slice(0, 10)}</text>
+  ${items.map(([v, l], i) => `<g transform="translate(${460 + i * 170} 186)"><text class="sans" font-size="30" font-weight="700" letter-spacing="-.5" fill="${C.text}">${v}</text><text class="mono" y="22" font-size="10" letter-spacing="1.6" fill="${C.dim}">${l}</text></g>`).join("")}`;
+  write("profile-card.svg", frame(1200, 260, "card", body));
+}
 
 /* ------------------------------ FOOTER ------------------------------ */
 write(
   "footer.svg",
-  frame(1200, 150, "footer", `
-  <text class="sans" x="600" y="70" font-size="30" font-weight="700" letter-spacing="-.8" text-anchor="middle" fill="${C.text}">Anurag <tspan fill="url(#footer-grad)">Kanaujiya</tspan></text>
-  <text class="mono" x="600" y="102" font-size="12" letter-spacing="2" text-anchor="middle" fill="${C.dim}">FAST · ANIMATED · PRODUCTION-GRADE</text>
-  <rect x="570" y="120" width="60" height="3" rx="1.5" fill="${C.glow}"/>`)
+  frame(1200, 210, "footer", `
+  <defs><clipPath id="foot-face"><circle cx="600" cy="62" r="34"/></clipPath></defs>
+  <circle cx="600" cy="62" r="40" fill="none" stroke="${C.accent}" stroke-opacity=".6" stroke-width="2"/>
+  <image href="data:image/jpeg;base64,${b64("anurag-face.jpg")}" x="566" y="28" width="68" height="68" clip-path="url(#foot-face)"/>
+  <text class="sans" x="600" y="140" font-size="30" font-weight="700" letter-spacing="-.8" text-anchor="middle" fill="${C.text}">Anurag <tspan fill="url(#footer-grad)">Kanaujiya</tspan></text>
+  <text class="mono" x="600" y="168" font-size="12" letter-spacing="2" text-anchor="middle" fill="${C.dim}">FAST · ANIMATED · PRODUCTION-GRADE</text>
+  <rect x="570" y="184" width="60" height="3" rx="1.5" fill="${C.glow}"/>`)
 );

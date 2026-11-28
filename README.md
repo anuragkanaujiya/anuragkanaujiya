@@ -47,6 +47,8 @@
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=anuragkanaujiya&layout=compact&hide_border=true&border_radius=16&bg_color=0A0A0B&title_color=0080FF&text_color=A1A1A6&langs_count=6&custom_title=Top%20Languages" width="400" alt="Top languages" />
 </p>
 
+<img src="./assets/profile-card.svg" width="100%" alt="Builder ID card: Software Engineer at Siharilabs with public contribution stats." />
+
 <img src="./assets/title-connect.svg" width="100%" alt="06 Connect — Let's build something fast." />
 <img src="./assets/connect.svg" width="100%" alt="Got something worth building? Open to collabs, open source and feedback." />
 
