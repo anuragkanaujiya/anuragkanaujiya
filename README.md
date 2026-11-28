@@ -39,7 +39,7 @@
   <picture><source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=anuragkanaujiya&layout=compact&hide_border=false&border_color=E2E8F0&border_radius=16&bg_color=FFFFFF&title_color=0070F3&text_color=475569&langs_count=6&custom_title=Top%20Languages"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=anuragkanaujiya&layout=compact&hide_border=true&border_radius=16&bg_color=0A0A0B&title_color=0080FF&text_color=A1A1A6&langs_count=6&custom_title=Top%20Languages" width="400" alt="Top languages" /></picture>
 </p>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="./assets/id-card-light.svg?v=8c915b7d"><img src="./assets/id-card.svg?v=0cd8ba69" width="100%" alt="Animated builder ID badge: Anurag Kanaujiya, Founding Engineer at AMP, Jhansi India, with live GitHub contribution stats."/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/id-card-light.svg?v=fe12c880"><img src="./assets/id-card.svg?v=3b5cd1ee" width="100%" alt="Animated builder ID badge: Anurag Kanaujiya, Founding Engineer at AMP, Jhansi India, with live GitHub contribution stats."/></picture>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="./assets/title-connect-light.svg?v=cd67e21d"><img src="./assets/title-connect.svg?v=839f1f55" width="100%" alt="06 Connect — Let's build something fast."/></picture>
 <picture><source media="(prefers-color-scheme: light)" srcset="./assets/connect-light.svg?v=9eb352c7"><img src="./assets/connect.svg?v=3b45c6ff" width="100%" alt="Got something worth building? Open to collabs, open source and feedback."/></picture>

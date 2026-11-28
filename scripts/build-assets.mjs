@@ -630,6 +630,7 @@ write(
     <image id="idc-img" href="data:image/jpeg;base64,${b64("anurag.jpg")}" x="100" y="238" width="336" height="420" preserveAspectRatio="xMidYMin slice"/>
     ${clips}
     <clipPath id="idc-photo"><rect x="115" y="253" width="306" height="235" rx="12"/></clipPath>
+    <clipPath id="idc-badge"><rect x="93" y="191" width="350" height="473" rx="20"/></clipPath>
     <clipPath id="idc-outer"><rect x="0" y="0" width="1200" height="760" rx="22"/></clipPath>
   </defs>
   <g clip-path="url(#idc-outer)">
@@ -661,7 +662,7 @@ write(
         <rect x="255" y="156" width="26" height="20" rx="4" fill="#070E1C" stroke="#193451"/>
         <rect x="251" y="177" width="34" height="29" rx="8" fill="url(#idc-steel)" stroke="#A9B9D0"/>
         <g filter="url(#idc-shadow)"><rect x="93" y="191" width="350" height="473" rx="20" fill="#0D1522" stroke="#518FEA"/><rect x="96" y="194" width="344" height="467" rx="18" fill="url(#idc-carbon)"/></g>
-        <rect x="95" y="193" width="346" height="7" rx="3" fill="${C.glow}"/>
+        <rect x="93" y="191" width="350" height="9" fill="${C.glow}" clip-path="url(#idc-badge)"/><rect x="93" y="191" width="350" height="473" rx="20" fill="none" stroke="#518FEA"/>
         <rect x="242" y="202" width="51" height="8" rx="4" fill="#030711" stroke="#223B5B"/>
         <text class="bt" x="116" y="238" font-size="19">AK / BUILDER PASS</text>
         <text class="mono" x="400" y="237" font-size="15" text-anchor="end" style="fill:${C.accent}">2026</text>
@@ -686,7 +687,7 @@ write(
 
     <g class="still" style="display:none">
       <rect x="93" y="191" width="350" height="473" rx="20" fill="#0D1522" stroke="#518FEA"/>
-      <rect x="95" y="193" width="346" height="7" rx="3" fill="${C.glow}"/>
+      <rect x="93" y="191" width="350" height="9" fill="${C.glow}" clip-path="url(#idc-badge)"/><rect x="93" y="191" width="350" height="473" rx="20" fill="none" stroke="#518FEA"/>
       <text class="bt" x="116" y="238" font-size="19">AK / BUILDER PASS</text>
       <use href="#idc-img" clip-path="url(#idc-photo)"/>
       <text class="bt" x="115" y="528" font-size="36">ANURAG</text><text class="bt" x="115" y="564" font-size="36">KANAUJIYA</text>
