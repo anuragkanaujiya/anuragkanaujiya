@@ -327,32 +327,166 @@ write(
   <g clip-path="url(#connect-clip)"><image href="data:image/jpeg;base64,${b64("anurag-face.jpg")}" x="790" y="-30" width="410" height="410" filter="url(#duo-blue)" opacity=".95" mask="url(#connect-fade)"/></g>`)
 );
 
-/* --------------------------- PROFILE CARD --------------------------- */
+/* ---------------------------- ID BADGE CARD -------------------------- */
 {
-  let total = "3,593", active = "0";
+  let total = 0, active = 0, run = 0, best = 0;
   try {
     const d = JSON.parse(fs.readFileSync("data/contributions.json", "utf8"));
-    total = d.days.reduce((n, x) => n + x.count, 0).toLocaleString("en-US");
-    active = String(d.days.filter((x) => x.count > 0).length);
+    for (const x of d.days) {
+      total += x.count;
+      if (x.count > 0) { active++; best = Math.max(best, ++run); } else run = 0;
+    }
   } catch {}
-  const items = [[total, "CONTRIBUTIONS"], [active, "ACTIVE DAYS"], ["7", "PROJECTS"], ["2026", "SIHARILABS"]];
+  const MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const now = new Date();
+  const snap = `${String(now.getUTCDate()).padStart(2, "0")} ${MON[now.getUTCMonth()]} ${now.getUTCFullYear()}`;
+
+  // odometer: each digit is a rolling column, other characters are static
+  let clipN = 0, clips = "";
+  const odo = (value, x, y, size, delay) => {
+    const lh = Math.round(size * 1.15), cw = Math.round(size * 0.62);
+    let cx = x, out = "", still = "";
+    [...value].forEach((ch, i) => {
+      if (/\d/.test(ch)) {
+        const d = Number(ch);
+        const rows = Array.from({ length: 20 }, (_, k) => `<text x="${cx}" y="${y + (k + 0.82) * lh}" font-size="${size}" class="num">${k % 10}</text>`).join("");
+        const cid = `idc-c${clipN++}`;
+        clips += `<clipPath id="${cid}"><rect x="${cx}" y="${y}" width="${cw}" height="${lh}"/></clipPath>`;
+        out += `<g clip-path="url(#${cid})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${-(d + 10) * lh}" keyTimes="0;1" calcMode="spline" keySplines=".16 1 .3 1" dur="${(1.6 + i * 0.18).toFixed(2)}s" begin="${delay}s" fill="freeze"/>${rows}</g></g>`;
+        cx += cw;
+      } else {
+        out += `<text x="${cx}" y="${y + lh * 0.82}" font-size="${size}" class="num">${ch}</text>`;
+        cx += Math.round(size * 0.3);
+      }
+    });
+    still = `<text x="${x}" y="${y + lh * 0.82}" font-size="${size}" class="num">${value}</text>`;
+    return `<g class="motion">${out}</g><g class="still" style="display:none">${still}</g>`;
+  };
+
+  // deterministic barcode
+  let seed = 1337;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  let bx = 116, bars = "";
+  while (bx < 412) {
+    const w = rnd() > 0.7 ? 2.5 : 1;
+    bars += `<rect x="${bx.toFixed(1)}" y="604" width="${w}" height="${rnd() > 0.8 ? 40 : 34}" fill="#9CB2D2"/>`;
+    bx += w + 2.6;
+  }
+
+  const tiles = [
+    ["CURRENT ROLE", "Software Engineer", "Siharilabs · Apr 2026 – Now"],
+    ["CORE STACK", "Next.js · React · Node", "TypeScript · PostgreSQL · GSAP"],
+    ["BASED IN", "Jhansi, India", "Remote friendly"],
+    ["OPEN TO", "Collabs · Open source", "Full-time · Freelance"],
+  ];
+  const tileSvg = tiles
+    .map(([k, v, sub], i) => {
+      const x = 520 + (i % 2) * 330, y = 330 + Math.floor(i / 2) * 104;
+      return `<g transform="translate(${x} ${y})"><g class="enter" style="animation-delay:${(0.9 + i * 0.12).toFixed(2)}s"><rect width="312" height="90" rx="14" fill="#0E0E10" stroke="#FFFFFF" stroke-opacity=".1"/><rect x="0" y="20" width="3" height="50" rx="1.5" fill="${i === 0 ? C.glow : C.accent}"/><text class="mono lbl" x="22" y="28" font-size="10.5" letter-spacing="1.6">${k}</text><text x="22" y="54" font-size="21" fill="#FFFFFF">${esc(v)}</text><text class="mono" x="22" y="75" font-size="11" fill="${C.dim}" style="fill:${C.dim}">${esc(sub)}</text></g></g>`;
+    })
+    .join("\n  ");
+
+  const counters = [[String(total.toLocaleString("en-US")), "CONTRIBUTIONS · 12 MO"], [String(active), "ACTIVE DAYS"], [String(best), "LONGEST STREAK"]];
+  const counterSvg = counters
+    .map(([v, l], i) => `<g><text class="mono lbl" x="${520 + i * 220}" y="196" font-size="10.5" letter-spacing="1.8">${l}</text>${odo(v, 520 + i * 220, 204, 64, (0.5 + i * 0.15).toFixed(2))}</g>`)
+    .join("\n  ");
+
+  const tags = chipRow(520, 560, ["Next.js", "React", "TypeScript", "Tailwind", "GSAP", "Node.js", "PostgreSQL", "WhatsApp API"], 640);
+
   const body = `
+  <style>
+    text{font-family:${SANS};font-weight:700;fill:#F2F5FF}
+    .mono{font-family:${MONO};font-weight:400}
+    .lbl{fill:${C.accentSoft}}
+    .num{fill:#FFFFFF;font-variant-numeric:tabular-nums}
+    .enter{animation:entry 1s cubic-bezier(.16,1,.3,1) both}
+    .pulse{animation:pulse 2.4s ease-in-out infinite both}
+    .swing{transform-origin:268px 24px;animation:swing 5.8s ease-in-out infinite both}
+    .scan{animation:scan 6s ease-in-out infinite both}
+    @keyframes entry{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+    @keyframes swing{0%,100%{transform:rotate(-1.7deg)}50%{transform:rotate(1.7deg)}}
+    @keyframes scan{0%,25%{transform:translateY(-240px)}65%,100%{transform:translateY(240px)}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}.still{display:inline!important}}
+  </style>
   <defs>
-    <clipPath id="card-clip"><rect x="24" y="24" width="400" height="212" rx="14"/></clipPath>
-    <linearGradient id="card-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.accent}" stop-opacity="0"/><stop offset=".85" stop-color="${C.accentSoft}" stop-opacity=".35"/><stop offset="1" stop-color="${C.accentPale}" stop-opacity=".9"/></linearGradient>
+    <pattern id="idc-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#99B1DB" opacity=".13"/></pattern>
+    <pattern id="idc-carbon" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="#4B6D9C" stroke-opacity=".12" stroke-width="2"/></pattern>
+    <linearGradient id="idc-steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7EFFF"/><stop offset=".2" stop-color="#526178"/><stop offset=".45" stop-color="#ECF4FF"/><stop offset=".6" stop-color="#788AA7"/><stop offset="1" stop-color="#26364D"/></linearGradient>
+    <linearGradient id="idc-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.accent}" stop-opacity="0"/><stop offset=".85" stop-color="${C.accentSoft}" stop-opacity=".35"/><stop offset="1" stop-color="${C.accentPale}" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="idc-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient>
+    <radialGradient id="idc-halo"><stop stop-color="${C.accent}" stop-opacity=".38"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="idc-red"><stop stop-color="${C.glow}" stop-opacity=".22"/><stop offset="1" stop-color="${C.glow}" stop-opacity="0"/></radialGradient>
+    <filter id="idc-shadow" x="-50%" y="-30%" width="200%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".7"/></filter>
+    <image id="idc-img" href="data:image/jpeg;base64,${b64("anurag.jpg")}" x="100" y="238" width="336" height="420" preserveAspectRatio="xMidYMin slice"/>
+    ${clips}
+    <clipPath id="idc-photo"><rect x="115" y="253" width="306" height="235" rx="12"/></clipPath>
+    <clipPath id="idc-outer"><rect x="1" y="1" width="1198" height="758" rx="22"/></clipPath>
   </defs>
-  <g class="rise">
-    <image href="data:image/jpeg;base64,${b64("anurag-detail.jpg")}" x="24" y="24" width="400" height="212" preserveAspectRatio="xMidYMid slice" clip-path="url(#card-clip)"/>
-    <g clip-path="url(#card-clip)"><rect x="24" y="-60" width="400" height="60" fill="url(#card-scan)"><animateTransform attributeName="transform" type="translate" values="0 24;0 296;0 296" keyTimes="0;.55;1" dur="5s" repeatCount="indefinite"/></rect></g>
-    <rect x="24" y="24" width="400" height="212" rx="14" fill="none" stroke="${C.accent}" stroke-opacity=".6"/>
+  <g clip-path="url(#idc-outer)">
+    <ellipse cx="260" cy="400" rx="300" ry="360" fill="url(#idc-halo)"/>
+    <ellipse cx="450" cy="720" rx="260" ry="260" fill="url(#idc-red)"/>
+    <rect x="2" y="2" width="1196" height="756" fill="url(#idc-dots)"/>
+    <text x="37" y="178" font-size="100" style="fill:#0B1A33">THE</text>
+    <text x="37" y="266" font-size="100" style="fill:#0B1A33">BUILDER.</text>
+    <text x="38" y="716" font-size="49" style="fill:#102548">BEHIND THE CODE.</text>
+
+    <text class="mono lbl" x="520" y="52" font-size="11" letter-spacing="1.8">07 / BUILDER CREDENTIALS</text>
+    <text x="516" y="112" font-size="46">BUILT. SHIPPED. LIVE.</text>
+    <text class="mono" x="520" y="140" font-size="11" style="fill:#8E9DB9">PUBLIC SNAPSHOT / ${snap}</text>
+    <circle class="pulse" cx="1126" cy="48" r="4" style="fill:${C.green}"/><text class="mono" x="1112" y="52" font-size="11" text-anchor="end" style="fill:${C.green}">LIVE DATA</text>
+    <path d="M520 160 H1160" stroke="#FFFFFF" stroke-opacity=".1"/>
+    ${counterSvg}
+    ${tileSvg}
+    <g class="enter" style="animation-delay:1.4s">${tags.svg}</g>
+    <g class="enter" style="animation-delay:1.6s"><circle class="pulse" cx="526" cy="650" r="5" style="fill:${C.green}"/><text class="mono" x="542" y="654" font-size="12" style="fill:${C.green}">AVAILABLE FOR WORK</text><text class="mono" x="1160" y="654" font-size="12" text-anchor="end" style="fill:${C.accentSoft}">portfolio-chi-navy-36.vercel.app ↗</text></g>
+
+    <g class="motion">
+      <animateTransform attributeName="transform" type="translate" begin="0s" dur="1.65s" values="0 -720;0 -720;0 9;0 -3;0 0" keyTimes="0;.06;.74;.88;1" fill="freeze"/>
+      <g class="swing">
+        <rect x="244" y="-55" width="48" height="217" rx="7" fill="#0D2F66" stroke="#367BE0"/>
+        <rect x="247" y="-54" width="42" height="215" rx="5" fill="url(#idc-carbon)"/>
+        <path d="M249 -20 L249 155" stroke="#689DDD" stroke-width="1.5" fill="none"/><path d="M287 -20 L287 155" stroke="#071D40" stroke-width="1.5" fill="none"/>
+        <text class="mono" x="276" y="-17" font-size="10" transform="rotate(90 276 -17)" style="fill:#D8E8FF">ANURAG // SIHARILABS</text>
+        <rect x="246" y="147" width="44" height="42" rx="8" fill="url(#idc-steel)" stroke="#B7C9E1"/>
+        <rect x="255" y="156" width="26" height="20" rx="4" fill="#070E1C" stroke="#193451"/>
+        <rect x="251" y="177" width="34" height="29" rx="8" fill="url(#idc-steel)" stroke="#A9B9D0"/>
+        <g filter="url(#idc-shadow)"><rect x="93" y="191" width="350" height="473" rx="20" fill="#0D1522" stroke="#518FEA"/><rect x="96" y="194" width="344" height="467" rx="18" fill="url(#idc-carbon)"/></g>
+        <rect x="95" y="193" width="346" height="7" rx="3" fill="${C.glow}"/>
+        <rect x="242" y="202" width="51" height="8" rx="4" fill="#030711" stroke="#223B5B"/>
+        <text x="116" y="238" font-size="19">AK / BUILDER PASS</text>
+        <text class="mono" x="400" y="237" font-size="15" text-anchor="end" style="fill:${C.accent}">2026</text>
+        <rect x="115" y="253" width="306" height="235" rx="12" fill="#050B18" stroke="#28558B"/>
+        <g clip-path="url(#idc-photo)">
+          <use href="#idc-img"/>
+          <rect x="115" y="253" width="306" height="235" fill="url(#idc-shade)"/>
+          <rect class="scan" x="115" y="253" width="306" height="70" fill="url(#idc-scan)"/>
+        </g>
+        <rect x="116" y="254" width="304" height="233" rx="11" fill="none" stroke="#8CC3FF" stroke-width="2" stroke-dasharray="60 1014"><animate attributeName="stroke-dashoffset" dur="5.5s" values="0;-1074" repeatCount="indefinite"/></rect>
+        <rect x="126" y="452" width="164" height="26" rx="5" fill="${C.accent}"/>
+        <text class="mono" x="138" y="469" font-size="10" letter-spacing="1" style="fill:#fff;font-weight:400">SOFTWARE ENGINEER</text>
+        <text x="115" y="528" font-size="36">ANURAG</text>
+        <text x="115" y="564" font-size="36">KANAUJIYA</text>
+        <text class="mono" x="116" y="588" font-size="10" style="fill:#83A0C5">JHANSI / INDIA · @ SIHARILABS</text>
+        <rect x="366" y="508" width="49" height="39" rx="7" fill="#D2AD60" stroke="#F8D894"/>
+        <path d="M367 521 L414 521M367 534 L414 534M381 509 L381 546M400 509 L400 546" stroke="#917539" stroke-width="1.5" fill="none"/>
+        ${bars}
+        <text class="mono" x="116" y="658" font-size="9" letter-spacing="2" style="fill:#6F86A8">AK-2026 · github.com/anuragkanaujiya</text>
+      </g>
+    </g>
+
+    <g class="still" style="display:none">
+      <rect x="93" y="191" width="350" height="473" rx="20" fill="#0D1522" stroke="#518FEA"/>
+      <rect x="95" y="193" width="346" height="7" rx="3" fill="${C.glow}"/>
+      <text x="116" y="238" font-size="19">AK / BUILDER PASS</text>
+      <use href="#idc-img" clip-path="url(#idc-photo)"/>
+      <text x="115" y="528" font-size="36">ANURAG</text><text x="115" y="564" font-size="36">KANAUJIYA</text>
+    </g>
   </g>
-  <g class="rise d1"><circle cx="468" cy="53" r="4" fill="${C.green}"><animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/></circle>
-  <text class="mono" x="482" y="58" font-size="11" letter-spacing="3" fill="${C.accentSoft}">BUILDER ID · ANURAG KANAUJIYA</text></g>
-  <g class="rise d2"><text class="sans" x="458" y="104" font-size="34" font-weight="700" letter-spacing="-1" fill="${C.text}">Software Engineer, <tspan fill="url(#card-grad)">Siharilabs</tspan></text></g>
-  <path d="M460 116 H700" stroke="${C.glow}" stroke-width="3" stroke-linecap="round" pathLength="100" class="draw"/>
-  <g class="rise d3"><text class="sans" x="460" y="144" font-size="15" fill="${C.muted}">Public dashboard · snapshot ${new Date().toISOString().slice(0, 10)}</text></g>
-  ${items.map(([v, l], i) => `<g transform="translate(${460 + i * 170} 186)"><g class="pop d${i + 3}"><text class="sans" font-size="30" font-weight="700" letter-spacing="-.5" fill="${C.text}">${v}</text><text class="mono" y="22" font-size="10" letter-spacing="1.6" fill="${C.dim}">${l}</text></g></g>`).join("")}`;
-  write("profile-card.svg", frame(1200, 260, "card", body, { trace: true }));
+  <rect x="1" y="1" width="1198" height="758" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity=".12"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="idc-t idc-d"><title id="idc-t">Anurag Kanaujiya — builder ID</title><desc id="idc-d">Animated ID badge: Software Engineer at Siharilabs, Jhansi India. ${total} contributions in the last year, ${active} active days, longest streak ${best} days. Snapshot ${snap}.</desc><rect width="1200" height="760" rx="22" fill="#000"/>${body}</svg>
+`;
+  write("id-card.svg", svg);
 }
 
 /* ------------------------------ FOOTER ------------------------------ */
