@@ -545,6 +545,9 @@ write(
       if (x.count > 0) { active++; best = Math.max(best, ++run); } else run = 0;
     }
   } catch {}
+  const BD = LIGHT
+    ? { body: "#FFFFFF", name: "#0F172A", sub: "#64748B", foot: "#94A3B8", bars: "#1E293B", slotFill: "#E2E8F0", slotStroke: "#CBD5E1", strapFill: "#2563EB", strapStroke: "#1D4ED8", strapText: "#FFFFFF", strapHi: "#93C5FD", strapLo: "#1E3A8A", shadow: ".22", carbon: "#94A3B8" }
+    : { body: "#0D1522", name: "#F2F5FF", sub: "#83A0C5", foot: "#6F86A8", bars: "#9CB2D2", slotFill: "#030711", slotStroke: "#223B5B", strapFill: "#0D2F66", strapStroke: "#367BE0", strapText: "#D8E8FF", strapHi: "#689DDD", strapLo: "#071D40", shadow: ".7", carbon: "#4B6D9C" };
   const MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
   const now = new Date();
   const snap = `${String(now.getUTCDate()).padStart(2, "0")} ${MON[now.getUTCMonth()]} ${now.getUTCFullYear()}`;
@@ -577,7 +580,7 @@ write(
   let bx = 116, bars = "";
   while (bx < 412) {
     const w = rnd() > 0.7 ? 2.5 : 1;
-    bars += `<rect x="${bx.toFixed(1)}" y="604" width="${w}" height="${rnd() > 0.8 ? 40 : 34}" fill="#9CB2D2"/>`;
+    bars += `<rect x="${bx.toFixed(1)}" y="604" width="${w}" height="${rnd() > 0.8 ? 40 : 34}" fill="${BD.bars}"/>`;
     bx += w + 2.6;
   }
 
@@ -604,7 +607,7 @@ write(
   const body = `
   <style>
     text{font-family:${SANS};font-weight:700;fill:${C.text}}
-    .bt{fill:#F2F5FF}
+    .bt{fill:${BD.name}}
     .mono{font-family:${MONO};font-weight:400}
     .lbl{fill:${C.accentSoft}}
     .num{fill:${C.text};font-variant-numeric:tabular-nums}
@@ -620,13 +623,13 @@ write(
   </style>
   <defs>
     <pattern id="idc-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#99B1DB" opacity=".13"/></pattern>
-    <pattern id="idc-carbon" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="#4B6D9C" stroke-opacity=".12" stroke-width="2"/></pattern>
+    <pattern id="idc-carbon" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="${BD.carbon}" stroke-opacity=".12" stroke-width="2"/></pattern>
     <linearGradient id="idc-steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7EFFF"/><stop offset=".2" stop-color="#526178"/><stop offset=".45" stop-color="#ECF4FF"/><stop offset=".6" stop-color="#788AA7"/><stop offset="1" stop-color="#26364D"/></linearGradient>
     <linearGradient id="idc-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.accent}" stop-opacity="0"/><stop offset=".85" stop-color="${C.accentSoft}" stop-opacity=".35"/><stop offset="1" stop-color="${C.accentPale}" stop-opacity=".9"/></linearGradient>
     <linearGradient id="idc-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient>
     <radialGradient id="idc-halo"><stop stop-color="${C.accent}" stop-opacity="${C.glowA}"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient>
     <radialGradient id="idc-red"><stop stop-color="${C.glow}" stop-opacity="${C.glowA2}"/><stop offset="1" stop-color="${C.glow}" stop-opacity="0"/></radialGradient>
-    <filter id="idc-shadow" x="-50%" y="-30%" width="200%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".7"/></filter>
+    <filter id="idc-shadow" x="-50%" y="-30%" width="200%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity="${BD.shadow}"/></filter>
     <image id="idc-img" href="data:image/jpeg;base64,${b64("anurag.jpg")}" x="100" y="238" width="336" height="420" preserveAspectRatio="xMidYMin slice"/>
     ${clips}
     <clipPath id="idc-photo"><rect x="115" y="253" width="306" height="235" rx="12"/></clipPath>
@@ -654,16 +657,16 @@ write(
     <g class="motion">
       <animateTransform attributeName="transform" type="translate" begin="0s" dur="1.65s" values="0 -720;0 -720;0 9;0 -3;0 0" keyTimes="0;.06;.74;.88;1" fill="freeze"/>
       <g class="swing">
-        <rect x="244" y="-55" width="48" height="217" rx="7" fill="#0D2F66" stroke="#367BE0"/>
+        <rect x="244" y="-55" width="48" height="217" rx="7" fill="${BD.strapFill}" stroke="${BD.strapStroke}"/>
         <rect x="247" y="-54" width="42" height="215" rx="5" fill="url(#idc-carbon)"/>
-        <path d="M249 -20 L249 155" stroke="#689DDD" stroke-width="1.5" fill="none"/><path d="M287 -20 L287 155" stroke="#071D40" stroke-width="1.5" fill="none"/>
-        <text class="mono" x="276" y="-17" font-size="10" transform="rotate(90 276 -17)" style="fill:#D8E8FF">ANURAG // AMP</text>
+        <path d="M249 -20 L249 155" stroke="${BD.strapHi}" stroke-width="1.5" fill="none"/><path d="M287 -20 L287 155" stroke="${BD.strapLo}" stroke-width="1.5" fill="none"/>
+        <text class="mono" x="276" y="-17" font-size="10" transform="rotate(90 276 -17)" style="fill:${BD.strapText}">ANURAG // AMP</text>
         <rect x="246" y="147" width="44" height="42" rx="8" fill="url(#idc-steel)" stroke="#B7C9E1"/>
         <rect x="255" y="156" width="26" height="20" rx="4" fill="#070E1C" stroke="#193451"/>
         <rect x="251" y="177" width="34" height="29" rx="8" fill="url(#idc-steel)" stroke="#A9B9D0"/>
-        <g filter="url(#idc-shadow)"><rect x="93" y="191" width="350" height="473" rx="20" fill="#0D1522" stroke="#518FEA"/><rect x="96" y="194" width="344" height="467" rx="18" fill="url(#idc-carbon)"/></g>
+        <g filter="url(#idc-shadow)"><rect x="93" y="191" width="350" height="473" rx="20" fill="${BD.body}" stroke="#518FEA"/><rect x="96" y="194" width="344" height="467" rx="18" fill="url(#idc-carbon)"/></g>
         <rect x="93" y="191" width="350" height="9" fill="${C.glow}" clip-path="url(#idc-badge)"/><rect x="93" y="191" width="350" height="473" rx="20" fill="none" stroke="#518FEA"/>
-        <rect x="242" y="202" width="51" height="8" rx="4" fill="#030711" stroke="#223B5B"/>
+        <rect x="242" y="202" width="51" height="8" rx="4" fill="${BD.slotFill}" stroke="${BD.slotStroke}"/>
         <text class="bt" x="116" y="238" font-size="19">AK / BUILDER PASS</text>
         <text class="mono" x="400" y="237" font-size="15" text-anchor="end" style="fill:${C.accent}">2026</text>
         <rect x="115" y="253" width="306" height="235" rx="12" fill="#050B18" stroke="#28558B"/>
@@ -677,16 +680,16 @@ write(
         <text class="mono" x="138" y="469" font-size="10" letter-spacing="1" style="fill:#fff;font-weight:400">FOUNDING ENGINEER</text>
         <text class="bt" x="115" y="528" font-size="36">ANURAG</text>
         <text class="bt" x="115" y="564" font-size="36">KANAUJIYA</text>
-        <text class="mono" x="116" y="588" font-size="10" style="fill:#83A0C5">JHANSI / INDIA · @ AMP</text>
+        <text class="mono" x="116" y="588" font-size="10" style="fill:${BD.sub}">JHANSI / INDIA · @ AMP</text>
         <rect x="366" y="508" width="49" height="39" rx="7" fill="#D2AD60" stroke="#F8D894"/>
         <path d="M367 521 L414 521M367 534 L414 534M381 509 L381 546M400 509 L400 546" stroke="#917539" stroke-width="1.5" fill="none"/>
         ${bars}
-        <text class="mono" x="116" y="658" font-size="9" letter-spacing="2" style="fill:#6F86A8">AK-2026 · github.com/anuragkanaujiya</text>
+        <text class="mono" x="116" y="658" font-size="9" letter-spacing="2" style="fill:${BD.foot}">AK-2026 · github.com/anuragkanaujiya</text>
       </g>
     </g>
 
     <g class="still" style="display:none">
-      <rect x="93" y="191" width="350" height="473" rx="20" fill="#0D1522" stroke="#518FEA"/>
+      <rect x="93" y="191" width="350" height="473" rx="20" fill="${BD.body}" stroke="#518FEA"/>
       <rect x="93" y="191" width="350" height="9" fill="${C.glow}" clip-path="url(#idc-badge)"/><rect x="93" y="191" width="350" height="473" rx="20" fill="none" stroke="#518FEA"/>
       <text class="bt" x="116" y="238" font-size="19">AK / BUILDER PASS</text>
       <use href="#idc-img" clip-path="url(#idc-photo)"/>
