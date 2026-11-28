@@ -32,8 +32,8 @@ const C = LIGHT
       floatBg: "rgba(20,20,24,.72)", ghost1: "#0B1A33", ghost2: "#102548",
     };
 const ACC = LIGHT
-  ? ["#0070F3", "#0891B2", "#4F46E5", "#0D9488", "#7C3AED", "#D97706", "#DB2777", "#059669"]
-  : ["#0080FF", "#67E8F9", "#818CF8", "#2DD4BF", "#A78BFA", "#F59E0B", "#F472B6", "#34D399"];
+  ? ["#0070F3", "#0891B2", "#4F46E5", "#0D9488", "#7C3AED", "#D97706", "#DB2777", "#059669", "#0284C7"]
+  : ["#0080FF", "#67E8F9", "#818CF8", "#2DD4BF", "#A78BFA", "#F59E0B", "#F472B6", "#34D399", "#38BDF8"];
 const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; };
 const hair = (a) => (LIGHT ? `rgba(15,23,42,${a})` : `rgba(255,255,255,${a})`);
 
@@ -286,8 +286,12 @@ function typed(arr, x, y, lh, attrs, start) {
   const jobs = [
     {
       role: "Founding Engineer", company: "AMP Elevated Social India Pvt. Ltd.", meta: "Full-Time · Now", now: true, col: ACC[0],
-      pts: ["Founding engineer on the core team, building the product from the ground up."],
-      tech: [],
+      pts: [
+        "Building Pankhuri, a subscription learning platform (web + iOS/Android)",
+        "Next.js web, Express + Prisma API, Expo mobile app",
+        "GitHub Actions CI/CD to AWS (EC2 + RDS)",
+      ],
+      tech: ["Next.js", "Expo", "Express", "Prisma", "PostgreSQL"],
     },
     {
       role: "Software Engineer", company: "Siharilabs Private Limited", meta: "Full-Time · From Apr 2026", now: false, col: ACC[1],
@@ -321,7 +325,7 @@ function typed(arr, x, y, lh, attrs, start) {
       })
       .join("\n    ");
     const chips = j.tech.length ? chipRow(x + 22, 262, j.tech, CW - 44, { fill: rgba(j.col, 0.1), stroke: rgba(j.col, 0.4), color: j.col }).svg : "";
-    const mark = j.now ? `<text class="sans" x="${x + CW - 24}" y="226" font-size="92" font-weight="800" letter-spacing="-4" text-anchor="end" fill="${j.col}" fill-opacity=".1">AMP</text>` : "";
+    const mark = "";
     return `<g class="pop d${i * 2 + 1}">
     <rect x="${x}" y="28" width="${CW}" height="312" rx="18" fill="${C.surface}" fill-opacity=".6" stroke="${rgba(j.col, j.now ? 0.55 : 0.25)}"/>
     <rect x="${x + .5}" y="28.5" width="${CW - 1}" height="311" rx="17.5" fill="none" stroke="${j.col}" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:${j.now ? 6 : 9}s"/>
@@ -336,7 +340,7 @@ function typed(arr, x, y, lh, attrs, start) {
   };
   const body = `
   ${jobs.map(col).join("\n  ")}
-  <text class="mono" x="40" y="368" font-size="11" fill="${C.dim}">AMP Elevated Social India Private Limited · Siharilabs Private Limited (Chatverce platform) · Freelance: Karmaadhar</text>`;
+  <text class="mono" x="40" y="368" font-size="11" fill="${C.dim}">AMP Elevated Social India (Pankhuri) · Siharilabs (Chatverce platform) · Freelance: Karmaadhar</text>`;
   write("experience.svg", frame(1200, 392, "experience", body));
 }
 
@@ -344,6 +348,7 @@ function typed(arr, x, y, lh, attrs, start) {
 // Compact cards. Every fact comes from the portfolio data (or, for Karmaadhar,
 // from its feature list; no prices or client contact details are published).
 const cards = [
+  ["Pankhuri", "SUBSCRIPTION LEARNING · AT AMP", "BUILT AT AMP", "Subscription video-learning platform for web and iOS/Android: free intros, a paywall, then every course.", ["Free intros", "Offline vault", "Web + iOS/Android"], ["Next.js", "Expo", "Express", "Prisma", "PostgreSQL"], "2026 · AMP", "https://www.pankhuri.co", ACC[8]],
   ["Karmaadhar Job Portal", "JOB PORTAL · FREELANCE", "FREELANCE", "End-to-end job portal for candidates, employers and an owner admin, with live updates and role-based access.", ["OTP login", "6-stage applicant board", "Live updates"], ["Candidates", "Employers (HR)", "Owner admin"], "2026 · Client project", "Job portal", ACC[7]],
   ["Chatverce Platform", "FULL STACK · PRODUCTION CRM", "PRODUCTION", "Production CRM and automation platform built at Siharilabs, with real-time data and WhatsApp workflows.", ["Real-time data", "WhatsApp API", "React Query"], ["Next.js", "TypeScript", "Tailwind"], "Jan 2026 – 2026", "https://chatverce.com", ACC[1]],
   ["Acadma", "FULL STACK · LMS PLATFORM", "PRODUCTION", "E-learning platform with course management, video streaming and payments on a Node and Prisma backend.", ["Video streaming", "Payments", "JWT + OTP"], ["Next.js", "Node.js", "Prisma", "PostgreSQL"], "2026", "https://acadma.com", ACC[2]],
@@ -374,6 +379,19 @@ cards.forEach(([title, cat, tag, desc, hi, tech, date, url, A], i) => {
   <text class="mono" x="562" y="226" font-size="10.5" text-anchor="end" fill="${A}">${isLink ? esc(url.replace(/^https?:\/\//, "").replace(/\/$/, "")) + " ↗" : esc(url)}</text>`;
   write(`${id}.svg`, frame(590, 248, id, body, { trace: true, traceColor: A }));
 });
+
+write(
+  "project-11.svg",
+  frame(590, 248, "project-11", `
+  <g><rect x="0" y="0" width="72" height="3" rx="1.5" fill="${C.accent}"/><animateTransform attributeName="transform" type="translate" values="22 0;496 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="6s" repeatCount="indefinite"/></g>
+  <text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="${C.accentSoft}">PORTFOLIO</text>
+  <text class="sans" x="28" y="82" font-size="28" font-weight="700" letter-spacing="-.6" fill="${C.text}">See the full</text>
+  <text class="sans" x="28" y="116" font-size="28" font-weight="700" letter-spacing="-.6" fill="url(#project-11-grad)">case studies →</text>
+  <text class="sans" x="28" y="156" font-size="13" fill="${C.muted}">Screenshots, stack breakdowns and highlights for every project.</text>
+  <text class="mono" x="28" y="226" font-size="10.5" fill="${C.accentSoft}">portfolio-chi-navy-36.vercel.app ↗</text>
+  <g transform="translate(500 124)"><circle r="42" fill="none" stroke="${C.accent}" stroke-opacity=".4" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></circle><circle r="26" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6"/><text class="mono" y="5" font-size="14" font-weight="600" text-anchor="middle" fill="${C.text}">AK</text></g>`)
+);
+
 
 /* ------------------------------- STACK ------------------------------ */
 // Real graph: you at the center, category hubs around, tools as nodes, plus

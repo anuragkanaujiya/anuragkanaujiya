@@ -36,14 +36,17 @@
   <g class="pop d1">
     <rect x="40" y="28" width="372" height="312" rx="18" fill="#1C1C1E" fill-opacity=".6" stroke="rgba(0,128,255,0.55)"/>
     <rect x="40.5" y="28.5" width="371" height="311" rx="17.5" fill="none" stroke="#0080FF" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:6s"/>
-    <text class="sans" x="388" y="226" font-size="92" font-weight="800" letter-spacing="-4" text-anchor="end" fill="#0080FF" fill-opacity=".1">AMP</text>
+    
     <text class="mono" x="62" y="58" font-size="10.5" letter-spacing="1.8" fill="#0080FF">FULL-TIME · NOW</text>
     <g transform="translate(350 44)"><circle cx="6" cy="9" r="4" fill="#30D158"><animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/></circle><text class="mono" x="16" y="13" font-size="10.5" fill="#30D158">NOW</text></g>
     <text class="sans" x="62" y="90" font-size="22" font-weight="700" letter-spacing="-.4" fill="#FFFFFF">Founding Engineer</text>
     <text class="sans" x="62" y="112" font-size="13" font-weight="600" fill="#0080FF">AMP Elevated Social India Pvt. Ltd.</text>
-    <g class="rise d2"><circle cx="62" cy="130" r="2.5" fill="#0080FF"/><text x="76" y="134" class="sans" font-size="13.5" fill="#A1A1A6">Founding engineer on the core team,</text>
-    <text x="76" y="153" class="sans" font-size="13.5" fill="#A1A1A6">building the product from the ground up.</text></g>
-    
+    <g class="rise d2"><circle cx="62" cy="130" r="2.5" fill="#0080FF"/><text x="76" y="134" class="sans" font-size="13.5" fill="#A1A1A6">Building Pankhuri, a subscription</text>
+    <text x="76" y="153" class="sans" font-size="13.5" fill="#A1A1A6">learning platform (web + iOS/Android)</text></g>
+    <g class="rise d3"><circle cx="62" cy="176" r="2.5" fill="#0080FF"/><text x="76" y="180" class="sans" font-size="13.5" fill="#A1A1A6">Next.js web, Express + Prisma API, Expo</text>
+    <text x="76" y="199" class="sans" font-size="13.5" fill="#A1A1A6">mobile app</text></g>
+    <g class="rise d4"><circle cx="62" cy="222" r="2.5" fill="#0080FF"/><text x="76" y="226" class="sans" font-size="13.5" fill="#A1A1A6">GitHub Actions CI/CD to AWS (EC2 + RDS)</text></g>
+    <g transform="translate(62 262)"><rect width="70" height="26" rx="13" fill="rgba(0,128,255,0.1)" stroke="rgba(0,128,255,0.4)"/><text class="mono" x="35" y="17" font-size="11" text-anchor="middle" fill="#0080FF">Next.js</text></g><g transform="translate(140 262)"><rect width="50" height="26" rx="13" fill="rgba(0,128,255,0.1)" stroke="rgba(0,128,255,0.4)"/><text class="mono" x="25" y="17" font-size="11" text-anchor="middle" fill="#0080FF">Expo</text></g><g transform="translate(198 262)"><rect width="70" height="26" rx="13" fill="rgba(0,128,255,0.1)" stroke="rgba(0,128,255,0.4)"/><text class="mono" x="35" y="17" font-size="11" text-anchor="middle" fill="#0080FF">Express</text></g><g transform="translate(276 262)"><rect width="63" height="26" rx="13" fill="rgba(0,128,255,0.1)" stroke="rgba(0,128,255,0.4)"/><text class="mono" x="31.5" y="17" font-size="11" text-anchor="middle" fill="#0080FF">Prisma</text></g><g transform="translate(62 296)"><rect width="91" height="26" rx="13" fill="rgba(0,128,255,0.1)" stroke="rgba(0,128,255,0.4)"/><text class="mono" x="45.5" y="17" font-size="11" text-anchor="middle" fill="#0080FF">PostgreSQL</text></g>
   </g>
   <g class="pop d3">
     <rect x="434" y="28" width="372" height="312" rx="18" fill="#1C1C1E" fill-opacity=".6" stroke="rgba(103,232,249,0.25)"/>
@@ -76,6 +79,6 @@
     <text x="864" y="226" class="sans" font-size="13.5" fill="#A1A1A6">integrated backend APIs</text></g>
     <g transform="translate(850 262)"><rect width="70" height="26" rx="13" fill="rgba(129,140,248,0.1)" stroke="rgba(129,140,248,0.4)"/><text class="mono" x="35" y="17" font-size="11" text-anchor="middle" fill="#818CF8">Next.js</text></g><g transform="translate(928 262)"><rect width="77" height="26" rx="13" fill="rgba(129,140,248,0.1)" stroke="rgba(129,140,248,0.4)"/><text class="mono" x="38.5" y="17" font-size="11" text-anchor="middle" fill="#818CF8">Tailwind</text></g><g transform="translate(1013 262)"><rect width="98" height="26" rx="13" fill="rgba(129,140,248,0.1)" stroke="rgba(129,140,248,0.4)"/><text class="mono" x="49" y="17" font-size="11" text-anchor="middle" fill="#818CF8">React Query</text></g><g transform="translate(850 296)"><rect width="84" height="26" rx="13" fill="rgba(129,140,248,0.1)" stroke="rgba(129,140,248,0.4)"/><text class="mono" x="42" y="17" font-size="11" text-anchor="middle" fill="#818CF8">REST APIs</text></g>
   </g>
-  <text class="mono" x="40" y="368" font-size="11" fill="#8E8E93">AMP Elevated Social India Private Limited · Siharilabs Private Limited (Chatverce platform) · Freelance: Karmaadhar</text>
+  <text class="mono" x="40" y="368" font-size="11" fill="#8E8E93">AMP Elevated Social India (Pankhuri) · Siharilabs (Chatverce platform) · Freelance: Karmaadhar</text>
   
 </svg>
