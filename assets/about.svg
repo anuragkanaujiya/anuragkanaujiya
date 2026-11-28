@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 356" width="1200" height="356" role="img" aria-labelledby="about-t">
+  <title id="about-t">about</title>
+  <defs>
+    <linearGradient id="about-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0A0B"/><stop offset="1" stop-color="#000000"/></linearGradient>
+    <radialGradient id="about-glow" cx="90%" cy="0%" r="75%"><stop offset="0" stop-color="#0080FF" stop-opacity=".38"/><stop offset="1" stop-color="#0080FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="about-glow2" cx="4%" cy="105%" r="50%"><stop offset="0" stop-color="#FF3B30" stop-opacity=".16"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient>
+    <linearGradient id="about-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4DA6FF"/><stop offset="1" stop-color="#0080FF"/></linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="1200" height="356" rx="20" fill="url(#about-bg)"/>
+  <rect width="1200" height="356" rx="20" fill="url(#about-glow)"/><rect width="1200" height="356" rx="20" fill="url(#about-glow2)"/>
+  <rect x=".5" y=".5" width="1199" height="355" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
+  
+  <g class="rise">
+    <text x="56" y="92" class="sans" font-size="16" fill="#A1A1A6">Full Stack Developer building scalable, high-performance web apps with</text>
+    <text x="56" y="119" class="sans" font-size="16" fill="#A1A1A6">Next.js, React, GSAP, Tailwind and Node.js. I ship production features end</text>
+    <text x="56" y="146" class="sans" font-size="16" fill="#A1A1A6">to end — responsive UI, real-time communication, REST APIs and database</text>
+    <text x="56" y="173" class="sans" font-size="16" fill="#A1A1A6">work — with a strong focus on clean architecture and smooth, animated</text>
+    <text x="56" y="200" class="sans" font-size="16" fill="#A1A1A6">experiences.</text>
+  </g>
+  <g transform="translate(680 70)">
+    <rect width="156" height="116" rx="16" fill="#1C1C1E" stroke="#FFF" stroke-opacity=".08"/>
+    <text class="sans" x="18" y="52" font-size="30" font-weight="700" letter-spacing="-.5" fill="#FFFFFF">7</text>
+    <text class="mono" x="18" y="76" font-size="10.5" letter-spacing="1" fill="#4DA6FF">PROJECTS SHIPPED</text>
+    <text class="sans" x="18" y="96" font-size="11.5" fill="#8E8E93">live on the web</text>
+  </g>
+  <g transform="translate(848 70)">
+    <rect width="156" height="116" rx="16" fill="#1C1C1E" stroke="#FFF" stroke-opacity=".08"/>
+    <text class="sans" x="18" y="52" font-size="30" font-weight="700" letter-spacing="-.5" fill="#FFFFFF">Apr '26</text>
+    <text class="mono" x="18" y="76" font-size="10.5" letter-spacing="1" fill="#4DA6FF">FULL-TIME</text>
+    <text class="sans" x="18" y="96" font-size="11.5" fill="#8E8E93">converted from intern</text>
+  </g>
+  <g transform="translate(1016 70)">
+    <rect width="156" height="116" rx="16" fill="#1C1C1E" stroke="#FFF" stroke-opacity=".08"/>
+    <text class="sans" x="18" y="52" font-size="30" font-weight="700" letter-spacing="-.5" fill="#FFFFFF">3,593</text>
+    <text class="mono" x="18" y="76" font-size="10.5" letter-spacing="1" fill="#4DA6FF">CONTRIBUTIONS</text>
+    <text class="sans" x="18" y="96" font-size="11.5" fill="#8E8E93">in the last year</text>
+  </g>
+  <g transform="translate(56 252)">
+    <g transform="translate(0 0)"><text class="mono" font-size="10.5" letter-spacing="2" fill="#4DA6FF">ROLE</text><text class="sans" y="20" font-size="14.5" fill="#FFFFFF">Software Engineer @ Siharilabs</text></g>
+    <g transform="translate(400 0)"><text class="mono" font-size="10.5" letter-spacing="2" fill="#4DA6FF">EDUCATION</text><text class="sans" y="20" font-size="14.5" fill="#FFFFFF">B.C.A. · S.R. College · 2023 – 2026</text></g>
+    <g transform="translate(0 44)"><text class="mono" font-size="10.5" letter-spacing="2" fill="#4DA6FF">BASED IN</text><text class="sans" y="20" font-size="14.5" fill="#FFFFFF">Jhansi, Uttar Pradesh</text></g>
+    <g transform="translate(400 44)"><text class="mono" font-size="10.5" letter-spacing="2" fill="#4DA6FF">EXPLORING</text><text class="sans" y="20" font-size="14.5" fill="#FFFFFF">AI agents · real-time systems · 3D web</text></g>
+  </g>
+</svg>

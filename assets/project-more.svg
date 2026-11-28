@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 232" width="590" height="232" role="img" aria-labelledby="project-more-t">
+  <title id="project-more-t">project-more</title>
+  <defs>
+    <linearGradient id="project-more-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0A0B"/><stop offset="1" stop-color="#000000"/></linearGradient>
+    <radialGradient id="project-more-glow" cx="90%" cy="0%" r="75%"><stop offset="0" stop-color="#0080FF" stop-opacity=".38"/><stop offset="1" stop-color="#0080FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="project-more-glow2" cx="4%" cy="105%" r="50%"><stop offset="0" stop-color="#FF3B30" stop-opacity=".16"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient>
+    <linearGradient id="project-more-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4DA6FF"/><stop offset="1" stop-color="#0080FF"/></linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="590" height="232" rx="20" fill="url(#project-more-bg)"/>
+  <rect width="590" height="232" rx="20" fill="url(#project-more-glow)"/><rect width="590" height="232" rx="20" fill="url(#project-more-glow2)"/>
+  <rect x=".5" y=".5" width="589" height="231" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
+  
+  <rect x="28" y="0" width="40" height="3" rx="1.5" fill="#0080FF"/>
+  <text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="#4DA6FF">PORTFOLIO</text>
+  <text class="sans" x="28" y="76" font-size="26" font-weight="700" letter-spacing="-.5" fill="#FFFFFF">See the full</text>
+  <text class="sans" x="28" y="108" font-size="26" font-weight="700" letter-spacing="-.5" fill="url(#project-more-grad)">case studies →</text>
+  <text class="sans" x="28" y="146" font-size="13" fill="#A1A1A6">Screenshots, stack breakdowns and highlights for every project.</text>
+  <text class="mono" x="28" y="212" font-size="10.5" fill="#4DA6FF">portfolio-chi-navy-36.vercel.app ↗</text>
+  <g transform="translate(500 120)"><circle r="42" fill="none" stroke="#0080FF" stroke-opacity=".4" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></circle><circle r="26" fill="#1C1C1E" stroke="#0080FF" stroke-opacity=".6"/><text class="mono" y="5" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">AK</text></g>
+</svg>
