@@ -146,8 +146,8 @@ const write = (name, svg) => {
     <pattern id="hero-grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="${C.ink}" stroke-opacity=".045"/></pattern>
     <linearGradient id="hero-gridfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".8" stop-color="#fff" stop-opacity=".15"/></linearGradient>
     <mask id="hero-gridmask"><rect width="1200" height="460" fill="url(#hero-gridfade)"/></mask>
-    <linearGradient id="hero-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".34" stop-color="#fff"/></linearGradient>
-    <mask id="hero-fade" maskUnits="userSpaceOnUse" x="740" y="0" width="470" height="460"><rect x="740" y="0" width="470" height="460" fill="url(#hero-mf)"/></mask>
+    <linearGradient id="hero-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".3" stop-color="#fff"/></linearGradient>
+    <mask id="hero-fade" maskUnits="userSpaceOnUse" x="610" y="0" width="620" height="460"><rect x="610" y="0" width="620" height="460" fill="url(#hero-mf)"/></mask>
     <linearGradient id="hero-bottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}"/></linearGradient>
     <linearGradient id="hero-tk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <mask id="hero-tkmask" maskUnits="userSpaceOnUse" x="0" y="404" width="1200" height="40"><rect x="0" y="404" width="1200" height="40" fill="url(#hero-tk)"/></mask>
@@ -159,8 +159,8 @@ const write = (name, svg) => {
     <circle cx="985" cy="215" r="150" fill="none" stroke="${C.glow}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 10"><animateTransform attributeName="transform" type="rotate" from="0 985 215" to="360 985 215" dur="50s" repeatCount="indefinite"/></circle>
     <g><circle cx="985" cy="19" r="5" fill="${C.glow}"/><animateTransform attributeName="transform" type="rotate" from="0 985 215" to="360 985 215" dur="16s" repeatCount="indefinite"/></g>
     ${LIGHT
-      ? `<g class="photo-in"><clipPath id="hero-pclip"><rect x="790" y="-30" width="440" height="426" rx="30"/></clipPath><rect x="790" y="-30" width="440" height="426" rx="30" fill="#000"/><image href="data:image/jpeg;base64,${PHOTO}" x="760" y="0" width="470" height="587" preserveAspectRatio="xMidYMin slice" clip-path="url(#hero-pclip)"/><rect x="790.5" y="-29.5" width="439" height="425" rx="29.5" fill="none" stroke="${C.accent}" stroke-opacity=".55" stroke-width="1.5"/></g>`
-      : `<g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="740" y="0" width="470" height="587" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
+      ? `<g class="photo-in"><clipPath id="hero-pclip"><rect x="730" y="-30" width="500" height="426" rx="30"/></clipPath><rect x="730" y="-30" width="500" height="426" rx="30" fill="#000"/><image href="data:image/jpeg;base64,${PHOTO}" x="690" y="-24" width="600" height="750" preserveAspectRatio="xMidYMin slice" clip-path="url(#hero-pclip)"/><rect x="730.5" y="-29.5" width="499" height="425" rx="29.5" fill="none" stroke="${C.accent}" stroke-opacity=".55" stroke-width="1.5"/></g>`
+      : `<g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="610" y="-24" width="620" height="775" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
     <rect x="0" y="330" width="1200" height="130" fill="url(#hero-bottom)"/>`}
   </g>
   <g class="rise">
@@ -173,14 +173,14 @@ const write = (name, svg) => {
   <circle cx="700" cy="330" r="4" fill="${C.glow}" class="twinkle" style="animation-delay:3s"/>
   ${[[640, 70], [560, 120], [610, 210], [470, 60], [720, 250], [330, 40], [1150, 380]].map(([x, y], i) => `<circle class="twinkle" style="animation-delay:${(i * 0.55).toFixed(2)}s" cx="${x}" cy="${y}" r="${i % 2 ? 1.6 : 2.2}" fill="${i % 3 === 0 ? C.glow : C.accentPale}"/>`).join("")}
   ${float(990, 330, "CURRENTLY", "AMP · Founding Eng", 0, 6)}
-  ${float(1058, 64, "Next.js", "", 1.2, 5)}
+  ${float(1062, 70, "Next.js", "", 1.2, 5)}
   ${float(720, 330, "GSAP", "", 2.1, 7)}
   <g mask="url(#hero-tkmask)"><g transform="translate(0 424)">
     <g><animateTransform attributeName="transform" type="translate" from="0 0" to="${-Math.round(total)} 0" dur="${Math.round(total / 55)}s" repeatCount="indefinite"/>
       <g transform="translate(40 0)">${items}</g><g transform="translate(${Math.round(total) + 40} 0)">${items}</g><g transform="translate(${Math.round(total) * 2 + 40} 0)">${items}</g>
     </g></g></g>
   <path d="M40 396 H1160" stroke="${C.ink}" stroke-opacity=".1"/>`;
-  write("hero.svg", frame(1200, 460, "hero", body));
+  write("hero.svg", frame(1200, 460, "hero", `<defs><radialGradient id="hero-lg" cx="18%" cy="85%" r="55%"><stop offset="0" stop-color="${C.accent}" stop-opacity="${LIGHT ? 0.1 : 0.2}"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="460" rx="20" fill="url(#hero-lg)"/>` + body, { orb: false }));
 }
 
 /* --------------------------- SOCIAL BUTTONS ------------------------- */
