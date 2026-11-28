@@ -65,7 +65,7 @@ function chipRow(x, y, labels, maxW, opts) {
   return { svg: out, bottom: cy + 26 };
 }
 
-function frame(w, h, id, body, { orb = true } = {}) {
+function frame(w, h, id, body, { orb = true, trace = false } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="${id}-t">
   <title id="${id}-t">${id}</title>
   <defs>
@@ -79,12 +79,20 @@ function frame(w, h, id, body, { orb = true } = {}) {
     .mono { font-family: ${MONO}; }
     .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}
+    .pop { animation: pop .7s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+    .trace { stroke-dasharray: 12 88; stroke-dashoffset: 100; animation: trace 7s linear infinite; }
+    @keyframes trace { to { stroke-dashoffset: 0; } }
+    .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s cubic-bezier(.65,0,.35,1) .6s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw { stroke-dashoffset: 0; } }
   </style>
   <rect width="${w}" height="${h}" rx="20" fill="url(#${id}-bg)"/>
   ${orb ? `<rect width="${w}" height="${h}" rx="20" fill="url(#${id}-glow)"/><rect width="${w}" height="${h}" rx="20" fill="url(#${id}-glow2)"/>` : ""}
   <rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
   ${body}
+  ${trace ? `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="19.5" fill="none" stroke="${C.accentSoft}" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace"/>` : ""}
 </svg>
 `;
 }
@@ -263,13 +271,13 @@ projects.forEach(([title, cat, desc, tech, date, url, featured], i) => {
   const chips = chipRow(28, 150, tech, 534).svg;
   const body = `
   <rect x="28" y="0" width="${featured ? 64 : 40}" height="3" rx="1.5" fill="${featured ? C.glow : C.accent}"/>
-  <text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="${C.accentSoft}">${esc(cat)}</text>
-  <text class="sans" x="28" y="68" font-size="22" font-weight="700" letter-spacing="-.4" fill="${C.text}">${esc(title)}</text>
-  ${lines(ds, 28, 94, 19, `class="sans" font-size="13" fill="${C.muted}"`)}
-  ${chips}
+  <g class="rise d1"><text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="${C.accentSoft}">${esc(cat)}</text>
+  <text class="sans" x="28" y="68" font-size="22" font-weight="700" letter-spacing="-.4" fill="${C.text}">${esc(title)}</text></g>
+  <g class="rise d2">${lines(ds, 28, 94, 19, `class="sans" font-size="13" fill="${C.muted}"`)}</g>
+  <g class="pop d3">${chips}</g>
   <text class="mono" x="28" y="212" font-size="10.5" fill="${C.dim}">${esc(date)}</text>
   <text class="mono" x="562" y="212" font-size="10.5" text-anchor="end" fill="${C.accentSoft}">${esc(url.replace(/^https?:\/\//, "").replace(/\/$/, ""))} ↗</text>`;
-  write(`${id}.svg`, frame(590, 232, id, body));
+  write(`${id}.svg`, frame(590, 232, id, body, { trace: true }));
 });
 // 8th card: more on portfolio
 write(
@@ -329,14 +337,22 @@ write(
   } catch {}
   const items = [[total, "CONTRIBUTIONS"], [active, "ACTIVE DAYS"], ["7", "PROJECTS"], ["2026", "SIHARILABS"]];
   const body = `
-  <defs><clipPath id="card-clip"><rect x="24" y="24" width="400" height="212" rx="14"/></clipPath></defs>
-  <image href="data:image/jpeg;base64,${b64("anurag-detail.jpg")}" x="24" y="24" width="400" height="212" preserveAspectRatio="xMidYMid slice" clip-path="url(#card-clip)"/>
-  <rect x="24" y="24" width="400" height="212" rx="14" fill="none" stroke="${C.accent}" stroke-opacity=".6"/>
-  <text class="mono" x="460" y="58" font-size="11" letter-spacing="3" fill="${C.accentSoft}">BUILDER ID · ANURAG KANAUJIYA</text>
-  <text class="sans" x="458" y="104" font-size="34" font-weight="700" letter-spacing="-1" fill="${C.text}">Software Engineer, <tspan fill="url(#card-grad)">Siharilabs</tspan></text>
-  <text class="sans" x="460" y="134" font-size="15" fill="${C.muted}">Public dashboard · snapshot ${new Date().toISOString().slice(0, 10)}</text>
-  ${items.map(([v, l], i) => `<g transform="translate(${460 + i * 170} 186)"><text class="sans" font-size="30" font-weight="700" letter-spacing="-.5" fill="${C.text}">${v}</text><text class="mono" y="22" font-size="10" letter-spacing="1.6" fill="${C.dim}">${l}</text></g>`).join("")}`;
-  write("profile-card.svg", frame(1200, 260, "card", body));
+  <defs>
+    <clipPath id="card-clip"><rect x="24" y="24" width="400" height="212" rx="14"/></clipPath>
+    <linearGradient id="card-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.accent}" stop-opacity="0"/><stop offset=".85" stop-color="${C.accentSoft}" stop-opacity=".35"/><stop offset="1" stop-color="${C.accentPale}" stop-opacity=".9"/></linearGradient>
+  </defs>
+  <g class="rise">
+    <image href="data:image/jpeg;base64,${b64("anurag-detail.jpg")}" x="24" y="24" width="400" height="212" preserveAspectRatio="xMidYMid slice" clip-path="url(#card-clip)"/>
+    <g clip-path="url(#card-clip)"><rect x="24" y="-60" width="400" height="60" fill="url(#card-scan)"><animateTransform attributeName="transform" type="translate" values="0 24;0 296;0 296" keyTimes="0;.55;1" dur="5s" repeatCount="indefinite"/></rect></g>
+    <rect x="24" y="24" width="400" height="212" rx="14" fill="none" stroke="${C.accent}" stroke-opacity=".6"/>
+  </g>
+  <g class="rise d1"><circle cx="468" cy="53" r="4" fill="${C.green}"><animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/></circle>
+  <text class="mono" x="482" y="58" font-size="11" letter-spacing="3" fill="${C.accentSoft}">BUILDER ID · ANURAG KANAUJIYA</text></g>
+  <g class="rise d2"><text class="sans" x="458" y="104" font-size="34" font-weight="700" letter-spacing="-1" fill="${C.text}">Software Engineer, <tspan fill="url(#card-grad)">Siharilabs</tspan></text></g>
+  <path d="M460 116 H700" stroke="${C.glow}" stroke-width="3" stroke-linecap="round" pathLength="100" class="draw"/>
+  <g class="rise d3"><text class="sans" x="460" y="144" font-size="15" fill="${C.muted}">Public dashboard · snapshot ${new Date().toISOString().slice(0, 10)}</text></g>
+  ${items.map(([v, l], i) => `<g transform="translate(${460 + i * 170} 186)"><g class="pop d${i + 3}"><text class="sans" font-size="30" font-weight="700" letter-spacing="-.5" fill="${C.text}">${v}</text><text class="mono" y="22" font-size="10" letter-spacing="1.6" fill="${C.dim}">${l}</text></g></g>`).join("")}`;
+  write("profile-card.svg", frame(1200, 260, "card", body, { trace: true }));
 }
 
 /* ------------------------------ FOOTER ------------------------------ */

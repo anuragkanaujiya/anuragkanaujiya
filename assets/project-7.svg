@@ -11,18 +11,26 @@
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
     .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}
+    .pop { animation: pop .7s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+    .trace { stroke-dasharray: 12 88; stroke-dashoffset: 100; animation: trace 7s linear infinite; }
+    @keyframes trace { to { stroke-dashoffset: 0; } }
+    .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s cubic-bezier(.65,0,.35,1) .6s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw { stroke-dashoffset: 0; } }
   </style>
   <rect width="590" height="232" rx="20" fill="url(#project-7-bg)"/>
   <rect width="590" height="232" rx="20" fill="url(#project-7-glow)"/><rect width="590" height="232" rx="20" fill="url(#project-7-glow2)"/>
   <rect x=".5" y=".5" width="589" height="231" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
   
   <rect x="28" y="0" width="40" height="3" rx="1.5" fill="#0080FF"/>
-  <text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="#4DA6FF">FRONTEND · ANIMATION</text>
-  <text class="sans" x="28" y="68" font-size="22" font-weight="700" letter-spacing="-.4" fill="#FFFFFF">K72 Website Clone</text>
-  <text x="28" y="94" class="sans" font-size="13" fill="#A1A1A6">Recreation of the award-winning K72 site with advanced GSAP</text>
-    <text x="28" y="113" class="sans" font-size="13" fill="#A1A1A6">scroll and hover animations across devices.</text>
-  <g transform="translate(28 150)"><rect width="57" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="28.5" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">React</text></g><g transform="translate(93 150)"><rect width="50" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="25" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">GSAP</text></g><g transform="translate(151 150)"><rect width="77" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="38.5" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">Tailwind</text></g>
+  <g class="rise d1"><text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="#4DA6FF">FRONTEND · ANIMATION</text>
+  <text class="sans" x="28" y="68" font-size="22" font-weight="700" letter-spacing="-.4" fill="#FFFFFF">K72 Website Clone</text></g>
+  <g class="rise d2"><text x="28" y="94" class="sans" font-size="13" fill="#A1A1A6">Recreation of the award-winning K72 site with advanced GSAP</text>
+    <text x="28" y="113" class="sans" font-size="13" fill="#A1A1A6">scroll and hover animations across devices.</text></g>
+  <g class="pop d3"><g transform="translate(28 150)"><rect width="57" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="28.5" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">React</text></g><g transform="translate(93 150)"><rect width="50" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="25" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">GSAP</text></g><g transform="translate(151 150)"><rect width="77" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="38.5" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">Tailwind</text></g></g>
   <text class="mono" x="28" y="212" font-size="10.5" fill="#8E8E93">Nov – Dec 2025</text>
   <text class="mono" x="562" y="212" font-size="10.5" text-anchor="end" fill="#4DA6FF">k72-clone.vercel.app ↗</text>
+  <rect x=".5" y=".5" width="589" height="231" rx="19.5" fill="none" stroke="#4DA6FF" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace"/>
 </svg>

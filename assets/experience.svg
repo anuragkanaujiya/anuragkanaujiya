@@ -11,7 +11,14 @@
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
     .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}
+    .pop { animation: pop .7s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+    .trace { stroke-dasharray: 12 88; stroke-dashoffset: 100; animation: trace 7s linear infinite; }
+    @keyframes trace { to { stroke-dashoffset: 0; } }
+    .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s cubic-bezier(.65,0,.35,1) .6s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw { stroke-dashoffset: 0; } }
   </style>
   <rect width="1200" height="372" rx="20" fill="url(#experience-bg)"/>
   <rect width="1200" height="372" rx="20" fill="url(#experience-glow)"/><rect width="1200" height="372" rx="20" fill="url(#experience-glow2)"/>
@@ -44,4 +51,5 @@
     <g transform="translate(632 252)"><rect width="70" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="35" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">Next.js</text></g><g transform="translate(710 252)"><rect width="105" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="52.5" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">Tailwind CSS</text></g><g transform="translate(823 252)"><rect width="98" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="49" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">React Query</text></g><g transform="translate(929 252)"><rect width="84" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="42" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">REST APIs</text></g>
   </g>
   <text class="mono" x="40" y="350" font-size="11" fill="#8E8E93">Siharilabs Private Limited · Chatverce platform · Next.js, WhatsApp Business API, PostgreSQL</text>
+  
 </svg>

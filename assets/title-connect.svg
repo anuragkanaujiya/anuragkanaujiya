@@ -11,7 +11,14 @@
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
     .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}
+    .pop { animation: pop .7s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+    .trace { stroke-dasharray: 12 88; stroke-dashoffset: 100; animation: trace 7s linear infinite; }
+    @keyframes trace { to { stroke-dashoffset: 0; } }
+    .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s cubic-bezier(.65,0,.35,1) .6s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw { stroke-dashoffset: 0; } }
   </style>
   
   
@@ -20,4 +27,5 @@
   <text class="mono" x="4" y="30" font-size="12" letter-spacing="3" fill="#4DA6FF">06 · CONNECT</text>
   <text class="sans" x="2" y="72" font-size="36" font-weight="700" letter-spacing="-1" fill="#FFFFFF">Let's build <tspan fill="url(#title-connect-grad)">something fast.</tspan></text>
   <rect x="4" y="88" width="44" height="3" rx="1.5" fill="#FF3B30"/>
+  
 </svg>

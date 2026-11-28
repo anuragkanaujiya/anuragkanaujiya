@@ -11,7 +11,14 @@
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
     .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}
+    .pop { animation: pop .7s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+    .trace { stroke-dasharray: 12 88; stroke-dashoffset: 100; animation: trace 7s linear infinite; }
+    @keyframes trace { to { stroke-dashoffset: 0; } }
+    .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s cubic-bezier(.65,0,.35,1) .6s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw { stroke-dashoffset: 0; } }
   </style>
   <rect width="590" height="232" rx="20" fill="url(#project-more-bg)"/>
   <rect width="590" height="232" rx="20" fill="url(#project-more-glow)"/><rect width="590" height="232" rx="20" fill="url(#project-more-glow2)"/>
@@ -24,4 +31,5 @@
   <text class="sans" x="28" y="146" font-size="13" fill="#A1A1A6">Screenshots, stack breakdowns and highlights for every project.</text>
   <text class="mono" x="28" y="212" font-size="10.5" fill="#4DA6FF">portfolio-chi-navy-36.vercel.app ↗</text>
   <g transform="translate(500 120)"><circle r="42" fill="none" stroke="#0080FF" stroke-opacity=".4" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></circle><circle r="26" fill="#1C1C1E" stroke="#0080FF" stroke-opacity=".6"/><text class="mono" y="5" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">AK</text></g>
+  
 </svg>
