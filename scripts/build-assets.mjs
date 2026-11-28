@@ -125,7 +125,7 @@ const write = (name, svg) => {
 
 /* ------------------------------- HERO ------------------------------- */
 {
-  const PHOTO = b64("anurag.jpg");
+  const PHOTO = b64("anurag-hero.jpg");
   const roles = ["Founding Engineer @ AMP", "Next.js & React Architect", "Real-Time & AI Systems"];
   const cycle = roles.length * 3;
   const roleSvg = roles
@@ -146,8 +146,8 @@ const write = (name, svg) => {
     <pattern id="hero-grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="${C.ink}" stroke-opacity=".045"/></pattern>
     <linearGradient id="hero-gridfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".8" stop-color="#fff" stop-opacity=".15"/></linearGradient>
     <mask id="hero-gridmask"><rect width="1200" height="460" fill="url(#hero-gridfade)"/></mask>
-    <linearGradient id="hero-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".36" stop-color="#fff"/></linearGradient>
-    <mask id="hero-fade" maskUnits="userSpaceOnUse" x="700" y="0" width="500" height="460"><rect x="700" y="0" width="500" height="460" fill="url(#hero-mf)"/></mask>
+    <linearGradient id="hero-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".34" stop-color="#fff"/></linearGradient>
+    <mask id="hero-fade" maskUnits="userSpaceOnUse" x="740" y="0" width="470" height="460"><rect x="740" y="0" width="470" height="460" fill="url(#hero-mf)"/></mask>
     <linearGradient id="hero-bottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}"/></linearGradient>
     <linearGradient id="hero-tk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <mask id="hero-tkmask" maskUnits="userSpaceOnUse" x="0" y="404" width="1200" height="40"><rect x="0" y="404" width="1200" height="40" fill="url(#hero-tk)"/></mask>
@@ -160,7 +160,7 @@ const write = (name, svg) => {
     <g><circle cx="985" cy="19" r="5" fill="${C.glow}"/><animateTransform attributeName="transform" type="rotate" from="0 985 215" to="360 985 215" dur="16s" repeatCount="indefinite"/></g>
     ${LIGHT
       ? `<g class="photo-in"><clipPath id="hero-pclip"><rect x="800" y="34" width="360" height="352" rx="28"/></clipPath><rect x="800" y="34" width="360" height="352" rx="28" fill="#000"/><image href="data:image/jpeg;base64,${PHOTO}" x="760" y="30" width="440" height="550" preserveAspectRatio="xMidYMin slice" clip-path="url(#hero-pclip)"/><rect x="800.5" y="34.5" width="359" height="351" rx="27.5" fill="none" stroke="${C.accent}" stroke-opacity=".6" stroke-width="1.5"/></g>`
-      : `<g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="690" y="14" width="500" height="625" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
+      : `<g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="740" y="14" width="470" height="587" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
     <rect x="0" y="330" width="1200" height="130" fill="url(#hero-bottom)"/>`}
   </g>
   <g class="rise">
