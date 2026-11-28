@@ -1,0 +1,33 @@
+{
+ "login": "anuragkanaujiya",
+ "fetchedAt": "2026-11-28T15:57:11.943Z",
+ "createdAt": "2024-12-12T14:28:20Z",
+ "followers": 1,
+ "publicRepos": 7,
+ "stars": 0,
+ "prs": 5,
+ "prsMerged": 5,
+ "issues": 9,
+ "languages": [
+  {
+   "name": "TypeScript",
+   "bytes": 1204007
+  },
+  {
+   "name": "JavaScript",
+   "bytes": 241073
+  },
+  {
+   "name": "CSS",
+   "bytes": 59357
+  },
+  {
+   "name": "HTML",
+   "bytes": 28909
+  },
+  {
+   "name": "Python",
+   "bytes": 3574
+  }
+ ]
+}

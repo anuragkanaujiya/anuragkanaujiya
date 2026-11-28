@@ -1,4 +1,4 @@
-name: Refresh contribution snake
+name: Refresh profile graphics
 
 on:
   schedule:
@@ -29,19 +29,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/fetch-contributions.mjs
 
+      - name: Fetch public GitHub stats
+        env:
+          GH_USERNAME: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/fetch-github-stats.mjs
+
       - name: Render snake SVG (dark + light)
         run: |
           node scripts/build-snake.mjs
           THEME=light node scripts/build-snake.mjs
 
+      - name: Render stats, languages and ID card (dark + light)
+        run: |
+          ONLY=stats,langs,id-card node scripts/build-assets.mjs
+          ONLY=stats,langs,id-card THEME=light node scripts/build-assets.mjs
+
       - name: Commit if changed
         run: |
-          git add data/contributions.json assets/contribution-snake.svg assets/contribution-snake-light.svg
+          git add data assets/contribution-snake.svg assets/contribution-snake-light.svg assets/stats.svg assets/stats-light.svg assets/langs.svg assets/langs-light.svg assets/id-card.svg assets/id-card-light.svg
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh contribution snake"
+          git commit -m "chore: refresh profile graphics"
           git push
