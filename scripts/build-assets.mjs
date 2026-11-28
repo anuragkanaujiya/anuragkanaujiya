@@ -630,12 +630,12 @@ write(
     <image id="idc-img" href="data:image/jpeg;base64,${b64("anurag.jpg")}" x="100" y="238" width="336" height="420" preserveAspectRatio="xMidYMin slice"/>
     ${clips}
     <clipPath id="idc-photo"><rect x="115" y="253" width="306" height="235" rx="12"/></clipPath>
-    <clipPath id="idc-outer"><rect x="1" y="1" width="1198" height="758" rx="22"/></clipPath>
+    <clipPath id="idc-outer"><rect x="0" y="0" width="1200" height="760" rx="22"/></clipPath>
   </defs>
   <g clip-path="url(#idc-outer)">
     <ellipse cx="260" cy="400" rx="300" ry="360" fill="url(#idc-halo)"/>
     <ellipse cx="450" cy="720" rx="260" ry="260" fill="url(#idc-red)"/>
-    <rect x="2" y="2" width="1196" height="756" fill="url(#idc-dots)"/>
+    <rect x="0" y="0" width="1200" height="760" fill="url(#idc-dots)"/>
     <text x="37" y="178" font-size="100" style="fill:${C.ghost1}">THE</text>
     <text x="37" y="266" font-size="100" style="fill:${C.ghost1}">BUILDER.</text>
     <text x="38" y="716" font-size="49" style="fill:${C.ghost2}">BEHIND THE CODE.</text>
@@ -691,9 +691,8 @@ write(
       <use href="#idc-img" clip-path="url(#idc-photo)"/>
       <text class="bt" x="115" y="528" font-size="36">ANURAG</text><text class="bt" x="115" y="564" font-size="36">KANAUJIYA</text>
     </g>
-  </g>
-  <rect x="1" y="1" width="1198" height="758" rx="22" fill="none" stroke="${C.ink}" stroke-opacity=".12"/>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="idc-t idc-d"><title id="idc-t">Anurag Kanaujiya — builder ID</title><desc id="idc-d">Animated ID badge: Founding Engineer at AMP Elevated Social India, Jhansi India. ${total} contributions in the last year, ${active} active days, longest streak ${best} days. Snapshot ${snap}.</desc><rect width="1200" height="760" rx="22" fill="${C.bg}"/>${body}</svg>
+  </g>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="idc-t idc-d"><title id="idc-t">Anurag Kanaujiya — builder ID</title><desc id="idc-d">Animated ID badge: Founding Engineer at AMP Elevated Social India, Jhansi India. ${total} contributions in the last year, ${active} active days, longest streak ${best} days. Snapshot ${snap}.</desc><rect width="1200" height="760" rx="22" fill="${C.bg}"/><rect x=".5" y=".5" width="1199" height="759" rx="21.5" fill="none" stroke="${C.ink}" stroke-opacity=".12"/>${body}</svg>
 `;
   write("id-card.svg", svg);
 }
