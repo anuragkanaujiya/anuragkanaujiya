@@ -3,10 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://portfolio-chi-navy-36.vercel.app"><img src="https://img.shields.io/badge/Portfolio-portfolio--chi--navy--36.vercel.app-0080FF?style=for-the-badge&labelColor=000000&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://linkedin.com/in/anurag-kanaujiya-70a9bb323"><img src="https://img.shields.io/badge/LinkedIn-anurag--kanaujiya-0080FF?style=for-the-badge&labelColor=000000&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU2di01LjU3YzAtMS4zMy0uMDItMy4wNC0xLjg1LTMuMDQtMS44NiAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjhaTTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEzIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTNaTTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDVaTTIyLjIyIDBIMS43N0MuNzkgMCAwIC43NyAwIDEuNzN2MjAuNTRDMCAyMy4yMy43OSAyNCAxLjc3IDI0aDIwLjQ1Yy45OCAwIDEuNzgtLjc3IDEuNzgtMS43M1YxLjczQzI0IC43NyAyMy4yIDAgMjIuMjIgMFoiLz48L3N2Zz4=" alt="LinkedIn" /></a>
-  <a href="mailto:anuroy0120@gmail.com"><img src="https://img.shields.io/badge/Email-anuroy0120@gmail.com-0080FF?style=for-the-badge&labelColor=000000&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="https://instagram.com/anurag_developer_"><img src="https://img.shields.io/badge/Instagram-@anurag__developer__-FF3B30?style=for-the-badge&labelColor=000000&logo=instagram&logoColor=white" alt="Instagram" /></a>
+  <a href="https://portfolio-chi-navy-36.vercel.app"><img src="./assets/social-portfolio.svg" width="19%" alt="Portfolio" /></a>
+  <a href="https://linkedin.com/in/anurag-kanaujiya-70a9bb323"><img src="./assets/social-linkedin.svg" width="19%" alt="LinkedIn" /></a>
+  <a href="https://github.com/anuragkanaujiya"><img src="./assets/social-github.svg" width="19%" alt="GitHub" /></a>
+  <a href="mailto:anuroy0120@gmail.com"><img src="./assets/social-email.svg" width="19%" alt="Email" /></a>
+  <a href="https://instagram.com/anurag_developer_"><img src="./assets/social-instagram.svg" width="19%" alt="Instagram" /></a>
 </p>
 
 <img src="./assets/title-about.svg" width="100%" alt="01 About — Hello, I'm Anurag." />
@@ -53,10 +54,11 @@
 <img src="./assets/connect.svg" width="100%" alt="Got something worth building? Open to collabs, open source and feedback." />
 
 <p align="center">
-  <a href="https://portfolio-chi-navy-36.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0080FF?style=for-the-badge&labelColor=000000&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://linkedin.com/in/anurag-kanaujiya-70a9bb323"><img src="https://img.shields.io/badge/LinkedIn-0080FF?style=for-the-badge&labelColor=000000&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:anuroy0120@gmail.com"><img src="https://img.shields.io/badge/Email-0080FF?style=for-the-badge&labelColor=000000&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="https://instagram.com/anurag_developer_"><img src="https://img.shields.io/badge/Instagram-FF3B30?style=for-the-badge&labelColor=000000&logo=instagram&logoColor=white" alt="Instagram" /></a>
+  <a href="https://portfolio-chi-navy-36.vercel.app"><img src="./assets/social-portfolio.svg" width="19%" alt="Portfolio" /></a>
+  <a href="https://linkedin.com/in/anurag-kanaujiya-70a9bb323"><img src="./assets/social-linkedin.svg" width="19%" alt="LinkedIn" /></a>
+  <a href="https://github.com/anuragkanaujiya"><img src="./assets/social-github.svg" width="19%" alt="GitHub" /></a>
+  <a href="mailto:anuroy0120@gmail.com"><img src="./assets/social-email.svg" width="19%" alt="Email" /></a>
+  <a href="https://instagram.com/anurag_developer_"><img src="./assets/social-instagram.svg" width="19%" alt="Instagram" /></a>
 </p>
 
 <img src="./assets/footer.svg" width="100%" alt="Anurag Kanaujiya — fast, animated, production-grade." />

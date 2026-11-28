@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 64" width="210" height="64" role="img" aria-labelledby="social-email-t">
+  <title id="social-email-t">social-email</title>
+  <defs>
+    <linearGradient id="social-email-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0A0B"/><stop offset="1" stop-color="#000000"/></linearGradient>
+    <radialGradient id="social-email-glow" cx="90%" cy="0%" r="75%"><stop offset="0" stop-color="#0080FF" stop-opacity=".38"/><stop offset="1" stop-color="#0080FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="social-email-glow2" cx="4%" cy="105%" r="50%"><stop offset="0" stop-color="#FF3B30" stop-opacity=".16"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient>
+    <linearGradient id="social-email-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4DA6FF"/><stop offset="1" stop-color="#0080FF"/></linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}
+    .pop { animation: pop .7s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+    .trace { stroke-dasharray: 12 88; stroke-dashoffset: 100; animation: trace 7s linear infinite; }
+    @keyframes trace { to { stroke-dashoffset: 0; } }
+    .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s cubic-bezier(.65,0,.35,1) .6s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw { stroke-dashoffset: 0; } }
+  </style>
+  <rect width="210" height="64" rx="18" fill="url(#social-email-bg)"/>
+  
+  <rect x=".5" y=".5" width="209" height="63" rx="17.5" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
+  
+  <g class="rise d4">
+    <rect x="14" y="14" width="36" height="36" rx="11" fill="#FF3B30" fill-opacity=".14" stroke="#FF3B30" stroke-opacity=".4"/>
+    <g transform="translate(22 22) scale(.83)"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#FF3B30"/></g>
+    <text class="sans" x="62" y="30" font-size="15" font-weight="700" fill="#FFFFFF">Email</text>
+    <text class="mono" x="62" y="47" font-size="10" fill="#8E8E93">Say hello</text>
+    <g transform="translate(178 22)"><circle cx="10" cy="10" r="11" fill="#fff" fill-opacity=".06"/><path d="M5 15 L15 5 M7 5 H15 V13" stroke="#A1A1A6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <rect x=".5" y=".5" width="209" height="63" rx="17.5" fill="none" stroke="#4DA6FF" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace"/>
+</svg>
