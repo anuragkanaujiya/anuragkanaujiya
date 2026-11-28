@@ -33,7 +33,7 @@
   <rect width="590" height="232" rx="20" fill="url(#project-more-glow)"/><rect width="590" height="232" rx="20" fill="url(#project-more-glow2)"/>
   <rect x=".5" y=".5" width="589" height="231" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
   
-  <rect x="28" y="0" width="40" height="3" rx="1.5" fill="#0080FF"/>
+  <g><rect x="0" y="0" width="72" height="3" rx="1.5" fill="#0080FF"/><animateTransform attributeName="transform" type="translate" values="22 0;496 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="6s" repeatCount="indefinite"/></g>
   <text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="#4DA6FF">PORTFOLIO</text>
   <text class="sans" x="28" y="76" font-size="26" font-weight="700" letter-spacing="-.5" fill="#FFFFFF">See the full</text>
   <text class="sans" x="28" y="108" font-size="26" font-weight="700" letter-spacing="-.5" fill="url(#project-more-grad)">case studies →</text>

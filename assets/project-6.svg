@@ -33,7 +33,8 @@
   <rect width="590" height="232" rx="20" fill="url(#project-6-glow)"/><rect width="590" height="232" rx="20" fill="url(#project-6-glow2)"/>
   <rect x=".5" y=".5" width="589" height="231" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
   
-  <rect x="28" y="0" width="40" height="3" rx="1.5" fill="#0080FF"/>
+  <g><rect x="0" y="0" width="72" height="3" rx="1.5" fill="#0080FF"/><rect x="0" y="0" width="72" height="3" rx="1.5" fill="#0080FF" opacity=".5" filter="url(#bar-blur)"/><animateTransform attributeName="transform" type="translate" values="22 0;472 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="7s" begin="0s" repeatCount="indefinite"/></g>
+  <defs><filter id="bar-blur" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="3"/></filter></defs>
   <g class="rise d1"><text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="#4DA6FF">FULL STACK · WEB APP</text>
   <text class="sans" x="28" y="68" font-size="22" font-weight="700" letter-spacing="-.4" fill="#FFFFFF">Foodii Delivery</text></g>
   <g class="rise d2"><text x="28" y="94" class="sans" font-size="13" fill="#A1A1A6">Food delivery app with dynamic listings, cart workflows and</text>
