@@ -47,9 +47,9 @@
   </g>
   <g transform="translate(478 214)">
     <rect width="156" height="116" rx="16" fill="#1C1C1E" stroke="#FFFFFF" stroke-opacity=".08"/>
-    <text class="sans" x="18" y="52" font-size="30" font-weight="700" letter-spacing="-.5" fill="#FFFFFF">Apr '26</text>
-    <text class="mono" x="18" y="76" font-size="10.5" letter-spacing="1" fill="#4DA6FF">FULL-TIME</text>
-    <text class="sans" x="18" y="96" font-size="11.5" fill="#8E8E93">converted from intern</text>
+    <text class="sans" x="18" y="52" font-size="30" font-weight="700" letter-spacing="-.5" fill="#FFFFFF">AMP</text>
+    <text class="mono" x="18" y="76" font-size="10.5" letter-spacing="1" fill="#4DA6FF">FOUNDING ENGINEER</text>
+    <text class="sans" x="18" y="96" font-size="11.5" fill="#8E8E93">current role</text>
   </g>
   <g transform="translate(646 214)">
     <rect width="156" height="116" rx="16" fill="#1C1C1E" stroke="#FFFFFF" stroke-opacity=".08"/>
@@ -58,7 +58,7 @@
     <text class="sans" x="18" y="96" font-size="11.5" fill="#8E8E93">in the last year</text>
   </g>
   <g transform="translate(830 214)">
-    <g transform="translate(0 0)"><text class="mono" font-size="10.5" letter-spacing="2" fill="#4DA6FF">ROLE</text><text class="sans" y="20" font-size="14.5" fill="#FFFFFF">Software Engineer @ Siharilabs</text></g>
+    <g transform="translate(0 0)"><text class="mono" font-size="10.5" letter-spacing="2" fill="#4DA6FF">ROLE</text><text class="sans" y="20" font-size="14.5" fill="#FFFFFF">Founding Engineer @ AMP</text></g>
     <g transform="translate(0 44)"><text class="mono" font-size="10.5" letter-spacing="2" fill="#4DA6FF">EDUCATION</text><text class="sans" y="20" font-size="14.5" fill="#FFFFFF">B.C.A. · S.R. College · 2023 – 2026</text></g>
     <g transform="translate(0 88)"><text class="mono" font-size="10.5" letter-spacing="2" fill="#4DA6FF">BASED IN</text><text class="sans" y="20" font-size="14.5" fill="#FFFFFF">Jhansi, Uttar Pradesh</text></g>
     <g transform="translate(0 132)"><text class="mono" font-size="10.5" letter-spacing="2" fill="#4DA6FF">EXPLORING</text><text class="sans" y="20" font-size="14.5" fill="#FFFFFF">AI agents · real-time · 3D web</text></g>

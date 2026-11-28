@@ -32,8 +32,8 @@ const C = LIGHT
       floatBg: "rgba(20,20,24,.72)", ghost1: "#0B1A33", ghost2: "#102548",
     };
 const ACC = LIGHT
-  ? ["#0070F3", "#0891B2", "#4F46E5", "#0D9488", "#7C3AED", "#D97706", "#DB2777"]
-  : ["#0080FF", "#67E8F9", "#818CF8", "#2DD4BF", "#A78BFA", "#F59E0B", "#F472B6"];
+  ? ["#0070F3", "#0891B2", "#4F46E5", "#0D9488", "#7C3AED", "#D97706", "#DB2777", "#059669"]
+  : ["#0080FF", "#67E8F9", "#818CF8", "#2DD4BF", "#A78BFA", "#F59E0B", "#F472B6", "#34D399"];
 const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; };
 const hair = (a) => (LIGHT ? `rgba(15,23,42,${a})` : `rgba(255,255,255,${a})`);
 
@@ -126,7 +126,7 @@ const write = (name, svg) => {
 /* ------------------------------- HERO ------------------------------- */
 {
   const PHOTO = b64("anurag.jpg");
-  const roles = ["Software Engineer @ Siharilabs", "Next.js & React Architect", "Real-Time & AI Systems"];
+  const roles = ["Founding Engineer @ AMP", "Next.js & React Architect", "Real-Time & AI Systems"];
   const cycle = roles.length * 3;
   const roleSvg = roles
     .map((r, i) => {
@@ -172,7 +172,7 @@ const write = (name, svg) => {
   <path d="M66 352 H520 L560 330 H700" fill="none" stroke="${C.accent}" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="draw" style="animation-delay:1.6s"/>
   <circle cx="700" cy="330" r="4" fill="${C.glow}" class="twinkle" style="animation-delay:3s"/>
   ${[[640, 70], [560, 120], [610, 210], [470, 60], [720, 250], [330, 40], [1150, 380]].map(([x, y], i) => `<circle class="twinkle" style="animation-delay:${(i * 0.55).toFixed(2)}s" cx="${x}" cy="${y}" r="${i % 2 ? 1.6 : 2.2}" fill="${i % 3 === 0 ? C.glow : C.accentPale}"/>`).join("")}
-  ${float(1000, 330, "CURRENTLY", "Siharilabs · SWE", 0, 6)}
+  ${float(990, 330, "CURRENTLY", "AMP · Founding Eng", 0, 6)}
   ${float(1058, 64, "Next.js", "", 1.2, 5)}
   ${float(720, 330, "GSAP", "", 2.1, 7)}
   <g mask="url(#hero-tkmask)"><g transform="translate(0 424)">
@@ -248,7 +248,7 @@ function typed(arr, x, y, lh, attrs, start) {
   );
   const stats = [
     ["7", "projects shipped", "live on the web"],
-    ["Apr '26", "full-time", "converted from intern"],
+    ["AMP", "founding engineer", "current role"],
     ["3,593", "contributions", "in the last year"],
   ];
   const statSvg = stats
@@ -260,7 +260,7 @@ function typed(arr, x, y, lh, attrs, start) {
   </g>`)
     .join("\n  ");
   const facts = [
-    ["ROLE", "Software Engineer @ Siharilabs"],
+    ["ROLE", "Founding Engineer @ AMP"],
     ["EDUCATION", "B.C.A. · S.R. College · 2023 – 2026"],
     ["BASED IN", "Jhansi, Uttar Pradesh"],
     ["EXPLORING", "AI agents · real-time · 3D web"],
@@ -285,189 +285,95 @@ function typed(arr, x, y, lh, attrs, start) {
 {
   const jobs = [
     {
-      role: "Software Engineer",
-      meta: "Full-Time · Apr 2026 – Present",
-      now: true,
-      pts: [
-        "Maintain and ship production features on the Chatverce platform (Next.js, Tailwind)",
-        "Integrate Meta WhatsApp Business API workflows, messaging and webhooks",
-        "Work on Python services and PostgreSQL operations; diagnose and fix production issues",
-      ],
-      tech: ["Next.js", "TypeScript", "Python", "PostgreSQL", "WhatsApp API"],
+      role: "Founding Engineer", company: "AMP Elevated Social India Pvt. Ltd.", meta: "Full-Time · Now", now: true, col: ACC[0],
+      pts: ["Founding engineer on the core team, building the product from the ground up."],
+      tech: [],
     },
     {
-      role: "Full Stack Developer Intern",
-      meta: "Internship · Jan 2026 – Apr 2026",
-      now: false,
+      role: "Software Engineer", company: "Siharilabs Private Limited", meta: "Full-Time · From Apr 2026", now: false, col: ACC[1],
       pts: [
-        "Rebuilt the Chatverce frontend with Next.js and Tailwind for UI consistency and speed",
-        "Added React Query server-state caching and efficient data fetching",
+        "Shipped production features on the Chatverce platform (Next.js, Tailwind)",
+        "Integrated Meta WhatsApp Business API workflows and webhooks",
+        "Worked on Python services and PostgreSQL; fixed production issues",
+      ],
+      tech: ["Next.js", "Python", "PostgreSQL", "WhatsApp API"],
+    },
+    {
+      role: "Full Stack Developer Intern", company: "Siharilabs Private Limited", meta: "Internship · Jan – Apr 2026", now: false, col: ACC[2],
+      pts: [
+        "Rebuilt the Chatverce frontend with Next.js and Tailwind",
+        "Added React Query server-state caching",
         "Built responsive components and integrated backend APIs",
       ],
-      tech: ["Next.js", "Tailwind CSS", "React Query", "REST APIs"],
+      tech: ["Next.js", "Tailwind", "React Query", "REST APIs"],
     },
   ];
+  const CW = 372, CG = 22;
   const col = (j, i) => {
-    const x = 40 + i * 570;
-    let y = 106;
+    const x = 40 + i * (CW + CG);
+    let y = 134;
     const pts = j.pts
       .map((p, pi) => {
-        const ls = wrap(p, 62);
-        const out = `<g class="rise d${i * 3 + pi + 2}"><circle cx="${x + 22}" cy="${y - 4}" r="2.5" fill="${j.now ? C.glow : C.accentSoft}"/>${lines(ls, x + 36, y, 19, `class="sans" font-size="13.5" fill="${C.muted}"`)}</g>`;
+        const ls = wrap(p, 40);
+        const out = `<g class="rise d${i * 2 + pi + 2}"><circle cx="${x + 22}" cy="${y - 4}" r="2.5" fill="${j.col}"/>${lines(ls, x + 36, y, 19, `class="sans" font-size="13.5" fill="${C.muted}"`)}</g>`;
         y += ls.length * 19 + 8;
         return out;
       })
       .join("\n    ");
-    const chips = chipRow(x + 22, 252, j.tech, 500).svg;
-    return `<g class="pop d${i * 3 + 1}">
-    <rect x="${x}" y="28" width="550" height="298" rx="18" fill="${C.surface}" fill-opacity=".6" stroke="${j.now ? "rgba(0,128,255,.5)" : hair(.08)}"/>
-    <rect x="${x + .5}" y="28.5" width="549" height="297" rx="17.5" fill="none" stroke="${j.now ? C.accentSoft : C.dim}" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:${j.now ? 6 : 9}s"/>
-    <text class="mono" x="${x + 22}" y="58" font-size="10.5" letter-spacing="1.8" fill="${j.now ? C.accentSoft : C.dim}">${esc(j.meta.toUpperCase())}</text>
-    ${j.now ? `<g transform="translate(${x + 478} 44)"><circle cx="6" cy="9" r="4" fill="${C.green}"><animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/></circle><text class="mono" x="16" y="13" font-size="10.5" fill="${C.green}">NOW</text></g>` : ""}
-    <text class="sans" x="${x + 22}" y="88" font-size="22" font-weight="700" letter-spacing="-.4" fill="${C.text}">${esc(j.role)}</text>
+    const chips = j.tech.length ? chipRow(x + 22, 262, j.tech, CW - 44, { fill: rgba(j.col, 0.1), stroke: rgba(j.col, 0.4), color: j.col }).svg : "";
+    const mark = j.now ? `<text class="sans" x="${x + CW - 24}" y="226" font-size="92" font-weight="800" letter-spacing="-4" text-anchor="end" fill="${j.col}" fill-opacity=".1">AMP</text>` : "";
+    return `<g class="pop d${i * 2 + 1}">
+    <rect x="${x}" y="28" width="${CW}" height="312" rx="18" fill="${C.surface}" fill-opacity=".6" stroke="${rgba(j.col, j.now ? 0.55 : 0.25)}"/>
+    <rect x="${x + .5}" y="28.5" width="${CW - 1}" height="311" rx="17.5" fill="none" stroke="${j.col}" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:${j.now ? 6 : 9}s"/>
+    ${mark}
+    <text class="mono" x="${x + 22}" y="58" font-size="10.5" letter-spacing="1.8" fill="${j.col}">${esc(j.meta.toUpperCase())}</text>
+    ${j.now ? `<g transform="translate(${x + CW - 62} 44)"><circle cx="6" cy="9" r="4" fill="${C.green}"><animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/></circle><text class="mono" x="16" y="13" font-size="10.5" fill="${C.green}">NOW</text></g>` : ""}
+    <text class="sans" x="${x + 22}" y="90" font-size="22" font-weight="700" letter-spacing="-.4" fill="${C.text}">${esc(j.role)}</text>
+    <text class="sans" x="${x + 22}" y="112" font-size="13" font-weight="600" fill="${j.col}">${esc(j.company)}</text>
     ${pts}
     ${chips}
   </g>`;
   };
   const body = `
-  <text class="sans" x="40" y="22" font-size="1" fill="transparent">.</text>
   ${jobs.map(col).join("\n  ")}
-  <text class="mono" x="40" y="350" font-size="11" fill="${C.dim}">Siharilabs Private Limited · Chatverce platform · Next.js, WhatsApp Business API, PostgreSQL</text>`;
-  write("experience.svg", frame(1200, 372, "experience", body));
+  <text class="mono" x="40" y="368" font-size="11" fill="${C.dim}">AMP Elevated Social India Private Limited · Siharilabs Private Limited (Chatverce platform) · Freelance: Karmaadhar</text>`;
+  write("experience.svg", frame(1200, 392, "experience", body));
 }
 
 /* ------------------------------ PROJECTS ---------------------------- */
-// Big cards: facts and highlights come straight from the portfolio's projects data.
-const big = [
-  {
-    id: "project-big-1", n: "01", cat: "FULL STACK · PRODUCTION CRM", date: "2026", acc: ACC[1], title: "Chatverce Platform", url: "https://chatverce.com",
-    tag: "Production CRM and automation platform built at Siharilabs.",
-    built: "rebuilt frontend, real-time data, WhatsApp Business API workflows",
-    hi: [["Real-time", "WebSocket data handling"], ["WhatsApp", "Business API + webhooks"], ["Cached", "React Query server state"]],
-    tech: ["Next.js", "TypeScript", "Tailwind", "React Query", "WhatsApp API"], art: "chat",
-  },
-  {
-    id: "project-big-2", n: "02", cat: "FULL STACK · LMS PLATFORM", date: "2026", acc: ACC[2], title: "Acadma", url: "https://acadma.com",
-    tag: "Production e-learning platform with course management, video and payments.",
-    built: "conversion-focused dashboard + Node, Express, Prisma APIs",
-    hi: [["Video", "course streaming"], ["Payments", "secure checkout flow"], ["JWT + OTP", "authentication"]],
-    tech: ["Next.js", "Node.js", "Express", "Prisma", "PostgreSQL"], art: "lms",
-  },
-  {
-    id: "project-big-3", n: "03", cat: "FULL STACK · AI + WEBSOCKETS", date: "Apr 2026", acc: ACC[3], title: "Intellix-AI", url: "https://intellix-ai-orcin.vercel.app/",
-    tag: "Real-time AI chat platform between users and AI models.",
-    built: "Socket.io messaging, Redis caching, OAuth email notifications",
-    hi: [["Socket.io", "low-latency messaging"], ["Redis", "fast data retrieval"], ["OAuth", "Nodemailer alerts"]],
-    tech: ["Next.js", "TypeScript", "Socket.io", "MongoDB", "Redis"], art: "ai",
-  },
-  {
-    id: "project-big-4", n: "04", cat: "CREATIVE DEV · 3D WEB", date: "Oct 2026 – now", acc: ACC[4], title: "AK Atelier", url: "https://ak-atelier-topaz.vercel.app/",
-    tag: "Creative dev studio exploring scroll physics and immersive 3D canvases.",
-    built: "GSAP + Lenis scroll scrubbing, Three.js visual experiences",
-    hi: [["Three.js", "immersive 3D canvas"], ["Lenis", "smooth scroll"], ["GSAP", "physics animations"]],
-    tech: ["Next.js", "TypeScript", "GSAP", "Lenis", "Three.js"], art: "3d",
-  },
+// Compact cards. Every fact comes from the portfolio data (or, for Karmaadhar,
+// from its feature list; no prices or client contact details are published).
+const cards = [
+  ["Karmaadhar Job Portal", "JOB PORTAL · FREELANCE", "FREELANCE", "End-to-end job portal for candidates, employers and an owner admin, with live updates and role-based access.", ["OTP login", "6-stage applicant board", "Live updates"], ["Candidates", "Employers (HR)", "Owner admin"], "2026 · Client project", "Job portal", ACC[7]],
+  ["Chatverce Platform", "FULL STACK · PRODUCTION CRM", "PRODUCTION", "Production CRM and automation platform built at Siharilabs, with real-time data and WhatsApp workflows.", ["Real-time data", "WhatsApp API", "React Query"], ["Next.js", "TypeScript", "Tailwind"], "Jan 2026 – 2026", "https://chatverce.com", ACC[1]],
+  ["Acadma", "FULL STACK · LMS PLATFORM", "PRODUCTION", "E-learning platform with course management, video streaming and payments on a Node and Prisma backend.", ["Video streaming", "Payments", "JWT + OTP"], ["Next.js", "Node.js", "Prisma", "PostgreSQL"], "2026", "https://acadma.com", ACC[2]],
+  ["Intellix-AI", "FULL STACK · AI + WEBSOCKETS", "REAL-TIME", "Real-time AI chat platform with low-latency Socket.io messaging, Redis caching and OAuth email notifications.", ["Socket.io", "Redis cache", "OAuth email"], ["Next.js", "Node.js", "MongoDB", "Redis"], "Apr 2026", "https://intellix-ai-orcin.vercel.app/", ACC[3]],
+  ["AK Atelier", "CREATIVE DEV · 3D WEB", "CREATIVE", "Creative dev studio exploring GSAP + Lenis scroll physics and immersive Three.js 3D experiences.", ["Three.js 3D", "Lenis scroll", "GSAP physics"], ["Next.js", "GSAP", "Lenis", "Three.js"], "Oct 2026 – now", "https://ak-atelier-topaz.vercel.app/", ACC[4]],
+  ["SihariLabs Studio", "FRONTEND · AGENCY SITE", "AGENCY SITE", "Official website of the SihariLabs software studio with GSAP-driven interactions and a responsive UI.", ["GSAP animation", "Responsive", "Next.js"], ["Next.js", "GSAP", "Tailwind", "TypeScript"], "2026", "https://siharilabs.com", ACC[0]],
+  ["Foodii Delivery", "FULL STACK · WEB APP", "FULL STACK", "Food delivery app with dynamic listings, cart workflows and backend APIs for items, users and orders.", ["Dynamic listings", "Cart flow", "Order APIs"], ["Next.js", "Node.js", "MongoDB", "Tailwind"], "Nov 2025 – Jan 2026", "https://foodii-app.vercel.app", ACC[5]],
+  ["K72 Website Clone", "FRONTEND · ANIMATION", "FRONTEND", "Recreation of the award-winning K72 site with advanced GSAP scroll and hover animations.", ["GSAP scroll", "Hover effects", "Home + Agent pages"], ["React", "GSAP", "Tailwind"], "Nov – Dec 2025", "https://k72-clone.vercel.app", ACC[6]],
 ];
-
-function art(kind, A) {
-  const bub = LIGHT ? "#E8EEF6" : "#17171B";
-  const line = hair(0.14);
-  const pill = (x, y, w, label, hot) => `<rect x="${x}" y="${y}" width="${w}" height="40" rx="20" fill="${hot ? rgba(A, 0.16) : C.panel}" stroke="${hot ? A : line}" ${hot ? "" : ""}/><text class="mono" x="${x + w / 2}" y="${y + 25}" font-size="12" text-anchor="middle" fill="${hot ? A : C.text}">${label}</text>`;
-  const packet = (d, dur, begin, col = A) => `<circle r="4.5" fill="${col}" opacity="0"><set attributeName="opacity" to="1" begin="${begin}s" fill="freeze"/><animateMotion path="${d}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></circle>`;
-  const drawn = (d, delay) => `<path d="${d}" fill="none" stroke="${A}" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="4 6"/><path d="${d}" fill="none" stroke="${A}" stroke-width="2" stroke-linecap="round" pathLength="100" class="draw" style="animation-delay:${delay}s"/>`;
-  if (kind === "chat")
-    return `${drawn("M110 20 H155", 1.2)}${drawn("M265 20 H310", 1.5)}${pill(0, 0, 110, "WhatsApp")}${pill(155, 0, 110, "Webhook")}${pill(310, 0, 110, "Inbox", 1)}${packet("M55 20 H365", 3.2, 2.2)}
-      <rect x="0" y="76" width="420" height="168" rx="16" fill="${C.panel}" stroke="${line}"/>
-      <circle cx="20" cy="96" r="4" fill="${A}"/><rect x="34" y="92" width="90" height="8" rx="4" fill="${hair(0.18)}"/>
-      <g class="rise d3"><rect x="18" y="116" width="200" height="34" rx="12" fill="${bub}"/><rect x="32" y="128" width="130" height="8" rx="4" fill="${hair(0.2)}"/></g>
-      <g class="rise d5"><rect x="190" y="160" width="212" height="34" rx="12" fill="${rgba(A, 0.22)}" stroke="${A}" stroke-opacity=".5"/><rect x="206" y="172" width="150" height="8" rx="4" fill="${A}" fill-opacity=".7"/></g>
-      <g><rect x="18" y="204" width="64" height="26" rx="12" fill="${bub}"/>${[0, 1, 2].map((k) => `<circle cx="${34 + k * 14}" cy="217" r="3" fill="${A}"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" begin="${k * 0.2}s" repeatCount="indefinite"/></circle>`).join("")}</g>
-      <text class="mono" x="402" y="226" font-size="10" letter-spacing="1.5" text-anchor="end" fill="${C.dim}">LIVE · WEBSOCKET</text>`;
-  if (kind === "lms")
-    return `<rect x="0" y="0" width="272" height="168" rx="16" fill="${C.panel}" stroke="${line}"/>
-      <rect x="10" y="10" width="252" height="120" rx="10" fill="${bub}"/>
-      <circle cx="136" cy="70" r="26" fill="${rgba(A, 0.2)}" stroke="${A}"><animate attributeName="r" values="26;29;26" dur="2.4s" repeatCount="indefinite"/></circle><path d="M128 57 L152 70 L128 83 Z" fill="${A}"/>
-      <rect x="14" y="146" width="244" height="6" rx="3" fill="${hair(0.14)}"/><rect x="14" y="146" width="0" height="6" rx="3" fill="${A}"><animate attributeName="width" values="0;244;244" keyTimes="0;.8;1" dur="9s" repeatCount="indefinite"/></rect>
-      ${[0, 1, 2].map((k) => `<g class="rise d${k + 2}"><rect x="292" y="${k * 56}" width="128" height="46" rx="12" fill="${C.panel}" stroke="${line}"/><circle cx="312" cy="${k * 56 + 23}" r="8" fill="${rgba(A, 0.25)}" stroke="${A}"/><rect x="328" y="${k * 56 + 14}" width="${70 - k * 8}" height="7" rx="3.5" fill="${hair(0.25)}"/><rect x="328" y="${k * 56 + 28}" width="${50 + k * 6}" height="6" rx="3" fill="${hair(0.12)}"/></g>`).join("")}
-      <g class="pop d6"><rect x="0" y="196" width="150" height="46" rx="23" fill="${A}"/><text class="sans" x="75" y="225" font-size="15" font-weight="700" text-anchor="middle" fill="${LIGHT ? "#FFFFFF" : "#0A0A0B"}">Enroll · Pay</text></g>
-      <g transform="translate(176 205)"><circle cx="14" cy="14" r="13" fill="none" stroke="${A}" stroke-width="2"/><path d="M8 14 L12.5 18.5 L20.5 9.5" fill="none" stroke="${A}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="draw" style="animation-delay:2.4s"/></g>
-      <text class="mono" x="420" y="226" font-size="10.5" letter-spacing="1.5" text-anchor="end" fill="${C.dim}">JWT · OTP · PAYMENTS</text>`;
-  if (kind === "ai")
-    return `${drawn("M96 70 H190", 1.2)}${drawn("M270 70 H340", 1.5)}${drawn("M230 90 V170", 1.8)}
-      <rect x="0" y="20" width="96" height="100" rx="14" fill="${C.panel}" stroke="${line}"/>
-      ${[0, 1, 2].map((k) => `<rect x="12" y="${34 + k * 24}" width="0" height="10" rx="5" fill="${k === 1 ? A : hair(0.25)}"><animate attributeName="width" values="0;${[60, 44, 70][k]};${[60, 44, 70][k]};0" keyTimes="0;.3;.85;1" dur="5s" begin="${k * 0.5}s" repeatCount="indefinite"/></rect>`).join("")}
-      ${pill(190, 50, 80, "socket.io", 1)}
-      <circle cx="380" cy="70" r="42" fill="${rgba(A, 0.14)}" stroke="${A}"/><circle cx="380" cy="70" r="30" fill="none" stroke="${A}" stroke-opacity=".5" stroke-dasharray="3 6"><animateTransform attributeName="transform" type="rotate" from="0 380 70" to="360 380 70" dur="14s" repeatCount="indefinite"/></circle><text class="mono" x="380" y="76" font-size="18" font-weight="700" text-anchor="middle" fill="${A}">AI</text>
-      ${pill(180, 170, 100, "Redis", 0)}${pill(310, 170, 110, "MongoDB", 0)}${drawn("M280 190 H310", 2.1)}
-      ${packet("M96 70 H190", 1.6, 2.2)}${packet("M270 70 H340", 1.6, 2.6)}${packet("M230 90 V170", 1.4, 3)}
-      <text class="mono" x="420" y="238" font-size="10.5" letter-spacing="1.5" text-anchor="end" fill="${C.dim}">OAUTH · NODEMAILER</text>`;
-  // 3d
-  const cube = (sc, dur, rev) => `<g transform="translate(210 118) scale(${sc})"><g><animateTransform attributeName="transform" type="rotate" from="${rev ? 360 : 0}" to="${rev ? 0 : 360}" dur="${dur}s" repeatCount="indefinite"/><path d="M0 -80 L69 -40 L69 40 L0 80 L-69 40 L-69 -40 Z M0 0 L-69 -40 M0 0 L69 -40 M0 0 L0 80" fill="${rgba(A, 0.08)}" stroke="${A}" stroke-width="${(2 / sc).toFixed(2)}" stroke-linejoin="round"/></g></g>`;
-  return `<ellipse cx="210" cy="118" rx="190" ry="56" fill="none" stroke="${line}" transform="rotate(-18 210 118)"/><ellipse cx="210" cy="118" rx="150" ry="40" fill="none" stroke="${A}" stroke-opacity=".35" stroke-dasharray="3 7" transform="rotate(14 210 118)"/>
-    ${cube(1, 30, false)}${cube(0.42, 18, true)}
-    <g transform="rotate(-18 210 118)"><circle r="5" fill="${A}" opacity="0"><set attributeName="opacity" to="1" begin="1.5s" fill="freeze"/><animateMotion dur="8s" begin="1.5s" repeatCount="indefinite" path="M20 118 a190 56 0 1 1 380 0 a190 56 0 1 1 -380 0"/></circle></g>
-    <rect x="414" y="10" width="4" height="220" rx="2" fill="${hair(0.12)}"/><rect x="408" y="10" width="16" height="36" rx="8" fill="${A}"><animateTransform attributeName="transform" type="translate" values="0 0;0 184;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="6s" repeatCount="indefinite"/></rect>
-    <text class="mono" x="0" y="238" font-size="10.5" letter-spacing="1.5" fill="${C.dim}">THREE.JS · LENIS · GSAP</text>`;
-}
-
-big.forEach((p, i) => {
-  const A = p.acc;
-  const tag = wrap(p.tag, 72);
-  const chips = chipRow(56, 290, p.tech, 640, { fill: rgba(A, 0.1), stroke: rgba(A, 0.4), color: A });
-  const hi = p.hi.map(([v, l], k) => `<g transform="translate(${56 + k * 205} 250)"><g class="rise d${k + 3}"><text class="sans" font-size="28" font-weight="700" letter-spacing="-.6" fill="${C.text}">${esc(v)}</text><text class="sans" y="22" font-size="12" fill="${C.muted}">${esc(l)}</text></g></g>`).join("");
+cards.forEach(([title, cat, tag, desc, hi, tech, date, url, A], i) => {
+  const id = `project-${i + 1}`;
+  const ds = wrap(desc, 66);
+  const chips = chipRow(28, 168, tech, 534, { fill: rgba(A, 0.1), stroke: rgba(A, 0.4), color: A }).svg;
+  const tw = tag.length * 7 + 22;
+  const hiSvg = hi.map((h, k) => { const x = 28 + k * 178; return `<circle cx="${x + 3}" cy="${ds.length * 19 + 100}" r="2.5" fill="${A}"/><text class="mono" x="${x + 12}" y="${ds.length * 19 + 104}" font-size="11" fill="${C.muted}">${esc(h)}</text>`; }).join("");
+  const isLink = url.startsWith("http");
   const body = `
-  <defs><pattern id="${p.id}-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="${A}" stroke-opacity=".13"/></pattern>
-    <linearGradient id="${p.id}-gf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff"/></linearGradient>
-    <mask id="${p.id}-gm"><rect x="700" width="500" height="340" fill="url(#${p.id}-gf)"/></mask>
-    <radialGradient id="${p.id}-g2" cx="92%" cy="10%" r="60%"><stop offset="0" stop-color="${A}" stop-opacity="${LIGHT ? 0.16 : 0.22}"/><stop offset="1" stop-color="${A}" stop-opacity="0"/></radialGradient></defs>
-  <rect width="1200" height="340" rx="20" fill="url(#${p.id}-g2)"/>
-  <rect x="700" width="500" height="340" fill="url(#${p.id}-grid)" mask="url(#${p.id}-gm)"/>
-  <g class="rise d1"><text class="mono" x="56" y="54" font-size="12" letter-spacing="2.6" fill="${A}">${p.n} · ${esc(p.cat)} · ${esc(p.date.toUpperCase())}</text>
-  <text class="sans" x="54" y="108" font-size="46" font-weight="700" letter-spacing="-1.4" fill="${C.text}">${esc(p.title)}</text></g>
-  <g class="rise d2">${lines(tag, 56, 142, 22, `class="sans" font-size="16" fill="${C.muted}"`)}
-  <text class="mono" x="56" y="${142 + tag.length * 22 + 6}" font-size="12.5" fill="${C.dim}"><tspan fill="${A}">BUILT ›</tspan> ${esc(p.built)}</text></g>
-  <path d="M56 214 H680" stroke="${A}" stroke-opacity=".35" stroke-width="1.2" fill="none" pathLength="100" class="draw" style="animation-delay:.8s"/>
-  ${hi}
-  <g class="pop d5">${chips.svg}</g>
-  <g transform="translate(740 46)"><g class="rise d2">${art(p.art, A)}</g></g>
-  <a href="${p.url}"><text class="mono" x="1160" y="312" font-size="11" text-anchor="end" fill="${A}">${esc(p.url.replace(/^https?:\/\//, "").replace(/\/$/, ""))} ↗</text></a>`;
-  const svg = frame(1200, 340, p.id, body, { trace: true, traceColor: A });
-  write(`${p.id}.svg`, svg);
-});
-
-// Small cards for the rest of the work
-const small = [
-  ["project-small-1", "SihariLabs Studio", "FRONTEND · AGENCY SITE", "Official website of the SihariLabs software studio with GSAP-driven interactions and a responsive, animation-first UI.", ["Next.js", "GSAP", "Tailwind", "TypeScript"], "2026", "https://siharilabs.com", ACC[0]],
-  ["project-small-2", "Foodii Delivery", "FULL STACK · WEB APP", "Food delivery app with dynamic listings, cart workflows and backend APIs for food items, users and orders.", ["Next.js", "Node.js", "MongoDB", "Tailwind"], "Nov 2025 – Jan 2026", "https://foodii-app.vercel.app", ACC[5]],
-  ["project-small-3", "K72 Website Clone", "FRONTEND · ANIMATION", "Recreation of the award-winning K72 site with advanced GSAP scroll and hover animations across devices.", ["React", "GSAP", "Tailwind"], "Nov – Dec 2025", "https://k72-clone.vercel.app", ACC[6]],
-];
-small.forEach(([id, title, cat, desc, tech, date, url, A], i) => {
-  const ds = wrap(desc, 62);
-  const chips = chipRow(28, 150, tech, 534, { fill: rgba(A, 0.1), stroke: rgba(A, 0.4), color: A }).svg;
-  const body = `
-  <defs><radialGradient id="${id}-g2" cx="95%" cy="0%" r="70%"><stop offset="0" stop-color="${A}" stop-opacity="${LIGHT ? 0.14 : 0.2}"/><stop offset="1" stop-color="${A}" stop-opacity="0"/></radialGradient></defs>
-  <rect width="590" height="232" rx="20" fill="url(#${id}-g2)"/>
-  <g><rect x="0" y="0" width="84" height="3" rx="1.5" fill="${A}"/><rect x="0" y="0" width="84" height="3" rx="1.5" fill="${A}" opacity=".5" filter="url(#bar-blur)"/><animateTransform attributeName="transform" type="translate" values="22 0;484 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="${5 + i}s" repeatCount="indefinite"/></g>
-  <defs><filter id="bar-blur" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <defs><radialGradient id="${id}-g2" cx="95%" cy="0%" r="70%"><stop offset="0" stop-color="${A}" stop-opacity="${LIGHT ? 0.14 : 0.2}"/><stop offset="1" stop-color="${A}" stop-opacity="0"/></radialGradient>
+  <filter id="${id}-blur" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <rect width="590" height="248" rx="20" fill="url(#${id}-g2)"/>
+  <g><rect x="0" y="0" width="84" height="3" rx="1.5" fill="${A}"/><rect x="0" y="0" width="84" height="3" rx="1.5" fill="${A}" opacity=".5" filter="url(#${id}-blur)"/><animateTransform attributeName="transform" type="translate" values="22 0;484 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="${5 + (i % 4)}s" repeatCount="indefinite"/></g>
   <g class="rise d1"><text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="${A}">${esc(cat)}</text>
-  <text class="sans" x="28" y="68" font-size="22" font-weight="700" letter-spacing="-.4" fill="${C.text}">${esc(title)}</text></g>
-  <g class="rise d2">${lines(ds, 28, 94, 19, `class="sans" font-size="13" fill="${C.muted}"`)}</g>
+  <g transform="translate(${562 - tw} 22)"><rect width="${tw}" height="22" rx="11" fill="${rgba(A, 0.14)}" stroke="${rgba(A, 0.45)}"/><text class="mono" x="${tw / 2}" y="15" font-size="9.5" letter-spacing="1.4" text-anchor="middle" fill="${A}">${esc(tag)}</text></g>
+  <text class="sans" x="28" y="70" font-size="23" font-weight="700" letter-spacing="-.5" fill="${C.text}">${esc(title)}</text></g>
+  <g class="rise d2">${lines(ds, 28, 98, 19, `class="sans" font-size="13" fill="${C.muted}"`)}${hiSvg}</g>
   <g class="pop d3">${chips}</g>
-  <text class="mono" x="28" y="212" font-size="10.5" fill="${C.dim}">${esc(date)}</text>
-  <text class="mono" x="562" y="212" font-size="10.5" text-anchor="end" fill="${A}">${esc(url.replace(/^https?:\/\//, "").replace(/\/$/, ""))} ↗</text>`;
-  write(`${id}.svg`, frame(590, 232, id, body, { trace: true, traceColor: A }));
+  <text class="mono" x="28" y="226" font-size="10.5" fill="${C.dim}">${esc(date)}</text>
+  <text class="mono" x="562" y="226" font-size="10.5" text-anchor="end" fill="${A}">${isLink ? esc(url.replace(/^https?:\/\//, "").replace(/\/$/, "")) + " ↗" : esc(url)}</text>`;
+  write(`${id}.svg`, frame(590, 248, id, body, { trace: true, traceColor: A }));
 });
-write(
-  "project-small-4.svg",
-  frame(590, 232, "project-small-4", `
-  <g><rect x="0" y="0" width="72" height="3" rx="1.5" fill="${C.accent}"/><animateTransform attributeName="transform" type="translate" values="22 0;496 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="6s" repeatCount="indefinite"/></g>
-  <text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="${C.accentSoft}">PORTFOLIO</text>
-  <text class="sans" x="28" y="76" font-size="26" font-weight="700" letter-spacing="-.5" fill="${C.text}">See the full</text>
-  <text class="sans" x="28" y="108" font-size="26" font-weight="700" letter-spacing="-.5" fill="url(#project-small-4-grad)">case studies →</text>
-  <text class="sans" x="28" y="146" font-size="13" fill="${C.muted}">Screenshots, stack breakdowns and highlights for every project.</text>
-  <text class="mono" x="28" y="212" font-size="10.5" fill="${C.accentSoft}">portfolio-chi-navy-36.vercel.app ↗</text>
-  <g transform="translate(500 120)"><circle r="42" fill="none" stroke="${C.accent}" stroke-opacity=".4" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></circle><circle r="26" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6"/><text class="mono" y="5" font-size="14" font-weight="600" text-anchor="middle" fill="${C.text}">AK</text></g>`)
-);
 
 /* ------------------------------- STACK ------------------------------ */
 {
@@ -599,7 +505,7 @@ write(
   }
 
   const tiles = [
-    ["CURRENT ROLE", "Software Engineer", "Siharilabs · Apr 2026 – Now"],
+    ["CURRENT ROLE", "Founding Engineer", "AMP Elevated Social · Now"],
     ["CORE STACK", "Next.js · React · Node", "TypeScript · PostgreSQL · GSAP"],
     ["BASED IN", "Jhansi, India", "Remote friendly"],
     ["OPEN TO", "Collabs · Open source", "Full-time · Freelance"],
@@ -673,7 +579,7 @@ write(
         <rect x="244" y="-55" width="48" height="217" rx="7" fill="#0D2F66" stroke="#367BE0"/>
         <rect x="247" y="-54" width="42" height="215" rx="5" fill="url(#idc-carbon)"/>
         <path d="M249 -20 L249 155" stroke="#689DDD" stroke-width="1.5" fill="none"/><path d="M287 -20 L287 155" stroke="#071D40" stroke-width="1.5" fill="none"/>
-        <text class="mono" x="276" y="-17" font-size="10" transform="rotate(90 276 -17)" style="fill:#D8E8FF">ANURAG // SIHARILABS</text>
+        <text class="mono" x="276" y="-17" font-size="10" transform="rotate(90 276 -17)" style="fill:#D8E8FF">ANURAG // AMP</text>
         <rect x="246" y="147" width="44" height="42" rx="8" fill="url(#idc-steel)" stroke="#B7C9E1"/>
         <rect x="255" y="156" width="26" height="20" rx="4" fill="#070E1C" stroke="#193451"/>
         <rect x="251" y="177" width="34" height="29" rx="8" fill="url(#idc-steel)" stroke="#A9B9D0"/>
@@ -690,10 +596,10 @@ write(
         </g>
         <rect x="116" y="254" width="304" height="233" rx="11" fill="none" stroke="#8CC3FF" stroke-width="2" stroke-dasharray="60 1014"><animate attributeName="stroke-dashoffset" dur="5.5s" values="0;-1074" repeatCount="indefinite"/></rect>
         <rect x="126" y="452" width="164" height="26" rx="5" fill="${C.accent}"/>
-        <text class="mono" x="138" y="469" font-size="10" letter-spacing="1" style="fill:#fff;font-weight:400">SOFTWARE ENGINEER</text>
+        <text class="mono" x="138" y="469" font-size="10" letter-spacing="1" style="fill:#fff;font-weight:400">FOUNDING ENGINEER</text>
         <text class="bt" x="115" y="528" font-size="36">ANURAG</text>
         <text class="bt" x="115" y="564" font-size="36">KANAUJIYA</text>
-        <text class="mono" x="116" y="588" font-size="10" style="fill:#83A0C5">JHANSI / INDIA · @ SIHARILABS</text>
+        <text class="mono" x="116" y="588" font-size="10" style="fill:#83A0C5">JHANSI / INDIA · @ AMP</text>
         <rect x="366" y="508" width="49" height="39" rx="7" fill="#D2AD60" stroke="#F8D894"/>
         <path d="M367 521 L414 521M367 534 L414 534M381 509 L381 546M400 509 L400 546" stroke="#917539" stroke-width="1.5" fill="none"/>
         ${bars}
@@ -710,7 +616,7 @@ write(
     </g>
   </g>
   <rect x="1" y="1" width="1198" height="758" rx="22" fill="none" stroke="${C.ink}" stroke-opacity=".12"/>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="idc-t idc-d"><title id="idc-t">Anurag Kanaujiya — builder ID</title><desc id="idc-d">Animated ID badge: Software Engineer at Siharilabs, Jhansi India. ${total} contributions in the last year, ${active} active days, longest streak ${best} days. Snapshot ${snap}.</desc><rect width="1200" height="760" rx="22" fill="${C.bg}"/>${body}</svg>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="idc-t idc-d"><title id="idc-t">Anurag Kanaujiya — builder ID</title><desc id="idc-d">Animated ID badge: Founding Engineer at AMP Elevated Social India, Jhansi India. ${total} contributions in the last year, ${active} active days, longest streak ${best} days. Snapshot ${snap}.</desc><rect width="1200" height="760" rx="22" fill="${C.bg}"/>${body}</svg>
 `;
   write("id-card.svg", svg);
 }
