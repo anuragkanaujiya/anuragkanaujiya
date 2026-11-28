@@ -30,7 +30,7 @@
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw, .ring { stroke-dashoffset: 0; } .write { stroke-dashoffset: 0; fill-opacity: 1; } }
   </style>
   <rect width="590" height="248" rx="20" fill="url(#project-11-bg)"/>
-  <rect width="590" height="248" rx="20" fill="url(#project-11-glow)"/><rect width="590" height="248" rx="20" fill="url(#project-11-glow2)"/>
+  
   <rect x=".5" y=".5" width="589" height="247" rx="19.5" fill="none" stroke="#0F172A" stroke-opacity=".1"/>
   
   <g><rect x="0" y="0" width="72" height="3" rx="1.5" fill="#0070F3"/><animateTransform attributeName="transform" type="translate" values="22 0;496 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="6s" repeatCount="indefinite"/></g>

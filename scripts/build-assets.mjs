@@ -357,15 +357,16 @@ const cards = [
   ["Foodii Delivery", "FULL STACK · WEB APP", "FULL STACK", "Food delivery app with dynamic listings, cart workflows and backend APIs for items, users and orders.", ["Dynamic listings", "Cart flow", "Order APIs"], ["Next.js", "Node.js", "MongoDB", "Tailwind"], "Nov 2025 – Jan 2026", "https://foodii-app.vercel.app", ACC[5]],
   ["K72 Website Clone", "FRONTEND · ANIMATION", "FRONTEND", "Recreation of the award-winning K72 site with advanced GSAP scroll and hover animations.", ["GSAP scroll", "Hover effects", "Home + Agent pages"], ["React", "GSAP", "Tailwind"], "Nov – Dec 2025", "https://k72-clone.vercel.app", ACC[6]],
 ];
-cards.forEach(([title, cat, tag, desc, hi, tech, date, url, A], i) => {
+cards.forEach(([title, cat, tag, desc, hi, tech, date, url], i) => {
+  const A = C.accent; // one accent for every card: black, white and blue only
   const id = `project-${i + 1}`;
   const ds = wrap(desc, 66);
-  const chips = chipRow(28, 168, tech, 534, { fill: rgba(A, 0.1), stroke: rgba(A, 0.4), color: A }).svg;
+  const chips = chipRow(28, 168, tech, 534, { fill: hair(0.05), stroke: hair(0.16), color: C.text }).svg;
   const tw = tag.length * 7 + 22;
   const hiSvg = hi.map((h, k) => { const x = 28 + k * 178; return `<circle cx="${x + 3}" cy="${ds.length * 19 + 100}" r="2.5" fill="${A}"/><text class="mono" x="${x + 12}" y="${ds.length * 19 + 104}" font-size="11" fill="${C.muted}">${esc(h)}</text>`; }).join("");
   const isLink = url.startsWith("http");
   const body = `
-  <defs><radialGradient id="${id}-g2" cx="95%" cy="0%" r="70%"><stop offset="0" stop-color="${A}" stop-opacity="${LIGHT ? 0.14 : 0.2}"/><stop offset="1" stop-color="${A}" stop-opacity="0"/></radialGradient>
+  <defs><linearGradient id="${id}-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.ink}" stop-opacity=".05"/><stop offset="1" stop-color="${C.ink}" stop-opacity="0"/></linearGradient>
   <filter id="${id}-blur" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="3"/></filter></defs>
   <rect width="590" height="248" rx="20" fill="url(#${id}-g2)"/>
   <g><rect x="0" y="0" width="84" height="3" rx="1.5" fill="${A}"/><rect x="0" y="0" width="84" height="3" rx="1.5" fill="${A}" opacity=".5" filter="url(#${id}-blur)"/><animateTransform attributeName="transform" type="translate" values="22 0;484 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="${5 + (i % 4)}s" repeatCount="indefinite"/></g>
@@ -376,7 +377,7 @@ cards.forEach(([title, cat, tag, desc, hi, tech, date, url, A], i) => {
   <g class="pop d3">${chips}</g>
   <text class="mono" x="28" y="226" font-size="10.5" fill="${C.dim}">${esc(date)}</text>
   <text class="mono" x="562" y="226" font-size="10.5" text-anchor="end" fill="${A}">${isLink ? esc(url.replace(/^https?:\/\//, "").replace(/\/$/, "")) + " ↗" : esc(url)}</text>`;
-  write(`${id}.svg`, frame(590, 248, id, body, { trace: true, traceColor: A }));
+  write(`${id}.svg`, frame(590, 248, id, body, { trace: true, traceColor: C.accentSoft, orb: false }));
 });
 
 write(
@@ -388,7 +389,7 @@ write(
   <text class="sans" x="28" y="116" font-size="28" font-weight="700" letter-spacing="-.6" fill="url(#project-11-grad)">case studies →</text>
   <text class="sans" x="28" y="156" font-size="13" fill="${C.muted}">Screenshots, stack breakdowns and highlights for every project.</text>
   <text class="mono" x="28" y="226" font-size="10.5" fill="${C.accentSoft}">portfolio-chi-navy-36.vercel.app ↗</text>
-  <g transform="translate(500 124)"><circle r="42" fill="none" stroke="${C.accent}" stroke-opacity=".4" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></circle><circle r="26" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6"/><text class="mono" y="5" font-size="14" font-weight="600" text-anchor="middle" fill="${C.text}">AK</text></g>`)
+  <g transform="translate(500 124)"><circle r="42" fill="none" stroke="${C.accent}" stroke-opacity=".4" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></circle><circle r="26" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6"/><text class="mono" y="5" font-size="14" font-weight="600" text-anchor="middle" fill="${C.text}">AK</text></g>`, { orb: false })
 );
 
 
