@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 64" width="210" height="64" role="img" aria-labelledby="social-portfolio-t">
+  <title id="social-portfolio-t">social-portfolio</title>
+  <defs>
+    <linearGradient id="social-portfolio-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8FAFC"/></linearGradient>
+    <radialGradient id="social-portfolio-glow" cx="90%" cy="0%" r="75%"><stop offset="0" stop-color="#0070F3" stop-opacity="0.1"/><stop offset="1" stop-color="#0070F3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="social-portfolio-glow2" cx="4%" cy="105%" r="50%"><stop offset="0" stop-color="#0891B2" stop-opacity="0.07"/><stop offset="1" stop-color="#0891B2" stop-opacity="0"/></radialGradient>
+    <linearGradient id="social-portfolio-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#0070F3"/></linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}
+    .pop { animation: pop .7s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+    .trace { stroke-dasharray: 12 88; stroke-dashoffset: 100; animation: trace 7s linear infinite; }
+    @keyframes trace { to { stroke-dashoffset: 0; } }
+    .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
+    .photo-in { animation: photo-in 1.8s cubic-bezier(.16,1,.3,1) .2s both; }
+    @keyframes photo-in { from { opacity: 0; transform: translateX(36px) scale(1.04); } to { opacity: 1; transform: none; } }
+    .ring { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: ring 2.8s cubic-bezier(.65,0,.35,1) .6s forwards; }
+    @keyframes ring { to { stroke-dashoffset: 0; } }
+    .write { fill-opacity: 0; stroke-dasharray: 1700; stroke-dashoffset: 1700; animation: write 3.6s cubic-bezier(.65,0,.35,1) .3s forwards; }
+    @keyframes write { 0% { stroke-dashoffset: 1700; fill-opacity: 0; } 70% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 1; } }
+    .d7{animation-delay:1.05s}
+    .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s cubic-bezier(.65,0,.35,1) .6s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw, .ring { stroke-dashoffset: 0; } .write { stroke-dashoffset: 0; fill-opacity: 1; } }
+  </style>
+  <rect width="210" height="64" rx="18" fill="url(#social-portfolio-bg)"/>
+  
+  <rect x=".5" y=".5" width="209" height="63" rx="17.5" fill="none" stroke="#0F172A" stroke-opacity=".1"/>
+  
+  <g class="rise d1">
+    <rect x="14" y="14" width="36" height="36" rx="11" fill="#0070F3" fill-opacity=".14" stroke="#0070F3" stroke-opacity=".4"/>
+    <g transform="translate(22 22) scale(.83)"><path d="M24 22.525H0l12-21.05 12 21.05z" fill="#0070F3"/></g>
+    <text class="sans" x="62" y="30" font-size="15" font-weight="700" fill="#0F172A">Portfolio</text>
+    <text class="mono" x="62" y="47" font-size="10" fill="#64748B">View my work</text>
+    <g transform="translate(178 22)"><circle cx="10" cy="10" r="11" fill="#0F172A" fill-opacity=".06"/><path d="M5 15 L15 5 M7 5 H15 V13" stroke="#475569" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <rect x=".5" y=".5" width="209" height="63" rx="17.5" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace"/>
+</svg>

@@ -2,8 +2,8 @@
   <title id="title-experience-t">title-experience</title>
   <defs>
     <linearGradient id="title-experience-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0A0B"/><stop offset="1" stop-color="#000000"/></linearGradient>
-    <radialGradient id="title-experience-glow" cx="90%" cy="0%" r="75%"><stop offset="0" stop-color="#0080FF" stop-opacity=".38"/><stop offset="1" stop-color="#0080FF" stop-opacity="0"/></radialGradient>
-    <radialGradient id="title-experience-glow2" cx="4%" cy="105%" r="50%"><stop offset="0" stop-color="#FF3B30" stop-opacity=".16"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient>
+    <radialGradient id="title-experience-glow" cx="90%" cy="0%" r="75%"><stop offset="0" stop-color="#0080FF" stop-opacity="0.38"/><stop offset="1" stop-color="#0080FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="title-experience-glow2" cx="4%" cy="105%" r="50%"><stop offset="0" stop-color="#67E8F9" stop-opacity="0.16"/><stop offset="1" stop-color="#67E8F9" stop-opacity="0"/></radialGradient>
     <linearGradient id="title-experience-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4DA6FF"/><stop offset="1" stop-color="#0080FF"/></linearGradient>
   </defs>
   <style>
@@ -33,11 +33,11 @@
   
   
   
-  <g class="rise"><circle cx="8" cy="27" r="3.5" fill="#FF3B30"><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>
+  <g class="rise"><circle cx="8" cy="27" r="3.5" fill="#67E8F9"><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>
   <text class="mono" x="22" y="31" font-size="12" letter-spacing="3" fill="#4DA6FF">02 · EXPERIENCE</text></g>
   <g class="rise d1"><text class="sans" x="2" y="76" font-size="38" font-weight="700" letter-spacing="-1" fill="#FFFFFF">Shipping in <tspan fill="url(#title-experience-grad)">production.</tspan></text></g>
-  <path d="M4 94 H1196" stroke="#FFF" stroke-opacity=".1" stroke-width="1" fill="none"/>
+  <path d="M4 94 H1196" stroke="#FFFFFF" stroke-opacity=".1" stroke-width="1" fill="none"/>
   <path d="M4 94 H1196" stroke="#0080FF" stroke-width="2" fill="none" stroke-linecap="round" pathLength="100" class="draw"/>
-  <circle r="4" fill="#FF3B30" opacity="0"><animateMotion path="M4 94 H1196" dur="2.4s" begin="1.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".65 0 .35 1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.9;1" dur="2.4s" begin="1.6s" fill="freeze"/></circle>
+  <circle r="4" fill="#67E8F9" opacity="0"><animateMotion path="M4 94 H1196" dur="2.4s" begin="1.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".65 0 .35 1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.9;1" dur="2.4s" begin="1.6s" fill="freeze"/></circle>
   
 </svg>

@@ -2,8 +2,8 @@
   <title id="experience-t">experience</title>
   <defs>
     <linearGradient id="experience-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0A0B"/><stop offset="1" stop-color="#000000"/></linearGradient>
-    <radialGradient id="experience-glow" cx="90%" cy="0%" r="75%"><stop offset="0" stop-color="#0080FF" stop-opacity=".38"/><stop offset="1" stop-color="#0080FF" stop-opacity="0"/></radialGradient>
-    <radialGradient id="experience-glow2" cx="4%" cy="105%" r="50%"><stop offset="0" stop-color="#FF3B30" stop-opacity=".16"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient>
+    <radialGradient id="experience-glow" cx="90%" cy="0%" r="75%"><stop offset="0" stop-color="#0080FF" stop-opacity="0.38"/><stop offset="1" stop-color="#0080FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="experience-glow2" cx="4%" cy="105%" r="50%"><stop offset="0" stop-color="#67E8F9" stop-opacity="0.16"/><stop offset="1" stop-color="#67E8F9" stop-opacity="0"/></radialGradient>
     <linearGradient id="experience-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4DA6FF"/><stop offset="1" stop-color="#0080FF"/></linearGradient>
   </defs>
   <style>
@@ -40,16 +40,16 @@
     <text class="mono" x="62" y="58" font-size="10.5" letter-spacing="1.8" fill="#4DA6FF">FULL-TIME · APR 2026 – PRESENT</text>
     <g transform="translate(518 44)"><circle cx="6" cy="9" r="4" fill="#30D158"><animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/></circle><text class="mono" x="16" y="13" font-size="10.5" fill="#30D158">NOW</text></g>
     <text class="sans" x="62" y="88" font-size="22" font-weight="700" letter-spacing="-.4" fill="#FFFFFF">Software Engineer</text>
-    <g class="rise d2"><circle cx="62" cy="102" r="2.5" fill="#FF3B30"/><text x="76" y="106" class="sans" font-size="13.5" fill="#A1A1A6">Maintain and ship production features on the Chatverce</text>
+    <g class="rise d2"><circle cx="62" cy="102" r="2.5" fill="#67E8F9"/><text x="76" y="106" class="sans" font-size="13.5" fill="#A1A1A6">Maintain and ship production features on the Chatverce</text>
     <text x="76" y="125" class="sans" font-size="13.5" fill="#A1A1A6">platform (Next.js, Tailwind)</text></g>
-    <g class="rise d3"><circle cx="62" cy="148" r="2.5" fill="#FF3B30"/><text x="76" y="152" class="sans" font-size="13.5" fill="#A1A1A6">Integrate Meta WhatsApp Business API workflows, messaging and</text>
+    <g class="rise d3"><circle cx="62" cy="148" r="2.5" fill="#67E8F9"/><text x="76" y="152" class="sans" font-size="13.5" fill="#A1A1A6">Integrate Meta WhatsApp Business API workflows, messaging and</text>
     <text x="76" y="171" class="sans" font-size="13.5" fill="#A1A1A6">webhooks</text></g>
-    <g class="rise d4"><circle cx="62" cy="194" r="2.5" fill="#FF3B30"/><text x="76" y="198" class="sans" font-size="13.5" fill="#A1A1A6">Work on Python services and PostgreSQL operations; diagnose</text>
+    <g class="rise d4"><circle cx="62" cy="194" r="2.5" fill="#67E8F9"/><text x="76" y="198" class="sans" font-size="13.5" fill="#A1A1A6">Work on Python services and PostgreSQL operations; diagnose</text>
     <text x="76" y="217" class="sans" font-size="13.5" fill="#A1A1A6">and fix production issues</text></g>
     <g transform="translate(62 252)"><rect width="70" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="35" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">Next.js</text></g><g transform="translate(140 252)"><rect width="91" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="45.5" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">TypeScript</text></g><g transform="translate(239 252)"><rect width="63" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="31.5" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">Python</text></g><g transform="translate(310 252)"><rect width="91" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="45.5" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">PostgreSQL</text></g><g transform="translate(409 252)"><rect width="105" height="26" rx="13" fill="rgba(0,128,255,.12)" stroke="rgba(77,166,255,.35)"/><text class="mono" x="52.5" y="17" font-size="11" text-anchor="middle" fill="#8EC8FD">WhatsApp API</text></g>
   </g>
   <g class="pop d4">
-    <rect x="610" y="28" width="550" height="298" rx="18" fill="#1C1C1E" fill-opacity=".6" stroke="rgba(255,255,255,.08)"/>
+    <rect x="610" y="28" width="550" height="298" rx="18" fill="#1C1C1E" fill-opacity=".6" stroke="rgba(255,255,255,0.08)"/>
     <rect x="610.5" y="28.5" width="549" height="297" rx="17.5" fill="none" stroke="#8E8E93" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:9s"/>
     <text class="mono" x="632" y="58" font-size="10.5" letter-spacing="1.8" fill="#8E8E93">INTERNSHIP · JAN 2026 – APR 2026</text>
     
