@@ -126,6 +126,7 @@ const write = (name, svg) => {
 /* ------------------------------- HERO ------------------------------- */
 {
   const PHOTO = b64("anurag-hero.jpg");
+  const HH = 640; // hero height: tall enough to show most of the portrait
   const roles = ["Founding Engineer @ AMP", "Next.js & React Architect", "Real-Time & AI Systems"];
   const cycle = roles.length * 3;
   const roleSvg = roles
@@ -142,22 +143,23 @@ const write = (name, svg) => {
   const float = (x, y, label, sub, delay, dur) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="${dur}s" begin="${delay}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/><rect width="${sub ? 168 : 120}" height="${sub ? 54 : 38}" rx="${sub ? 14 : 19}" fill="${C.floatBg}" stroke="${hair(.16)}"/><text class="mono" x="${sub ? 16 : 60}" y="${sub ? 24 : 24}" font-size="${sub ? 10 : 12}" letter-spacing="${sub ? 1.6 : 0}" ${sub ? "" : 'text-anchor="middle"'} fill="${sub ? C.accentSoft : C.text}">${esc(label)}</text>${sub ? `<text class="sans" x="16" y="43" font-size="14" font-weight="600" fill="${C.text}">${esc(sub)}</text>` : ""}</g></g>`;
   const body = `
   <defs>
-    <clipPath id="hero-clip"><rect width="1200" height="460"/></clipPath>
+    <clipPath id="hero-clip"><rect width="1200" height="${HH}"/></clipPath>
     <pattern id="hero-grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="${C.ink}" stroke-opacity=".045"/></pattern>
     <linearGradient id="hero-gridfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".8" stop-color="#fff" stop-opacity=".15"/></linearGradient>
-    <mask id="hero-gridmask"><rect width="1200" height="460" fill="url(#hero-gridfade)"/></mask>
-    <linearGradient id="hero-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="${LIGHT ? ".5" : ".3"}" stop-color="#fff"/></linearGradient>
-    <mask id="hero-fade" maskUnits="userSpaceOnUse" x="610" y="0" width="620" height="460"><rect x="610" y="0" width="620" height="460" fill="url(#hero-mf)"/></mask>
+    <mask id="hero-gridmask"><rect width="1200" height="${HH}" fill="url(#hero-gridfade)"/></mask>
+    <linearGradient id="hero-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="${LIGHT ? ".42" : ".26"}" stop-color="#fff"/></linearGradient>
+    <mask id="hero-fade" maskUnits="userSpaceOnUse" x="650" y="0" width="560" height="${HH}"><rect x="650" y="0" width="560" height="${HH}" fill="url(#hero-mf)"/></mask>
     <linearGradient id="hero-bottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}"/></linearGradient>
     <linearGradient id="hero-tk" x1="0" y1="0" x2="1" y2="0">${LIGHT ? `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".05" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset=".58" stop-color="#fff" stop-opacity="0"/>` : `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>`}</linearGradient>
-    <mask id="hero-tkmask" maskUnits="userSpaceOnUse" x="0" y="404" width="1200" height="40"><rect x="0" y="404" width="1200" height="40" fill="url(#hero-tk)"/></mask>
+    <mask id="hero-tkmask" maskUnits="userSpaceOnUse" x="0" y="${HH - 56}" width="1200" height="40"><rect x="0" y="${HH - 56}" width="1200" height="40" fill="url(#hero-tk)"/></mask>
     <linearGradient id="hero-stroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.accentSoft}"/><stop offset="1" stop-color="${C.accent}"/></linearGradient>
   </defs>
-  <rect width="1200" height="460" fill="url(#hero-grid)" mask="url(#hero-gridmask)"/>
+  <rect width="1200" height="${HH}" fill="url(#hero-grid)" mask="url(#hero-gridmask)"/>
   <g clip-path="url(#hero-clip)">
-    <g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="610" y="-24" width="620" height="775" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
-    <rect x="0" y="330" width="1200" height="130" fill="url(#hero-bottom)"/>
+    <g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="650" y="0" width="560" height="700" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
+    <rect x="0" y="${HH - 130}" width="1200" height="130" fill="url(#hero-bottom)"/>
   </g>
+  <g transform="translate(0 100)">
   <g class="rise">
     <g transform="translate(64 58)"><rect width="262" height="32" rx="16" fill="rgba(48,209,88,.1)" stroke="rgba(48,209,88,.38)"/><circle cx="18" cy="16" r="4" fill="${C.green}"><animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/></circle><text class="mono" x="32" y="20" font-size="11" letter-spacing="1.2" fill="${C.green}">AVAILABLE FOR WORK · JHANSI, IN</text></g>
     <text class="sans" x="60" y="190" font-size="96" font-weight="800" letter-spacing="-4" fill="${C.text}">ANURAG</text>
@@ -166,16 +168,17 @@ const write = (name, svg) => {
   ${roleSvg.replace(/y="304"/g, 'y="322"')}
   <path d="M66 352 H520 L560 330 H700" fill="none" stroke="${C.accent}" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="draw" style="animation-delay:1.6s"/>
   <circle cx="700" cy="330" r="4" fill="${C.glow}" class="twinkle" style="animation-delay:3s"/>
+  </g>
   ${[[640, 70], [560, 120], [610, 210], [470, 60], [720, 250], [330, 40], [1150, 380]].map(([x, y], i) => `<circle class="twinkle" style="animation-delay:${(i * 0.55).toFixed(2)}s" cx="${x}" cy="${y}" r="${i % 2 ? 1.6 : 2.2}" fill="${i % 3 === 0 ? C.glow : C.accentPale}"/>`).join("")}
-  ${float(990, 330, "CURRENTLY", "AMP · Founding Eng", 0, 6)}
-  ${float(1062, 70, "Next.js", "", 1.2, 5)}
-  ${float(720, 330, "GSAP", "", 2.1, 7)}
-  <g mask="url(#hero-tkmask)"><g transform="translate(0 424)">
+  ${float(960, 470, "CURRENTLY", "AMP · Founding Eng", 0, 6)}
+  ${float(1050, 90, "Next.js", "", 1.2, 5)}
+  ${float(700, 440, "GSAP", "", 2.1, 7)}
+  <g mask="url(#hero-tkmask)"><g transform="translate(0 ${HH - 36})">
     <g><animateTransform attributeName="transform" type="translate" from="0 0" to="${-Math.round(total)} 0" dur="${Math.round(total / 55)}s" repeatCount="indefinite"/>
       <g transform="translate(40 0)">${items}</g><g transform="translate(${Math.round(total) + 40} 0)">${items}</g><g transform="translate(${Math.round(total) * 2 + 40} 0)">${items}</g>
     </g></g></g>
-  <path d="M40 396 H1160" stroke="${C.ink}" stroke-opacity=".1"/>`;
-  write("hero.svg", frame(1200, 460, "hero", `<defs><radialGradient id="hero-lg" cx="18%" cy="85%" r="55%"><stop offset="0" stop-color="${C.accent}" stop-opacity="${LIGHT ? 0.1 : 0.2}"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="460" fill="url(#hero-lg)"/>` + body, { orb: false, r: 0, border: false }));
+  <path d="M40 ${HH - 64} H1160" stroke="${C.ink}" stroke-opacity=".1"/>`;
+  write("hero.svg", frame(1200, HH, "hero", `<defs><radialGradient id="hero-lg" cx="18%" cy="85%" r="55%"><stop offset="0" stop-color="${C.accent}" stop-opacity="${LIGHT ? 0.1 : 0.2}"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="${HH}" fill="url(#hero-lg)"/>` + body, { orb: false, r: 0, border: false }));
 }
 
 /* --------------------------- SOCIAL BUTTONS ------------------------- */
@@ -342,54 +345,85 @@ function typed(arr, x, y, lh, attrs, start) {
 }
 
 /* ------------------------------ PROJECTS ---------------------------- */
-// Compact cards. Every fact comes from the portfolio data (or, for Karmaadhar,
-// from its feature list; no prices or client contact details are published).
+// Cards show a real browser-window preview of the product (screenshots from the
+// portfolio / Pankhuri), then title, description, highlights, stack and links.
+// Facts come from the portfolio data; Karmaadhar uses a drawn mock of its
+// applicant board and publishes no prices or client contact details.
 const cards = [
-  ["Pankhuri", "SUBSCRIPTION LEARNING · AT AMP", "BUILT AT AMP", "Subscription video-learning platform for web and iOS/Android: free intros, a paywall, then every course.", ["Free intros", "Offline vault", "Web + iOS/Android"], ["Next.js", "Expo", "Express", "Prisma", "PostgreSQL"], "2026 · AMP", "https://www.pankhuri.co", ACC[8]],
-  ["Karmaadhar Job Portal", "JOB PORTAL · FREELANCE", "FREELANCE", "End-to-end job portal for candidates, employers and an owner admin, with live updates and role-based access.", ["OTP login", "6-stage applicant board", "Live updates"], ["Candidates", "Employers (HR)", "Owner admin"], "2026 · Client project", "Job portal", ACC[7]],
-  ["Chatverce Platform", "FULL STACK · PRODUCTION CRM", "PRODUCTION", "Production CRM and automation platform built at Siharilabs, with real-time data and WhatsApp workflows.", ["Real-time data", "WhatsApp API", "React Query"], ["Next.js", "TypeScript", "Tailwind"], "Jan 2026 – 2026", "https://chatverce.com", ACC[1]],
-  ["Acadma", "FULL STACK · LMS PLATFORM", "PRODUCTION", "E-learning platform with course management, video streaming and payments on a Node and Prisma backend.", ["Video streaming", "Payments", "JWT + OTP"], ["Next.js", "Node.js", "Prisma", "PostgreSQL"], "2026", "https://acadma.com", ACC[2]],
-  ["Intellix-AI", "FULL STACK · AI + WEBSOCKETS", "REAL-TIME", "Real-time AI chat platform with low-latency Socket.io messaging, Redis caching and OAuth email notifications.", ["Socket.io", "Redis cache", "OAuth email"], ["Next.js", "Node.js", "MongoDB", "Redis"], "Apr 2026", "https://intellix-ai-orcin.vercel.app/", ACC[3]],
-  ["AK Atelier", "CREATIVE DEV · 3D WEB", "CREATIVE", "Creative dev studio exploring GSAP + Lenis scroll physics and immersive Three.js 3D experiences.", ["Three.js 3D", "Lenis scroll", "GSAP physics"], ["Next.js", "GSAP", "Lenis", "Three.js"], "Oct 2026 – now", "https://ak-atelier-topaz.vercel.app/", ACC[4]],
-  ["SihariLabs Studio", "FRONTEND · AGENCY SITE", "AGENCY SITE", "Official website of the SihariLabs software studio with GSAP-driven interactions and a responsive UI.", ["GSAP animation", "Responsive", "Next.js"], ["Next.js", "GSAP", "Tailwind", "TypeScript"], "2026", "https://siharilabs.com", ACC[0]],
-  ["Foodii Delivery", "FULL STACK · WEB APP", "FULL STACK", "Food delivery app with dynamic listings, cart workflows and backend APIs for items, users and orders.", ["Dynamic listings", "Cart flow", "Order APIs"], ["Next.js", "Node.js", "MongoDB", "Tailwind"], "Nov 2025 – Jan 2026", "https://foodii-app.vercel.app", ACC[5]],
-  ["K72 Website Clone", "FRONTEND · ANIMATION", "FRONTEND", "Recreation of the award-winning K72 site with advanced GSAP scroll and hover animations.", ["GSAP scroll", "Hover effects", "Home + Agent pages"], ["React", "GSAP", "Tailwind"], "Nov – Dec 2025", "https://k72-clone.vercel.app", ACC[6]],
+  ["Pankhuri", "SUBSCRIPTION LEARNING · AT AMP", "BUILT AT AMP", "Subscription video-learning platform for web and iOS/Android: free intros, a paywall, then every course.", ["Free intros", "Offline vault", "Web + iOS/Android"], ["Next.js", "Expo", "Express", "Prisma", "PostgreSQL"], "2026 · AMP", "https://www.pankhuri.co", "pankhuri"],
+  ["Karmaadhar Job Portal", "JOB PORTAL · FREELANCE", "FREELANCE", "End-to-end job portal for candidates, employers and an owner admin, with live updates and role-based access.", ["OTP login", "6-stage applicant board", "Live updates"], ["Candidates", "Employers (HR)", "Owner admin"], "2026 · Client project", "Job portal", "karmaadhar"],
+  ["Chatverce Platform", "FULL STACK · PRODUCTION CRM", "PRODUCTION", "Production CRM and automation platform built at Siharilabs, with real-time data and WhatsApp workflows.", ["Real-time data", "WhatsApp API", "React Query"], ["Next.js", "TypeScript", "Tailwind"], "Jan 2026 – 2026", "https://chatverce.com", "chatverce"],
+  ["Acadma", "FULL STACK · LMS PLATFORM", "PRODUCTION", "E-learning platform with course management, video streaming and payments on a Node and Prisma backend.", ["Video streaming", "Payments", "JWT + OTP"], ["Next.js", "Node.js", "Prisma", "PostgreSQL"], "2026", "https://acadma.com", "acadma"],
+  ["Intellix-AI", "FULL STACK · AI + WEBSOCKETS", "REAL-TIME", "Real-time AI chat platform with low-latency Socket.io messaging, Redis caching and OAuth email notifications.", ["Socket.io", "Redis cache", "OAuth email"], ["Next.js", "Node.js", "MongoDB", "Redis"], "Apr 2026", "https://intellix-ai-orcin.vercel.app/", "intellix-ai"],
+  ["AK Atelier", "CREATIVE DEV · 3D WEB", "CREATIVE", "Creative dev studio exploring GSAP + Lenis scroll physics and immersive Three.js 3D experiences.", ["Three.js 3D", "Lenis scroll", "GSAP physics"], ["Next.js", "GSAP", "Lenis", "Three.js"], "Oct 2026 – now", "https://ak-atelier-topaz.vercel.app/", "ak-atelier"],
+  ["SihariLabs Studio", "FRONTEND · AGENCY SITE", "AGENCY SITE", "Official website of the SihariLabs software studio with GSAP-driven interactions and a responsive UI.", ["GSAP animation", "Responsive", "Next.js"], ["Next.js", "GSAP", "Tailwind", "TypeScript"], "2026", "https://siharilabs.com", "siharilabs"],
+  ["Foodii Delivery", "FULL STACK · WEB APP", "FULL STACK", "Food delivery app with dynamic listings, cart workflows and backend APIs for items, users and orders.", ["Dynamic listings", "Cart flow", "Order APIs"], ["Next.js", "Node.js", "MongoDB", "Tailwind"], "Nov 2025 – Jan 2026", "https://foodii-app.vercel.app", "foodii"],
+  ["K72 Website Clone", "FRONTEND · ANIMATION", "FRONTEND", "Recreation of the award-winning K72 site with advanced GSAP scroll and hover animations.", ["GSAP scroll", "Hover effects", "Home + Agent pages"], ["React", "GSAP", "Tailwind"], "Nov – Dec 2025", "https://k72-clone.vercel.app", "k72-clone"],
 ];
-cards.forEach(([title, cat, tag, desc, hi, tech, date, url], i) => {
-  const A = C.accent; // one accent for every card: black, white and blue only
+const CARD_H = 412;
+// A drawn mock of the Karmaadhar applicant board (six stages from the quotation).
+const boardMock = (x, y, w, h) => {
+  const stages = ["Applied", "Review", "Interview", "Offered", "Hired", "Rejected"];
+  const cw = (w - 28 - 5 * 8) / 6;
+  return stages.map((st, i) => {
+    const cx = x + 14 + i * (cw + 8);
+    const hot = st === "Hired";
+    const n = [3, 2, 2, 1, 1, 1][i];
+    const cardsSvg = Array.from({ length: n }, (_, k) => `<rect x="${cx + 4}" y="${y + 40 + k * 30}" width="${cw - 8}" height="24" rx="6" fill="${hot ? rgba(C.accent, 0.18) : hair(0.07)}" stroke="${hot ? rgba(C.accent, 0.5) : hair(0.1)}"/><rect x="${cx + 10}" y="${y + 47 + k * 30}" width="${cw * 0.5}" height="4.5" rx="2.2" fill="${hair(0.28)}"/><rect x="${cx + 10}" y="${y + 55 + k * 30}" width="${cw * 0.32}" height="4" rx="2" fill="${hair(0.14)}"/>`).join("");
+    return `<rect x="${cx}" y="${y + 12}" width="${cw}" height="${h - 24}" rx="9" fill="${hair(0.035)}"/><circle cx="${cx + 9}" cy="${y + 26}" r="3" fill="${hot ? C.accent : hair(0.4)}"/><text class="mono" x="${cx + 16}" y="${y + 29}" font-size="8.5" fill="${C.muted}">${st}</text>${cardsSvg}`;
+  }).join("");
+};
+cards.forEach(([title, cat, tag, desc, hi, tech, date, url, shot], i) => {
   const id = `project-${i + 1}`;
-  const ds = wrap(desc, 66);
-  const chips = chipRow(28, 168, tech, 534, { fill: hair(0.05), stroke: hair(0.16), color: C.text }).svg;
-  const tw = tag.length * 7 + 22;
-  const hiSvg = hi.map((h, k) => { const x = 28 + k * 178; return `<circle cx="${x + 3}" cy="${ds.length * 19 + 100}" r="2.5" fill="${A}"/><text class="mono" x="${x + 12}" y="${ds.length * 19 + 104}" font-size="11" fill="${C.muted}">${esc(h)}</text>`; }).join("");
+  const A = C.accent;
+  const ds = wrap(desc, 78);
   const isLink = url.startsWith("http");
+  const host = isLink ? url.replace(/^https?:\/\//, "").replace(/\/$/, "").replace(/^www\./, "") : "private project";
+  const tw = tag.length * 7 + 22;
+  const shotFile = shot === "pankhuri" ? "shots/pankhuri.jpg" : shot === "karmaadhar" ? null : `shots/${shot}-${LIGHT ? "light" : "dark"}.jpg`;
+  const chips = (y0) => chipRow(28, y0, tech, 534, { fill: hair(0.05), stroke: hair(0.16), color: C.text }).svg;
+  const HY = 270 + ds.length * 19 + 14; // highlights row
+  const CY = HY + 18; // chips row
+  const hiSvg = hi.map((h, k) => { const x = 28 + k * 178; return `<circle cx="${x + 3}" cy="${HY - 4}" r="2.5" fill="${A}"/><text class="mono" x="${x + 12}" y="${HY}" font-size="11" fill="${C.muted}">${esc(h)}</text>`; }).join("");
+  const prevY = 40, prevH = 148;
+  const preview = shotFile
+    ? `<image href="data:image/jpeg;base64,${b64(shotFile)}" x="14" y="${prevY}" width="562" height="${prevH}" preserveAspectRatio="xMidYMin slice" clip-path="url(#${id}-pc)"/>`
+    : `<g clip-path="url(#${id}-pc)"><rect x="14" y="${prevY}" width="562" height="${prevH}" fill="${C.panel}"/>${boardMock(14, prevY, 562, prevH)}</g>`;
   const body = `
   <defs><linearGradient id="${id}-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.ink}" stop-opacity=".05"/><stop offset="1" stop-color="${C.ink}" stop-opacity="0"/></linearGradient>
+  <clipPath id="${id}-pc"><path d="M14 ${prevY} H576 V${prevY + prevH - 12} a12 12 0 0 1 -12 12 H26 a12 12 0 0 1 -12 -12 Z"/></clipPath>
+  <clipPath id="${id}-win"><rect x="14" y="14" width="562" height="${prevH + 26}" rx="14"/></clipPath>
   <filter id="${id}-blur" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="3"/></filter></defs>
-  <rect width="590" height="248" rx="20" fill="url(#${id}-g2)"/>
+  <rect width="590" height="${CARD_H}" rx="20" fill="url(#${id}-g2)"/>
   <g><rect x="0" y="0" width="84" height="3" rx="1.5" fill="${A}"/><rect x="0" y="0" width="84" height="3" rx="1.5" fill="${A}" opacity=".5" filter="url(#${id}-blur)"/><animateTransform attributeName="transform" type="translate" values="22 0;484 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="${5 + (i % 4)}s" repeatCount="indefinite"/></g>
-  <g class="rise d1"><text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="${A}">${esc(cat)}</text>
-  <g transform="translate(${562 - tw} 22)"><rect width="${tw}" height="22" rx="11" fill="${rgba(A, 0.14)}" stroke="${rgba(A, 0.45)}"/><text class="mono" x="${tw / 2}" y="15" font-size="9.5" letter-spacing="1.4" text-anchor="middle" fill="${A}">${esc(tag)}</text></g>
-  <text class="sans" x="28" y="70" font-size="23" font-weight="700" letter-spacing="-.5" fill="${C.text}">${esc(title)}</text></g>
-  <g class="rise d2">${lines(ds, 28, 98, 19, `class="sans" font-size="13" fill="${C.muted}"`)}${hiSvg}</g>
-  <g class="pop d3">${chips}</g>
-  <text class="mono" x="28" y="226" font-size="10.5" fill="${C.dim}">${esc(date)}</text>
-  <text class="mono" x="562" y="226" font-size="10.5" text-anchor="end" fill="${A}">${isLink ? esc(url.replace(/^https?:\/\//, "").replace(/\/$/, "")) + " ↗" : esc(url)}</text>`;
-  write(`${id}.svg`, frame(590, 248, id, body, { trace: true, traceColor: C.accentSoft, orb: false }));
+  <g class="rise d1">
+    <rect x="14" y="14" width="562" height="${prevH + 26}" rx="14" fill="${C.panel}" stroke="${hair(0.16)}"/>
+    <g clip-path="url(#${id}-win)"><rect x="14" y="14" width="562" height="26" fill="${hair(0.05)}"/><circle cx="30" cy="27" r="3.5" fill="${hair(0.3)}"/><circle cx="43" cy="27" r="3.5" fill="${hair(0.3)}"/><circle cx="56" cy="27" r="3.5" fill="${hair(0.3)}"/>
+    <rect x="${295 - 105}" y="19" width="210" height="16" rx="8" fill="${hair(0.07)}"/><text class="mono" x="295" y="30.5" font-size="9" text-anchor="middle" fill="${C.dim}">${esc(host)}</text></g>
+    ${preview}
+    <g transform="translate(${562 - tw} 20)"><rect width="${tw}" height="14" rx="7" fill="${rgba(A, 0.16)}" stroke="${rgba(A, 0.5)}"/><text class="mono" x="${tw / 2}" y="10" font-size="8" letter-spacing="1.2" text-anchor="middle" fill="${A}">${esc(tag)}</text></g>
+  </g>
+  <g class="rise d2"><text class="mono" x="28" y="216" font-size="10.5" letter-spacing="2" fill="${A}">${esc(cat)}</text>
+  <text class="sans" x="28" y="244" font-size="22" font-weight="700" letter-spacing="-.5" fill="${C.text}">${esc(title)}</text></g>
+  <g class="rise d3">${lines(ds, 28, 270, 19, `class="sans" font-size="12.5" fill="${C.muted}"`)}${hiSvg}</g>
+  <g class="pop d4">${chips(CY)}</g>
+  <text class="mono" x="562" y="244" font-size="10.5" text-anchor="end" fill="${C.dim}">${esc(date)}</text>
+  <path d="M28 ${CARD_H - 44} H562" stroke="${C.ink}" stroke-opacity=".08"/>
+  <text class="mono" x="28" y="${CARD_H - 20}" font-size="10.5" fill="${C.dim}">${isLink ? "LIVE" : "PRIVATE"}</text>
+  <text class="mono" x="562" y="${CARD_H - 20}" font-size="10.5" text-anchor="end" fill="${A}">${isLink ? esc(host) + " ↗" : "Client project · case study on portfolio ↗"}</text>`;
+  write(`${id}.svg`, frame(590, CARD_H, id, body, { trace: true, traceColor: C.accentSoft, orb: false }));
 });
-
 write(
   "project-11.svg",
-  frame(590, 248, "project-11", `
+  frame(590, CARD_H, "project-11", `
   <g><rect x="0" y="0" width="72" height="3" rx="1.5" fill="${C.accent}"/><animateTransform attributeName="transform" type="translate" values="22 0;496 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="6s" repeatCount="indefinite"/></g>
-  <text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="${C.accentSoft}">PORTFOLIO</text>
-  <text class="sans" x="28" y="82" font-size="28" font-weight="700" letter-spacing="-.6" fill="${C.text}">See the full</text>
-  <text class="sans" x="28" y="116" font-size="28" font-weight="700" letter-spacing="-.6" fill="url(#project-11-grad)">case studies →</text>
-  <text class="sans" x="28" y="156" font-size="13" fill="${C.muted}">Screenshots, stack breakdowns and highlights for every project.</text>
-  <text class="mono" x="28" y="226" font-size="10.5" fill="${C.accentSoft}">portfolio-chi-navy-36.vercel.app ↗</text>
-  <g transform="translate(500 124)"><circle r="42" fill="none" stroke="${C.accent}" stroke-opacity=".4" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></circle><circle r="26" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6"/><text class="mono" y="5" font-size="14" font-weight="600" text-anchor="middle" fill="${C.text}">AK</text></g>`, { orb: false })
+  <text class="mono" x="28" y="70" font-size="10.5" letter-spacing="2" fill="${C.accentSoft}">PORTFOLIO</text>
+  <text class="sans" x="28" y="140" font-size="40" font-weight="700" letter-spacing="-1.2" fill="${C.text}">See the full</text>
+  <text class="sans" x="28" y="188" font-size="40" font-weight="700" letter-spacing="-1.2" fill="url(#project-11-grad)">case studies →</text>
+  <text class="sans" x="28" y="228" font-size="14" fill="${C.muted}">Screenshots, stack breakdowns and highlights for every project.</text>
+  <text class="mono" x="28" y="${CARD_H - 20}" font-size="10.5" fill="${C.accentSoft}">portfolio-chi-navy-36.vercel.app ↗</text>
+  <g transform="translate(470 150)"><circle r="62" fill="none" stroke="${C.accent}" stroke-opacity=".4" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></circle><circle r="38" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6"/><text class="mono" y="6" font-size="18" font-weight="600" text-anchor="middle" fill="${C.text}">AK</text></g>`, { orb: false })
 );
-
 
 /* ------------------------------- STACK ------------------------------ */
 // Tech orbit: three elliptical rings (daily drivers, supporting, ecosystem)

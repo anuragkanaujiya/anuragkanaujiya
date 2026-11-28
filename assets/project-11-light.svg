@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 248" width="590" height="248" role="img" aria-labelledby="project-11-t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 412" width="590" height="412" role="img" aria-labelledby="project-11-t">
   <title id="project-11-t">project-11</title>
   <defs>
     <linearGradient id="project-11-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8FAFC"/></linearGradient>
@@ -29,16 +29,16 @@
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw, .ring { stroke-dashoffset: 0; } .write { stroke-dashoffset: 0; fill-opacity: 1; } }
   </style>
-  <rect width="590" height="248" rx="20" fill="url(#project-11-bg)"/>
+  <rect width="590" height="412" rx="20" fill="url(#project-11-bg)"/>
   
-  <rect x=".5" y=".5" width="589" height="247" rx="19.5" fill="none" stroke="#0F172A" stroke-opacity=".1"/>
+  <rect x=".5" y=".5" width="589" height="411" rx="19.5" fill="none" stroke="#0F172A" stroke-opacity=".1"/>
   
   <g><rect x="0" y="0" width="72" height="3" rx="1.5" fill="#0070F3"/><animateTransform attributeName="transform" type="translate" values="22 0;496 0;22 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".65 0 .35 1;.65 0 .35 1" dur="6s" repeatCount="indefinite"/></g>
-  <text class="mono" x="28" y="38" font-size="10.5" letter-spacing="2" fill="#2563EB">PORTFOLIO</text>
-  <text class="sans" x="28" y="82" font-size="28" font-weight="700" letter-spacing="-.6" fill="#0F172A">See the full</text>
-  <text class="sans" x="28" y="116" font-size="28" font-weight="700" letter-spacing="-.6" fill="url(#project-11-grad)">case studies →</text>
-  <text class="sans" x="28" y="156" font-size="13" fill="#475569">Screenshots, stack breakdowns and highlights for every project.</text>
-  <text class="mono" x="28" y="226" font-size="10.5" fill="#2563EB">portfolio-chi-navy-36.vercel.app ↗</text>
-  <g transform="translate(500 124)"><circle r="42" fill="none" stroke="#0070F3" stroke-opacity=".4" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></circle><circle r="26" fill="#F1F5F9" stroke="#0070F3" stroke-opacity=".6"/><text class="mono" y="5" font-size="14" font-weight="600" text-anchor="middle" fill="#0F172A">AK</text></g>
+  <text class="mono" x="28" y="70" font-size="10.5" letter-spacing="2" fill="#2563EB">PORTFOLIO</text>
+  <text class="sans" x="28" y="140" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#0F172A">See the full</text>
+  <text class="sans" x="28" y="188" font-size="40" font-weight="700" letter-spacing="-1.2" fill="url(#project-11-grad)">case studies →</text>
+  <text class="sans" x="28" y="228" font-size="14" fill="#475569">Screenshots, stack breakdowns and highlights for every project.</text>
+  <text class="mono" x="28" y="392" font-size="10.5" fill="#2563EB">portfolio-chi-navy-36.vercel.app ↗</text>
+  <g transform="translate(470 150)"><circle r="62" fill="none" stroke="#0070F3" stroke-opacity=".4" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></circle><circle r="38" fill="#F1F5F9" stroke="#0070F3" stroke-opacity=".6"/><text class="mono" y="6" font-size="18" font-weight="600" text-anchor="middle" fill="#0F172A">AK</text></g>
   
 </svg>
