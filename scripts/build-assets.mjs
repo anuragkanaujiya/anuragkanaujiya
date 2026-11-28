@@ -159,8 +159,8 @@ const write = (name, svg) => {
     <circle cx="985" cy="215" r="150" fill="none" stroke="${C.glow}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 10"><animateTransform attributeName="transform" type="rotate" from="0 985 215" to="360 985 215" dur="50s" repeatCount="indefinite"/></circle>
     <g><circle cx="985" cy="19" r="5" fill="${C.glow}"/><animateTransform attributeName="transform" type="rotate" from="0 985 215" to="360 985 215" dur="16s" repeatCount="indefinite"/></g>
     ${LIGHT
-      ? `<g class="photo-in"><clipPath id="hero-pclip"><rect x="800" y="34" width="360" height="352" rx="28"/></clipPath><rect x="800" y="34" width="360" height="352" rx="28" fill="#000"/><image href="data:image/jpeg;base64,${PHOTO}" x="760" y="30" width="440" height="550" preserveAspectRatio="xMidYMin slice" clip-path="url(#hero-pclip)"/><rect x="800.5" y="34.5" width="359" height="351" rx="27.5" fill="none" stroke="${C.accent}" stroke-opacity=".6" stroke-width="1.5"/></g>`
-      : `<g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="740" y="14" width="470" height="587" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
+      ? `<g class="photo-in"><clipPath id="hero-pclip"><rect x="790" y="-30" width="440" height="426" rx="30"/></clipPath><rect x="790" y="-30" width="440" height="426" rx="30" fill="#000"/><image href="data:image/jpeg;base64,${PHOTO}" x="760" y="0" width="470" height="587" preserveAspectRatio="xMidYMin slice" clip-path="url(#hero-pclip)"/><rect x="790.5" y="-29.5" width="439" height="425" rx="29.5" fill="none" stroke="${C.accent}" stroke-opacity=".55" stroke-width="1.5"/></g>`
+      : `<g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="740" y="0" width="470" height="587" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
     <rect x="0" y="330" width="1200" height="130" fill="url(#hero-bottom)"/>`}
   </g>
   <g class="rise">
