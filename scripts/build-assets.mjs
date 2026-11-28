@@ -84,9 +84,18 @@ function frame(w, h, id, body, { orb = true, trace = false, r = 20 } = {}) {
     @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
     .trace { stroke-dasharray: 12 88; stroke-dashoffset: 100; animation: trace 7s linear infinite; }
     @keyframes trace { to { stroke-dashoffset: 0; } }
+    .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
+    .photo-in { animation: photo-in 1.8s cubic-bezier(.16,1,.3,1) .2s both; }
+    @keyframes photo-in { from { opacity: 0; transform: translateX(36px) scale(1.04); } to { opacity: 1; transform: none; } }
+    .ring { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: ring 2.8s cubic-bezier(.65,0,.35,1) .6s forwards; }
+    @keyframes ring { to { stroke-dashoffset: 0; } }
+    .write { fill-opacity: 0; stroke-dasharray: 1700; stroke-dashoffset: 1700; animation: write 3.6s cubic-bezier(.65,0,.35,1) .3s forwards; }
+    @keyframes write { 0% { stroke-dashoffset: 1700; fill-opacity: 0; } 70% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 1; } }
+    .d7{animation-delay:1.05s}
     .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s cubic-bezier(.65,0,.35,1) .6s forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .trace { display: none; } .draw, .ring { stroke-dashoffset: 0; } .write { stroke-dashoffset: 0; fill-opacity: 1; } }
   </style>
   <rect width="${w}" height="${h}" rx="${r}" fill="url(#${id}-bg)"/>
   ${orb ? `<rect width="${w}" height="${h}" rx="20" fill="url(#${id}-glow)"/><rect width="${w}" height="${h}" rx="20" fill="url(#${id}-glow2)"/>` : ""}
@@ -136,7 +145,10 @@ const write = (name, svg) => {
   </defs>
   <rect width="1200" height="460" fill="url(#hero-grid)" mask="url(#hero-gridmask)"/>
   <g clip-path="url(#hero-clip)">
-    <image href="data:image/jpeg;base64,${PHOTO}" x="690" y="14" width="500" height="625" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/>
+    <circle cx="985" cy="215" r="196" fill="none" stroke="${C.accent}" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round" class="ring"/>
+    <circle cx="985" cy="215" r="150" fill="none" stroke="${C.glow}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 10"><animateTransform attributeName="transform" type="rotate" from="0 985 215" to="360 985 215" dur="50s" repeatCount="indefinite"/></circle>
+    <g><circle cx="985" cy="19" r="5" fill="${C.glow}"/><animateTransform attributeName="transform" type="rotate" from="0 985 215" to="360 985 215" dur="16s" repeatCount="indefinite"/></g>
+    <g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="690" y="14" width="500" height="625" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
     <rect x="0" y="330" width="1200" height="130" fill="url(#hero-bottom)"/>
   </g>
   <g class="rise">
@@ -145,6 +157,9 @@ const write = (name, svg) => {
     <text class="sans" x="60" y="276" font-size="96" font-weight="800" letter-spacing="-4" fill="url(#hero-stroke)">KANAUJIYA</text>
   </g>
   ${roleSvg.replace(/y="304"/g, 'y="322"')}
+  <path d="M66 352 H520 L560 330 H700" fill="none" stroke="${C.accent}" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="draw" style="animation-delay:1.6s"/>
+  <circle cx="700" cy="330" r="4" fill="${C.glow}" class="twinkle" style="animation-delay:3s"/>
+  ${[[640, 70], [560, 120], [610, 210], [470, 60], [720, 250], [330, 40], [1150, 380]].map(([x, y], i) => `<circle class="twinkle" style="animation-delay:${(i * 0.55).toFixed(2)}s" cx="${x}" cy="${y}" r="${i % 2 ? 1.6 : 2.2}" fill="${i % 3 === 0 ? C.glow : C.accentPale}"/>`).join("")}
   ${float(1000, 330, "CURRENTLY", "Siharilabs · SWE", 0, 6)}
   ${float(1058, 64, "Next.js", "", 1.2, 5)}
   ${float(720, 330, "GSAP", "", 2.1, 7)}
@@ -187,16 +202,32 @@ const titles = [
   ["title-commits", "05", "COMMIT LOG", "Proof of work,", "daily."],
   ["title-connect", "06", "CONNECT", "Let's build", "something fast."],
 ];
-for (const [name, n, label, a, b] of titles) {
+for (const [name, n, label, a1, b1] of titles) {
   const body = `
-  <text class="mono" x="4" y="30" font-size="12" letter-spacing="3" fill="${C.accentSoft}">${n} · ${label}</text>
-  <text class="sans" x="2" y="72" font-size="36" font-weight="700" letter-spacing="-1" fill="${C.text}">${esc(a)} <tspan fill="url(#${name}-grad)">${esc(b)}</tspan></text>
-  <rect x="4" y="88" width="44" height="3" rx="1.5" fill="${C.glow}"/>`;
-  const svg = frame(1200, 104, name, body, { orb: false }).replace(/<rect width="1200" height="104" rx="20" fill="url\(#[^)]+-bg\)"\/>/, "").replace(/<rect x="\.5"[^>]*\/>/, "");
+  <g class="rise"><circle cx="8" cy="27" r="3.5" fill="${C.glow}"><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>
+  <text class="mono" x="22" y="31" font-size="12" letter-spacing="3" fill="${C.accentSoft}">${n} · ${label}</text></g>
+  <g class="rise d1"><text class="sans" x="2" y="76" font-size="38" font-weight="700" letter-spacing="-1" fill="${C.text}">${esc(a1)} <tspan fill="url(#${name}-grad)">${esc(b1)}</tspan></text></g>
+  <path d="M4 94 H1196" stroke="#FFF" stroke-opacity=".1" stroke-width="1" fill="none"/>
+  <path d="M4 94 H1196" stroke="${C.accent}" stroke-width="2" fill="none" stroke-linecap="round" pathLength="100" class="draw"/>
+  <circle r="4" fill="${C.glow}" opacity="0"><animateMotion path="M4 94 H1196" dur="2.4s" begin="1.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".65 0 .35 1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.9;1" dur="2.4s" begin="1.6s" fill="freeze"/></circle>`;
+  const svg = frame(1200, 108, name, body, { orb: false }).replace(/<rect width="1200" height="108" rx="20" fill="url\(#[^)]+-bg\)"\/>/, "").replace(/<rect x="\.5"[^>]*\/>/, "");
   write(name + ".svg", svg);
 }
 
 /* ------------------------------ ABOUT ------------------------------- */
+let typedN = 0;
+function typed(arr, x, y, lh, attrs, start) {
+  let t = start, out = "";
+  arr.forEach((l, i) => {
+    const w = Math.round(l.length * 8.4 + 12), dur = Math.max(0.5, l.length * 0.028), id = `ty${typedN++}`;
+    out += `<clipPath id="${id}"><rect x="${x - 2}" y="${y + i * lh - 18}" width="0" height="26"><animate attributeName="width" from="0" to="${w}" dur="${dur.toFixed(2)}s" begin="${t.toFixed(2)}s" fill="freeze" calcMode="linear"/></rect></clipPath><g clip-path="url(#${id})"><text x="${x}" y="${y + i * lh}" ${attrs}>${esc(l)}</text></g>`;
+    t += dur;
+  });
+  const last = arr[arr.length - 1];
+  out += `<rect x="${x + Math.round(last.length * 8.4) + 4}" y="${y + (arr.length - 1) * lh - 15}" width="2" height="19" fill="${C.accentSoft}" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.02;.5;.52;1" dur="1.1s" begin="${t.toFixed(2)}s" repeatCount="indefinite"/></rect>`;
+  return out;
+}
+
 {
   const bio = wrap(
     "Full Stack Developer building scalable, high-performance web apps with Next.js, React, GSAP, Tailwind and Node.js. I ship production features end to end: responsive UI, real-time communication, REST APIs and database work, with a strong focus on clean architecture and smooth, animated experiences.",
@@ -229,7 +260,7 @@ for (const [name, n, label, a, b] of titles) {
   <circle cx="150" cy="190" r="98" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6" stroke-width="2"/>
   <image href="data:image/jpeg;base64,${b64("anurag-face.jpg")}" x="52" y="92" width="196" height="196" clip-path="url(#about-face)" preserveAspectRatio="xMidYMid slice"/>
   <g transform="translate(150 190)"><circle cx="118" r="7" fill="${C.glow}"/><animateTransform attributeName="transform" type="rotate" from="0 150 190" to="360 150 190" dur="16s" repeatCount="indefinite"/></g>
-  <g class="rise">${lines(bio, 310, 82, 27, `class="sans" font-size="16" fill="${C.muted}"`)}</g>
+  ${typed(bio, 310, 82, 27, `class="sans" font-size="16" fill="${C.muted}"`, 0.7)}
   ${statSvg}
   <g transform="translate(830 214)">
     ${facts}
@@ -267,16 +298,17 @@ for (const [name, n, label, a, b] of titles) {
     const x = 40 + i * 570;
     let y = 106;
     const pts = j.pts
-      .map((p) => {
+      .map((p, pi) => {
         const ls = wrap(p, 62);
-        const out = `<circle cx="${x + 22}" cy="${y - 4}" r="2.5" fill="${j.now ? C.glow : C.accentSoft}"/>${lines(ls, x + 36, y, 19, `class="sans" font-size="13.5" fill="${C.muted}"`)}`;
+        const out = `<g class="rise d${i * 3 + pi + 2}"><circle cx="${x + 22}" cy="${y - 4}" r="2.5" fill="${j.now ? C.glow : C.accentSoft}"/>${lines(ls, x + 36, y, 19, `class="sans" font-size="13.5" fill="${C.muted}"`)}</g>`;
         y += ls.length * 19 + 8;
         return out;
       })
       .join("\n    ");
     const chips = chipRow(x + 22, 252, j.tech, 500).svg;
-    return `<g>
+    return `<g class="pop d${i * 3 + 1}">
     <rect x="${x}" y="28" width="550" height="298" rx="18" fill="${C.surface}" fill-opacity=".6" stroke="${j.now ? "rgba(0,128,255,.5)" : "rgba(255,255,255,.08)"}"/>
+    <rect x="${x + .5}" y="28.5" width="549" height="297" rx="17.5" fill="none" stroke="${j.now ? C.accentSoft : C.dim}" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:${j.now ? 6 : 9}s"/>
     <text class="mono" x="${x + 22}" y="58" font-size="10.5" letter-spacing="1.8" fill="${j.now ? C.accentSoft : C.dim}">${esc(j.meta.toUpperCase())}</text>
     ${j.now ? `<g transform="translate(${x + 478} 44)"><circle cx="6" cy="9" r="4" fill="${C.green}"><animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/></circle><text class="mono" x="16" y="13" font-size="10.5" fill="${C.green}">NOW</text></g>` : ""}
     <text class="sans" x="${x + 22}" y="88" font-size="22" font-weight="700" letter-spacing="-.4" fill="${C.text}">${esc(j.role)}</text>
@@ -331,25 +363,44 @@ write(
 /* ------------------------------- STACK ------------------------------ */
 {
   const groups = [
-    ["LANGUAGES", ["TypeScript", "JavaScript", "Python (basic)", "HTML5", "CSS3"]],
-    ["FRONTEND", ["Next.js", "React", "Tailwind CSS", "GSAP", "Framer Motion", "Lenis", "Three.js", "React Query"]],
-    ["BACKEND", ["Node.js", "Express", "REST APIs", "Socket.io", "JWT Auth", "Prisma"]],
-    ["DATABASES", ["PostgreSQL", "MongoDB", "Redis"]],
-    ["INTEGRATIONS", ["WhatsApp Business API", "Webhooks", "OAuth 2.0", "Nodemailer"]],
-    ["TOOLS & INFRA", ["Git", "GitHub", "Postman", "Vercel", "Render", "Linux", "Figma"]],
-    ["AI-ASSISTED DEV", ["Claude", "Antigravity", "GitHub Copilot", "v0.dev"]],
+    ["LANGUAGES", ["TypeScript", "JavaScript", "Python", "HTML5", "CSS3"], 0],
+    ["FRONTEND", ["Next.js", "React", "Tailwind", "GSAP", "Framer Motion", "Lenis", "Three.js", "React Query"], 1],
+    ["BACKEND", ["Node.js", "Express", "REST APIs", "Socket.io", "JWT", "Prisma"], 0],
+    ["DATABASES", ["PostgreSQL", "MongoDB", "Redis"], 0],
+    ["INTEGRATIONS", ["WhatsApp Business API", "Webhooks", "OAuth 2.0", "Nodemailer"], 0],
+    ["TOOLS & INFRA", ["Git", "GitHub", "Postman", "Vercel", "Render", "Linux", "Figma"], 0],
+    ["AI-ASSISTED DEV", ["Claude", "Antigravity", "GitHub Copilot", "v0.dev"], 1],
   ];
+  const GAP = 40, M = 40;
+  const layout = [[0, 1, 2, 3], [4, 5, 6]];
   let y = 40;
-  const rows = groups
-    .map(([k, items], gi) => {
-      const accent = gi === 1 || gi === 6;
-      const r = chipRow(210, y - 17, items, 930, accent ? undefined : { fill: "rgba(255,255,255,.05)", stroke: "rgba(255,255,255,.14)", color: C.text });
-      const out = `<text class="mono" x="40" y="${y}" font-size="11" letter-spacing="2" fill="${accent ? C.accentSoft : C.dim}">${esc(k)}</text>${r.svg}`;
-      y = Math.max(r.bottom, y + 9) + 22;
-      return out;
-    })
-    .join("\n  ");
-  write("stack.svg", frame(1200, y + 4, "stack", rows));
+  const panels = [], centers = {};
+  layout.forEach((row) => {
+    const w = (1200 - 2 * M - (row.length - 1) * GAP) / row.length;
+    const built = row.map((gi, ci) => {
+      const [k, items, accent] = groups[gi];
+      const x = M + ci * (w + GAP);
+      const r = chipRow(x + 18, y + 54, items, w - 36, accent ? undefined : { fill: "rgba(255,255,255,.05)", stroke: "rgba(255,255,255,.14)", color: C.text });
+      return { gi, k, x, w, r, accent };
+    });
+    const h = Math.max(...built.map((b2) => b2.r.bottom - y)) + 18;
+    built.forEach((b2, n) => {
+      centers[b2.gi] = [b2.x + b2.w / 2, y + h / 2, b2.x, b2.w, y, h];
+      panels.push(`<g class="pop d${(b2.gi % 6) + 1}"><rect x="${b2.x}" y="${y}" width="${b2.w}" height="${h}" rx="18" fill="#0C0C0E" stroke="${b2.accent ? "rgba(0,128,255,.45)" : "rgba(255,255,255,.1)"}"/><circle class="twinkle" style="animation-delay:${(b2.gi * 0.4).toFixed(1)}s" cx="${b2.x + 20}" cy="${y + 26}" r="3.5" fill="${b2.accent ? C.accent : C.glow}"/><text class="mono" x="${b2.x + 32}" y="${y + 30}" font-size="11" letter-spacing="2" fill="${b2.accent ? C.accentSoft : C.dim}">${esc(b2.k)}</text>${b2.r.svg}</g>`);
+    });
+    y += h + GAP;
+  });
+  const c = centers;
+  const web = [
+    `M${c[0][0]} ${c[0][1]} L${c[1][0]} ${c[1][1]} L${c[2][0]} ${c[2][1]} L${c[3][0]} ${c[3][1]}`,
+    `M${c[1][0]} ${c[1][1]} L${c[4][0]} ${c[4][1]} L${c[5][0]} ${c[5][1]} L${c[6][0]} ${c[6][1]}`,
+    `M${c[2][0]} ${c[2][1]} L${c[5][0]} ${c[5][1]}`,
+    `M${c[3][0]} ${c[3][1]} L${c[6][0]} ${c[6][1]}`,
+    `M${c[0][0]} ${c[0][1]} L${c[4][0]} ${c[4][1]}`,
+  ];
+  const webSvg = web.map((d, i) => `<path d="${d}" fill="none" stroke="${C.accent}" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="6 7" pathLength="100"/><path d="${d}" fill="none" stroke="${C.accentSoft}" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="draw" style="animation-delay:${(0.9 + i * 0.25).toFixed(2)}s"/>`).join("");
+  const pulses = web.slice(0, 3).map((d, i) => `<circle r="4" fill="${i === 1 ? C.glow : C.accentPale}" opacity="0"><set attributeName="opacity" to="1" begin="${2 + i}s" fill="freeze"/><animateMotion path="${d}" dur="${7 + i * 2}s" begin="${2 + i}s" repeatCount="indefinite"/></circle>`).join("");
+  write("stack.svg", frame(1200, y - GAP + 40, "stack", webSvg + panels.join("\n  ") + pulses));
 }
 
 /* ------------------------------ CONNECT ----------------------------- */
@@ -528,11 +579,13 @@ write(
 /* ------------------------------ FOOTER ------------------------------ */
 write(
   "footer.svg",
-  frame(1200, 210, "footer", `
+  frame(1200, 230, "footer", `
   <defs><clipPath id="foot-face"><circle cx="600" cy="62" r="34"/></clipPath></defs>
-  <circle cx="600" cy="62" r="40" fill="none" stroke="${C.accent}" stroke-opacity=".6" stroke-width="2"/>
-  <image href="data:image/jpeg;base64,${b64("anurag-face.jpg")}" x="566" y="28" width="68" height="68" clip-path="url(#foot-face)"/>
-  <text class="sans" x="600" y="140" font-size="30" font-weight="700" letter-spacing="-.8" text-anchor="middle" fill="${C.text}">Anurag <tspan fill="url(#footer-grad)">Kanaujiya</tspan></text>
-  <text class="mono" x="600" y="168" font-size="12" letter-spacing="2" text-anchor="middle" fill="${C.dim}">FAST · ANIMATED · PRODUCTION-GRADE</text>
-  <rect x="570" y="184" width="60" height="3" rx="1.5" fill="${C.glow}"/>`)
+  <g class="pop"><circle cx="600" cy="62" r="42" fill="none" stroke="${C.accent}" stroke-opacity=".25"/>
+  <circle cx="600" cy="62" r="40" fill="none" stroke="${C.accentSoft}" stroke-width="2" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:5s"/>
+  <image href="data:image/jpeg;base64,${b64("anurag-face.jpg")}" x="566" y="28" width="68" height="68" clip-path="url(#foot-face)"/></g>
+  <text class="sans write" x="600" y="148" font-size="46" font-weight="600" letter-spacing="-1.2" text-anchor="middle" fill="${C.text}" stroke="${C.text}" stroke-width="1">Anurag Kanaujiya</text>
+  <path d="M430 168 H770" stroke="${C.glow}" stroke-width="2.5" stroke-linecap="round" fill="none" pathLength="100" class="draw" style="animation-delay:2.4s"/>
+  <g class="rise" style="animation-delay:3s"><text class="mono" x="600" y="198" font-size="12" letter-spacing="3" text-anchor="middle" fill="${C.dim}">FAST · ANIMATED · PRODUCTION-GRADE</text></g>
+  <g class="twinkle"><circle cx="360" cy="150" r="2.5" fill="${C.accentSoft}"/></g><g class="twinkle" style="animation-delay:1.1s"><circle cx="850" cy="120" r="2.5" fill="${C.glow}"/></g><g class="twinkle" style="animation-delay:2s"><circle cx="1000" cy="170" r="2" fill="${C.accentSoft}"/></g>`)
 );
