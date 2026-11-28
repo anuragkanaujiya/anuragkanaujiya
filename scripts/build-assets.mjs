@@ -141,62 +141,6 @@ const write = (name, svg) => {
   let tx = 0;
   const items = ticker.map((t, i) => { const out = `<text class="mono" x="${tx}" y="0" font-size="13" letter-spacing="2.5" fill="${i % 3 === 0 ? C.accentSoft : C.dim}">${t}</text><circle cx="${tx + t.length * 10.5 + 28}" cy="-4" r="2.5" fill="${C.glow}"/>`; tx += tw[i]; return out; }).join("");
   const float = (x, y, label, sub, delay, dur) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="${dur}s" begin="${delay}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/><rect width="${sub ? 168 : 120}" height="${sub ? 54 : 38}" rx="${sub ? 14 : 19}" fill="${C.floatBg}" stroke="${hair(.16)}"/><text class="mono" x="${sub ? 16 : 60}" y="${sub ? 24 : 24}" font-size="${sub ? 10 : 12}" letter-spacing="${sub ? 1.6 : 0}" ${sub ? "" : 'text-anchor="middle"'} fill="${sub ? C.accentSoft : C.text}">${esc(label)}</text>${sub ? `<text class="sans" x="16" y="43" font-size="14" font-weight="600" fill="${C.text}">${esc(sub)}</text>` : ""}</g></g>`;
-  // ---- Loader: a copy of the portfolio's Preloader (stair curtain, AK logo drawing,
-  // cycling greetings and skills, 0 -> 100% counter, progress bar), played once when
-  // the header loads. Base styles are the "finished" state, so if animations are off
-  // (reduced motion, static viewers) the curtain never covers the header.
-  const GREET = ["Hello", "Bonjour", "Hola", "Ciao", "こんにちは", "Hallo", "Olà", "नमस्ते"];
-  const SKILLS = ["Next.js & React Architect", "TypeScript & Node.js Backend", "GSAP & High-Performance UI", "Tailwind CSS & Web Design", "Full Stack Systems"];
-  const T_END = 2.9; // content fades out, then the stairs open
-  const LH = 74, CW = 38, CT = 436;
-  const digitCol = (x, id, finalRow, rowsCount, hundreds) => {
-    const rowsSvg = Array.from({ length: rowsCount }, (_, k) => `<text x="${x}" y="${CT + (k + 0.82) * LH}" font-size="64" font-weight="700" fill="#FFFFFF" style="font-family:Georgia,'Times New Roman',serif">${k % 10}</text>`).join("");
-    const anim = hundreds
-      ? `<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 ${-LH}" keyTimes="0;.93;1" dur="2.5s" begin=".4s" fill="freeze"/>`
-      : `<animateTransform attributeName="transform" type="translate" values="0 0;0 ${-finalRow * LH}" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1" dur="2.5s" begin=".4s" fill="freeze"/>`;
-    return `<clipPath id="${id}"><rect x="${x - 2}" y="${CT}" width="${CW + 4}" height="${LH}"/></clipPath><g clip-path="url(#${id})"><g>${anim}${rowsSvg}</g></g>`;
-  };
-  const stairs = Array.from({ length: 5 }, (_, i) => `<rect class="ld-stair" x="${i * 240}" y="0" width="241" height="${HH}" fill="#0A0A0A" style="animation-delay:${(T_END + 0.1 + (4 - i) * 0.0625).toFixed(3)}s"/>`).join("");
-  const greetSvg = GREET.map((g, i) => `<text class="ld-win ld-script" x="600" y="${HH / 2 + 28}" text-anchor="middle" font-size="64" font-weight="700" fill="#0080FF" style="animation-delay:${(0.5 + i * 0.3).toFixed(2)}s;animation-duration:.3s">${g}</text>`).join("");
-  const skillSvg = SKILLS.map((k, i) => `<text class="ld-win mono" x="612" y="${HH / 2 + 84}" text-anchor="middle" font-size="12" letter-spacing="1" fill="#4DA6FF" style="animation-delay:${(0.5 + i * 0.46).toFixed(2)}s;animation-duration:.46s">${esc(k)}</text>`).join("");
-  const loader = `<style>
-    .ld-stair{transform:translateY(${HH}px);animation:ldStair .85s cubic-bezier(.76,0,.24,1) both}
-    @keyframes ldStair{from{transform:none}to{transform:translateY(${HH}px)}}
-    .ldc{opacity:0;animation:ldc ${T_END}s ease both}
-    @keyframes ldc{0%{opacity:0;transform:translateY(15px)}14%{opacity:1;transform:none}90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-20px)}}
-    .ld-win{opacity:0;animation-name:ldwin;animation-timing-function:linear}
-    @keyframes ldwin{0%,100%{opacity:1}}
-    .ld-script{font-family:"Caveat","Segoe Script","Snell Roundhand","Bradley Hand","Kalam","Devanagari Sangam MN","Noto Sans Devanagari",cursive}
-    .ld-path{stroke-dasharray:100;animation:ldDraw 2.5s cubic-bezier(.45,0,.55,1) both}
-    @keyframes ldDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-    .ld-spin{transform-box:fill-box;transform-origin:center;animation:ldSpin 3.5s linear infinite}
-    .ld-spin2{transform-box:fill-box;transform-origin:center;animation:ldSpin 12s linear infinite reverse}
-    .ld-spin3{transform-origin:55px 55px;animation:ldSpin 5s linear infinite}
-    @keyframes ldSpin{to{transform:rotate(360deg)}}
-    .hh{animation:hhIn .6s ease ${T_END}s both}
-    @keyframes hhIn{from{opacity:0}to{opacity:1}}
-  </style>
-  <g>${stairs}</g>
-  <g class="ldc">
-    <g transform="translate(${600 - 68.75} 62) scale(1.25)">
-      <defs><linearGradient id="ld-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4DA6FF"/><stop offset=".5" stop-color="#0080FF"/><stop offset="1" stop-color="#0044B3"/></linearGradient></defs>
-      <circle cx="55" cy="55" r="50" fill="none" stroke="rgba(0,128,255,.25)" stroke-width="1.8"/>
-      <circle class="ld-spin" cx="55" cy="55" r="50" fill="none" stroke="#4DA6FF" stroke-width="3.2" stroke-dasharray="60 250" stroke-linecap="round"/>
-      <circle class="ld-spin2" cx="55" cy="55" r="44" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1.2" stroke-dasharray="4 8"/>
-      <g class="ld-spin3"><circle cx="55" cy="5" r="3.5" fill="#67E8F9"/></g>
-      <path d="M 16,84 L 44,18 L 68,84 M 30,54 L 76,54 M 76,18 L 76,84 M 76,51 L 98,22 M 76,51 L 98,84" fill="none" stroke="rgba(0,128,255,.35)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="ld-path" pathLength="100" d="M 16,84 L 44,18 L 68,84 M 30,54 L 76,54 M 76,18 L 76,84 M 76,51 L 98,22 M 76,51 L 98,84" fill="none" stroke="url(#ld-grad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <text class="mono" x="600" y="228" text-anchor="middle" font-size="11" letter-spacing="3" fill="rgba(255,255,255,.5)">PORTFOLIO EXPERIENCE</text>
-    ${greetSvg}
-    <g><rect x="450" y="${HH / 2 + 62}" width="300" height="32" rx="16" fill="rgba(0,128,255,.1)" stroke="rgba(0,128,255,.25)"/><circle cx="476" cy="${HH / 2 + 78}" r="4" fill="#0080FF"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></circle>${skillSvg}</g>
-    ${digitCol(520, "ld-c1", 0, 2, true)}${digitCol(520 + CW, "ld-c2", 10, 20, false)}${digitCol(520 + 2 * CW, "ld-c3", 20, 30, false)}
-    <text x="${520 + 3 * CW + 6}" y="${CT + 0.82 * LH}" font-size="64" font-weight="700" fill="#FFFFFF" style="font-family:Georgia,'Times New Roman',serif">%</text>
-    <rect x="472" y="${CT + LH + 22}" width="256" height="3" rx="1.5" fill="rgba(0,128,255,.3)"/>
-    <rect x="472" y="${CT + LH + 22}" width="0" height="3" rx="1.5" fill="#0080FF"><animate attributeName="width" values="0;256" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1" dur="2.5s" begin=".4s" fill="freeze"/></rect>
-    <rect x="472" y="${CT + LH + 22}" width="30" height="3" rx="1.5" fill="#FFFFFF" opacity="0"><animate attributeName="x" values="472;698" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1" dur="2.5s" begin=".4s" fill="freeze"/><set attributeName="opacity" to=".9" begin=".4s" fill="freeze"/></rect>
-    <text class="mono" x="600" y="${CT + LH + 62}" text-anchor="middle" font-size="11" letter-spacing="2.5" fill="#8E8E93">ANURAG KANAUJIYA — FULL STACK DEVELOPER</text>
-  </g>`;
   const body = `
   <defs>
     <clipPath id="hero-clip"><rect width="1200" height="${HH}"/></clipPath>
@@ -210,7 +154,6 @@ const write = (name, svg) => {
     <mask id="hero-tkmask" maskUnits="userSpaceOnUse" x="0" y="${HH - 56}" width="1200" height="40"><rect x="0" y="${HH - 56}" width="1200" height="40" fill="url(#hero-tk)"/></mask>
     <linearGradient id="hero-stroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.accentSoft}"/><stop offset="1" stop-color="${C.accent}"/></linearGradient>
   </defs>
-  <g class="hh">
   <rect width="1200" height="${HH}" fill="url(#hero-grid)" mask="url(#hero-gridmask)"/>
   <g clip-path="url(#hero-clip)">
     <g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="650" y="0" width="560" height="700" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
@@ -234,9 +177,7 @@ const write = (name, svg) => {
     <g><animateTransform attributeName="transform" type="translate" from="0 0" to="${-Math.round(total)} 0" dur="${Math.round(total / 55)}s" repeatCount="indefinite"/>
       <g transform="translate(40 0)">${items}</g><g transform="translate(${Math.round(total) + 40} 0)">${items}</g><g transform="translate(${Math.round(total) * 2 + 40} 0)">${items}</g>
     </g></g></g>
-  <path d="M40 ${HH - 64} H1160" stroke="${C.ink}" stroke-opacity=".1"/>
-  </g>
-  ${loader}`;
+  <path d="M40 ${HH - 64} H1160" stroke="${C.ink}" stroke-opacity=".1"/>`;
   write("hero.svg", frame(1200, HH, "hero", `<defs><radialGradient id="hero-lg" cx="18%" cy="85%" r="55%"><stop offset="0" stop-color="${C.accent}" stop-opacity="${LIGHT ? 0.1 : 0.2}"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="${HH}" fill="url(#hero-lg)"/>` + body, { orb: false, r: 0, border: false }));
 }
 

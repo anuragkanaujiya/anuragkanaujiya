@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=b5e8f700"><img src="./assets/hero.svg?v=d419bc57" width="100%" alt="Anurag Kanaujiya — Founding Engineer at AMP Elevated Social India. Building scalable, high-performance web applications with Next.js, React, GSAP, Node.js and PostgreSQL. Available for work, based in Jhansi, India."/></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=16682547"><img src="./assets/hero.svg?v=09b4f624" width="100%" alt="Anurag Kanaujiya — Founding Engineer at AMP Elevated Social India. Building scalable, high-performance web applications with Next.js, React, GSAP, Node.js and PostgreSQL. Available for work, based in Jhansi, India."/></picture>
 </p>
 
 <p align="center">
