@@ -74,7 +74,7 @@ function chipRow(x, y, labels, maxW, opts) {
   return { svg: out, bottom: cy + 26 };
 }
 
-function frame(w, h, id, body, { orb = true, trace = false, r = 20, traceColor } = {}) {
+function frame(w, h, id, body, { orb = true, trace = false, r = 20, traceColor, border = true } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="${id}-t">
   <title id="${id}-t">${id}</title>
   <defs>
@@ -108,7 +108,7 @@ function frame(w, h, id, body, { orb = true, trace = false, r = 20, traceColor }
   </style>
   <rect width="${w}" height="${h}" rx="${r}" fill="url(#${id}-bg)"/>
   ${orb ? `<rect width="${w}" height="${h}" rx="20" fill="url(#${id}-glow)"/><rect width="${w}" height="${h}" rx="20" fill="url(#${id}-glow2)"/>` : ""}
-  <rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="${r - 0.5}" fill="none" stroke="${C.ink}" stroke-opacity=".1"/>
+  ${border ? `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="${Math.max(r - 0.5, 0)}" fill="none" stroke="${C.ink}" stroke-opacity=".1"/>` : ""}
   ${body}
   ${trace ? `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="${r - 0.5}" fill="none" stroke="${traceColor || C.accentSoft}" stroke-width="1.6" stroke-linecap="round" pathLength="100" class="trace"/>` : ""}
 </svg>
@@ -142,24 +142,21 @@ const write = (name, svg) => {
   const float = (x, y, label, sub, delay, dur) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="${dur}s" begin="${delay}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/><rect width="${sub ? 168 : 120}" height="${sub ? 54 : 38}" rx="${sub ? 14 : 19}" fill="${C.floatBg}" stroke="${hair(.16)}"/><text class="mono" x="${sub ? 16 : 60}" y="${sub ? 24 : 24}" font-size="${sub ? 10 : 12}" letter-spacing="${sub ? 1.6 : 0}" ${sub ? "" : 'text-anchor="middle"'} fill="${sub ? C.accentSoft : C.text}">${esc(label)}</text>${sub ? `<text class="sans" x="16" y="43" font-size="14" font-weight="600" fill="${C.text}">${esc(sub)}</text>` : ""}</g></g>`;
   const body = `
   <defs>
-    <clipPath id="hero-clip"><rect width="1200" height="460" rx="20"/></clipPath>
+    <clipPath id="hero-clip"><rect width="1200" height="460"/></clipPath>
     <pattern id="hero-grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="${C.ink}" stroke-opacity=".045"/></pattern>
     <linearGradient id="hero-gridfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".8" stop-color="#fff" stop-opacity=".15"/></linearGradient>
     <mask id="hero-gridmask"><rect width="1200" height="460" fill="url(#hero-gridfade)"/></mask>
     <linearGradient id="hero-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".3" stop-color="#fff"/></linearGradient>
     <mask id="hero-fade" maskUnits="userSpaceOnUse" x="610" y="0" width="620" height="460"><rect x="610" y="0" width="620" height="460" fill="url(#hero-mf)"/></mask>
     <linearGradient id="hero-bottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}"/></linearGradient>
-    <linearGradient id="hero-tk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="hero-tk" x1="0" y1="0" x2="1" y2="0">${LIGHT ? `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".05" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset=".58" stop-color="#fff" stop-opacity="0"/>` : `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>`}</linearGradient>
     <mask id="hero-tkmask" maskUnits="userSpaceOnUse" x="0" y="404" width="1200" height="40"><rect x="0" y="404" width="1200" height="40" fill="url(#hero-tk)"/></mask>
     <linearGradient id="hero-stroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.accentSoft}"/><stop offset="1" stop-color="${C.accent}"/></linearGradient>
   </defs>
   <rect width="1200" height="460" fill="url(#hero-grid)" mask="url(#hero-gridmask)"/>
   <g clip-path="url(#hero-clip)">
-    <circle cx="985" cy="215" r="196" fill="none" stroke="${C.accent}" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round" class="ring"/>
-    <circle cx="985" cy="215" r="150" fill="none" stroke="${C.glow}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 10"><animateTransform attributeName="transform" type="rotate" from="0 985 215" to="360 985 215" dur="50s" repeatCount="indefinite"/></circle>
-    <g><circle cx="985" cy="19" r="5" fill="${C.glow}"/><animateTransform attributeName="transform" type="rotate" from="0 985 215" to="360 985 215" dur="16s" repeatCount="indefinite"/></g>
     ${LIGHT
-      ? `<g class="photo-in"><clipPath id="hero-pclip"><rect x="730" y="-30" width="500" height="426" rx="30"/></clipPath><rect x="730" y="-30" width="500" height="426" rx="30" fill="#000"/><image href="data:image/jpeg;base64,${PHOTO}" x="690" y="-24" width="600" height="750" preserveAspectRatio="xMidYMin slice" clip-path="url(#hero-pclip)"/><rect x="730.5" y="-29.5" width="499" height="425" rx="29.5" fill="none" stroke="${C.accent}" stroke-opacity=".55" stroke-width="1.5"/></g>`
+      ? `<g class="photo-in"><clipPath id="hero-pclip"><rect x="730" y="0" width="470" height="460"/></clipPath><rect x="730" y="0" width="470" height="460" fill="#000"/><image href="data:image/jpeg;base64,${PHOTO}" x="690" y="-24" width="600" height="750" preserveAspectRatio="xMidYMin slice" clip-path="url(#hero-pclip)"/></g>`
       : `<g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="610" y="-24" width="620" height="775" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
     <rect x="0" y="330" width="1200" height="130" fill="url(#hero-bottom)"/>`}
   </g>
@@ -180,7 +177,7 @@ const write = (name, svg) => {
       <g transform="translate(40 0)">${items}</g><g transform="translate(${Math.round(total) + 40} 0)">${items}</g><g transform="translate(${Math.round(total) * 2 + 40} 0)">${items}</g>
     </g></g></g>
   <path d="M40 396 H1160" stroke="${C.ink}" stroke-opacity=".1"/>`;
-  write("hero.svg", frame(1200, 460, "hero", `<defs><radialGradient id="hero-lg" cx="18%" cy="85%" r="55%"><stop offset="0" stop-color="${C.accent}" stop-opacity="${LIGHT ? 0.1 : 0.2}"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="460" rx="20" fill="url(#hero-lg)"/>` + body, { orb: false }));
+  write("hero.svg", frame(1200, 460, "hero", `<defs><radialGradient id="hero-lg" cx="18%" cy="85%" r="55%"><stop offset="0" stop-color="${C.accent}" stop-opacity="${LIGHT ? 0.1 : 0.2}"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="460" fill="url(#hero-lg)"/>` + body, { orb: false, r: 0, border: false }));
 }
 
 /* --------------------------- SOCIAL BUTTONS ------------------------- */
