@@ -198,7 +198,9 @@ socials.forEach(([id, label, sub, icon, col], i) => {
   <g class="rise d${(i % 5) + 1}">
     ${icon === "instagram" ? `<defs><linearGradient id="${id}-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs>` : ""}
     <rect x="14" y="14" width="36" height="36" rx="11" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-opacity=".45"/>
-    <g transform="translate(22 22) scale(.83)"><path d="${ICONS[icon]}" fill="${icon === "instagram" ? `url(#${id}-ig)` : col}"/></g>
+    ${icon === "gmail"
+      ? `<g transform="translate(20.1 23.1) scale(.27) translate(-52 -42)"><path fill="#4285F4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34A853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#FBBC04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#EA4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#C5221F" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></g>`
+      : `<g transform="translate(22 22) scale(.83)"><path d="${ICONS[icon]}" fill="${icon === "instagram" ? `url(#${id}-ig)` : col}"/></g>`}
     <text class="sans" x="62" y="30" font-size="15" font-weight="700" fill="${C.text}">${esc(label)}</text>
     <text class="mono" x="62" y="47" font-size="10" fill="${C.dim}">${esc(sub)}</text>
     <g transform="translate(${W - 32} 22)"><circle cx="10" cy="10" r="11" fill="${C.ink}" fill-opacity=".06"/><path d="M5 15 L15 5 M7 5 H15 V13" stroke="${C.muted}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
