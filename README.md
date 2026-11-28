@@ -29,7 +29,7 @@
 <p align="center"><sub>Full case studies, screenshots and stack breakdowns on the <a href="https://portfolio-chi-navy-36.vercel.app">portfolio</a>.</sub></p>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="./assets/title-toolkit-light.svg?v=f764041c"><img src="./assets/title-toolkit.svg?v=0cbbfda1" width="100%" alt="04 Toolkit — The tools I reach for."/></picture>
-<picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg?v=b2fa1fdf"><img src="./assets/stack.svg?v=c92e4aca" width="100%" alt="Toolkit as a bento grid: Frontend and UI (Next.js, React, Tailwind, React Query, Figma), Motion and 3D (GSAP, Framer Motion, Lenis, Three.js), Languages, Backend and APIs, Data, Integrations, DevOps and Tools, and AI-assisted dev."/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg?v=e16466f6"><img src="./assets/stack.svg?v=b665af1d" width="100%" alt="Toolkit as a bento grid: Frontend and UI (Next.js, React, Tailwind, React Query, Figma), Motion and 3D (GSAP, Framer Motion, Lenis, Three.js), Languages, Backend and APIs, Data, Integrations, DevOps and Tools, and AI-assisted dev."/></picture>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="./assets/title-commits-light.svg?v=fe1d04a2"><img src="./assets/title-commits.svg?v=a7e4fef6" width="100%" alt="05 Commit log — Proof of work, daily."/></picture>
 <picture><source media="(prefers-color-scheme: light)" srcset="./assets/contribution-snake-light.svg"><img src="./assets/contribution-snake.svg" width="100%" alt="Animated snake eating my real public GitHub contributions over the past year, with totals, active days, longest streak and busiest day. Refreshed every 12 hours."/></picture>
