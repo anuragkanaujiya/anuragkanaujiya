@@ -146,7 +146,7 @@ const write = (name, svg) => {
     <pattern id="hero-grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="${C.ink}" stroke-opacity=".045"/></pattern>
     <linearGradient id="hero-gridfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".8" stop-color="#fff" stop-opacity=".15"/></linearGradient>
     <mask id="hero-gridmask"><rect width="1200" height="460" fill="url(#hero-gridfade)"/></mask>
-    <linearGradient id="hero-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".3" stop-color="#fff"/></linearGradient>
+    <linearGradient id="hero-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="${LIGHT ? ".5" : ".3"}" stop-color="#fff"/></linearGradient>
     <mask id="hero-fade" maskUnits="userSpaceOnUse" x="610" y="0" width="620" height="460"><rect x="610" y="0" width="620" height="460" fill="url(#hero-mf)"/></mask>
     <linearGradient id="hero-bottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}"/></linearGradient>
     <linearGradient id="hero-tk" x1="0" y1="0" x2="1" y2="0">${LIGHT ? `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".05" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset=".58" stop-color="#fff" stop-opacity="0"/>` : `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>`}</linearGradient>
@@ -155,10 +155,8 @@ const write = (name, svg) => {
   </defs>
   <rect width="1200" height="460" fill="url(#hero-grid)" mask="url(#hero-gridmask)"/>
   <g clip-path="url(#hero-clip)">
-    ${LIGHT
-      ? `<g class="photo-in"><clipPath id="hero-pclip"><rect x="730" y="0" width="470" height="460"/></clipPath><rect x="730" y="0" width="470" height="460" fill="#000"/><image href="data:image/jpeg;base64,${PHOTO}" x="690" y="-24" width="600" height="750" preserveAspectRatio="xMidYMin slice" clip-path="url(#hero-pclip)"/></g>`
-      : `<g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="610" y="-24" width="620" height="775" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
-    <rect x="0" y="330" width="1200" height="130" fill="url(#hero-bottom)"/>`}
+    <g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="610" y="-24" width="620" height="775" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
+    <rect x="0" y="330" width="1200" height="130" fill="url(#hero-bottom)"/>
   </g>
   <g class="rise">
     <g transform="translate(64 58)"><rect width="262" height="32" rx="16" fill="rgba(48,209,88,.1)" stroke="rgba(48,209,88,.38)"/><circle cx="18" cy="16" r="4" fill="${C.green}"><animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/></circle><text class="mono" x="32" y="20" font-size="11" letter-spacing="1.2" fill="${C.green}">AVAILABLE FOR WORK · JHANSI, IN</text></g>
