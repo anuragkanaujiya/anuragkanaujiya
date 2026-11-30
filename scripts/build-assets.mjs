@@ -627,14 +627,14 @@ write(
     <pattern id="idc-carbon" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="${BD.carbon}" stroke-opacity=".12" stroke-width="2"/></pattern>
     <linearGradient id="idc-steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7EFFF"/><stop offset=".2" stop-color="#526178"/><stop offset=".45" stop-color="#ECF4FF"/><stop offset=".6" stop-color="#788AA7"/><stop offset="1" stop-color="#26364D"/></linearGradient>
     <linearGradient id="idc-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.accent}" stop-opacity="0"/><stop offset=".85" stop-color="${C.accentSoft}" stop-opacity=".35"/><stop offset="1" stop-color="${C.accentPale}" stop-opacity=".9"/></linearGradient>
-    <linearGradient id="idc-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient>
+    <linearGradient id="idc-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></linearGradient>
     <radialGradient id="idc-halo"><stop stop-color="${C.accent}" stop-opacity="${C.glowA}"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient>
     <radialGradient id="idc-red"><stop stop-color="${C.glow}" stop-opacity="${C.glowA2}"/><stop offset="1" stop-color="${C.glow}" stop-opacity="0"/></radialGradient>
     <filter id="idc-shadow" x="-50%" y="-30%" width="200%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity="${BD.shadow}"/></filter>
-    <image id="idc-img" href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="174" y="253" width="188" height="235" preserveAspectRatio="xMidYMid meet" clip-path="url(#idc-portrait)"/>
+    <image id="idc-img" href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="115" y="253" width="306" height="382" preserveAspectRatio="xMidYMid slice"/>
     ${clips}
-    <clipPath id="idc-portrait"><rect x="174" y="253" width="188" height="235" rx="9"/></clipPath>
-    <clipPath id="idc-photo"><rect x="115" y="253" width="306" height="235" rx="12"/></clipPath>
+    <clipPath id="idc-portrait"><rect x="115" y="253" width="306" height="382" rx="12"/></clipPath>
+    <clipPath id="idc-photo"><rect x="115" y="253" width="306" height="382" rx="12"/></clipPath>
     <clipPath id="idc-badge"><rect x="93" y="191" width="350" height="473" rx="20"/></clipPath>
     <clipPath id="idc-outer"><rect x="0" y="0" width="1200" height="760" rx="22"/></clipPath>
   </defs>
@@ -671,22 +671,18 @@ write(
         <rect x="242" y="202" width="51" height="8" rx="4" fill="${BD.slotFill}" stroke="${BD.slotStroke}"/>
         <text class="bt" x="116" y="238" font-size="19">AK / BUILDER PASS</text>
         <text class="mono" x="400" y="237" font-size="15" text-anchor="end" style="fill:${C.accent}">2026</text>
-        <rect x="115" y="253" width="306" height="235" rx="12" fill="#050B18" stroke="#28558B"/>
+        <rect x="115" y="253" width="306" height="382" rx="12" fill="#050B18" stroke="#28558B"/>
         <g clip-path="url(#idc-photo)">
           <use href="#idc-img"/>
-          <rect x="115" y="253" width="306" height="235" fill="url(#idc-shade)"/>
+          <rect x="115" y="253" width="306" height="382" fill="url(#idc-shade)"/>
           <rect class="scan" x="115" y="253" width="306" height="70" fill="url(#idc-scan)"/>
         </g>
-        <rect x="116" y="254" width="304" height="233" rx="11" fill="none" stroke="#8CC3FF" stroke-width="2" stroke-dasharray="60 1014"><animate attributeName="stroke-dashoffset" dur="5.5s" values="0;-1074" repeatCount="indefinite"/></rect>
-        <rect x="126" y="452" width="164" height="26" rx="5" fill="${C.accent}"/>
-        <text class="mono" x="138" y="469" font-size="10" letter-spacing="1" style="fill:#fff;font-weight:400">FOUNDING ENGINEER</text>
-        <text class="bt" x="115" y="528" font-size="36">ANURAG</text>
-        <text class="bt" x="115" y="564" font-size="36">KANAUJIYA</text>
-        <text class="mono" x="116" y="588" font-size="10" style="fill:${BD.sub}">JHANSI / INDIA · @ AMP</text>
-        <rect x="366" y="508" width="49" height="39" rx="7" fill="#D2AD60" stroke="#F8D894"/>
-        <path d="M367 521 L414 521M367 534 L414 534M381 509 L381 546M400 509 L400 546" stroke="#917539" stroke-width="1.5" fill="none"/>
-        ${bars}
-        <text class="mono" x="116" y="658" font-size="9" letter-spacing="2" style="fill:${BD.foot}">AK-2026 · github.com/anuragkanaujiya</text>
+        <rect x="116" y="254" width="304" height="380" rx="11" fill="none" stroke="#8CC3FF" stroke-width="2" stroke-dasharray="60 1308"><animate attributeName="stroke-dashoffset" dur="5.5s" values="0;-1368" repeatCount="indefinite"/></rect>
+        <rect x="127" y="523" width="164" height="26" rx="5" fill="${C.accent}"/>
+        <text class="mono" x="139" y="540" font-size="10" letter-spacing="1" style="fill:#fff;font-weight:400">FOUNDING ENGINEER</text>
+        <text class="bt" x="127" y="585" font-size="36" style="fill:#fff">ANURAG</text>
+        <text class="bt" x="127" y="621" font-size="36" style="fill:#fff">KANAUJIYA</text>
+        <text class="mono" x="116" y="658" font-size="9" letter-spacing="2" style="fill:${BD.foot}">JHANSI · @ AMP · github.com/anuragkanaujiya</text>
       </g>
     </g>
 
@@ -695,7 +691,7 @@ write(
       <rect x="93" y="191" width="350" height="9" fill="${C.glow}" clip-path="url(#idc-badge)"/><rect x="93" y="191" width="350" height="473" rx="20" fill="none" stroke="#518FEA"/>
       <text class="bt" x="116" y="238" font-size="19">AK / BUILDER PASS</text>
       <use href="#idc-img" clip-path="url(#idc-photo)"/>
-      <text class="bt" x="115" y="528" font-size="36">ANURAG</text><text class="bt" x="115" y="564" font-size="36">KANAUJIYA</text>
+      <text class="bt" x="127" y="585" font-size="36" style="fill:#fff">ANURAG</text><text class="bt" x="127" y="621" font-size="36" style="fill:#fff">KANAUJIYA</text>
     </g>
   </g>`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="idc-t idc-d"><title id="idc-t">Anurag Kanaujiya — builder ID</title><desc id="idc-d">Animated ID badge: Founding Engineer at AMP Elevated Social India, Jhansi India. ${total} contributions in the last year, ${active} active days, longest streak ${best} days. Snapshot ${snap}.</desc><rect width="1200" height="760" rx="22" fill="${C.bg}"/><rect x=".5" y=".5" width="1199" height="759" rx="21.5" fill="none" stroke="${C.ink}" stroke-opacity=".12"/>${body}</svg>
