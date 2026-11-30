@@ -7,9 +7,10 @@
  *
  *   GH_USERNAME=anuragkanaujiya node scripts/fetch-github-stats.mjs
  */
+import { person } from "../profile.config.mjs";
 import fs from "node:fs";
 
-const USER = process.env.GH_USERNAME || "anuragkanaujiya";
+const USER = process.env.GH_USERNAME || person.github;
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
 const OUT = "data/github-stats.json";
 const headers = { "User-Agent": "profile-stats", Accept: "application/vnd.github+json", ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) };

@@ -53,7 +53,7 @@
   </g>
   <g transform="translate(646 214)">
     <rect width="156" height="116" rx="16" fill="#F1F5F9" stroke="#0F172A" stroke-opacity=".08"/>
-    <text class="sans" x="18" y="52" font-size="30" font-weight="700" letter-spacing="-.5" fill="#0F172A">3,593</text>
+    <text class="sans" x="18" y="52" font-size="30" font-weight="700" letter-spacing="-.5" fill="#0F172A">3,609</text>
     <text class="mono" x="18" y="76" font-size="10.5" letter-spacing="1" fill="#2563EB">CONTRIBUTIONS</text>
     <text class="sans" x="18" y="96" font-size="11.5" fill="#64748B">in the last year</text>
   </g>

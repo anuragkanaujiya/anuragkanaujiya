@@ -11,11 +11,12 @@
  */
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
+import { person } from "../profile.config.mjs";
 
-const OWNER_REPO = "anuragkanaujiya/anuragkanaujiya";
+const OWNER_REPO = `${person.github}/${person.github}`;
 const README = "README.md";
 let md = fs.readFileSync(README, "utf8");
-const re = /(?:\.\/assets\/|https:\/\/raw\.githubusercontent\.com\/anuragkanaujiya\/anuragkanaujiya\/[0-9a-f]{40}\/assets\/)([\w-]+\.svg)(?:\?v=[0-9a-f]+)?/g;
+const re = new RegExp(`(?:\\./assets/|https://raw\\.githubusercontent\\.com/${OWNER_REPO}/[0-9a-f]{40}/assets/)([\\w-]+\\.svg)(?:\\?v=[0-9a-f]+)?`, "g");
 const dirty = execFileSync("git", ["status", "--porcelain", "--", "assets"], { encoding: "utf8" }).trim();
 if (dirty) console.warn("Warning: assets have uncommitted changes; commit them first so the pinned SHA contains them.");
 let n = 0;

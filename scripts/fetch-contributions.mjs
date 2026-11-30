@@ -14,10 +14,11 @@
  *      OUTPUT_PATH (default data/contributions.json)
  */
 
+import { person } from "../profile.config.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
-const LOGIN = process.env.GH_USERNAME || "anuragkanaujiya";
+const LOGIN = process.env.GH_USERNAME || person.github;
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
 const OUTPUT = process.env.OUTPUT_PATH || "data/contributions.json";
 

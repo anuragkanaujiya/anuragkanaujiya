@@ -1,7 +1,11 @@
 {
+  "name": "github-profile",
+  "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-assets.mjs && THEME=light node scripts/build-assets.mjs",
-    "pin": "node scripts/version-readme.mjs"
+    "build": "node scripts/build-assets.mjs && THEME=light node scripts/build-assets.mjs && node scripts/build-snake.mjs && THEME=light node scripts/build-snake.mjs && node scripts/build-readme.mjs",
+    "data": "node scripts/fetch-contributions.mjs && node scripts/fetch-github-stats.mjs",
+    "pin": "node scripts/version-readme.mjs",
+    "ship": "node scripts/ship.mjs"
   }
 }
