@@ -41,6 +41,58 @@
 
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/anuragkanaujiya/anuragkanaujiya/401ff3ac18d86ff9340cdf51d10ddb6b8efca074/assets/id-card-light.svg"><img src="https://raw.githubusercontent.com/anuragkanaujiya/anuragkanaujiya/401ff3ac18d86ff9340cdf51d10ddb6b8efca074/assets/id-card.svg" width="100%" alt="Animated builder ID badge: Anurag Kanaujiya, Founding Engineer at AMP, Jhansi India, with live GitHub contribution stats."/></picture>
 
+<details>
+<summary><b>📄 Full resume (click to expand)</b></summary>
+
+<br/>
+
+**Anurag Kanaujiya** · Founding Engineer · Jhansi, India · [Portfolio](https://portfolio-chi-navy-36.vercel.app) · [LinkedIn](https://linkedin.com/in/anurag-kanaujiya-70a9bb323)
+
+Full Stack Developer focused on scalable, high-performance web applications with Next.js, React, GSAP, Tailwind and Node.js. Production experience with responsive UI/UX, real-time communication, REST APIs and performance work, backed by clean architecture and a continuous-learning mindset.
+
+### Experience
+
+- **Founding Engineer, AMP Elevated Social India Pvt. Ltd.** · *Present*
+  Built [Pankhuri](https://www.pankhuri.co) (web and native app) with Next.js, Node.js and Expo.
+- **Software Engineer, Siharilabs** · *Apr 2026 – Present*
+  Maintained and extended production features of the Chatverce platform (Next.js, Tailwind). Integrated Meta WhatsApp Business API and webhook workflows, worked with Python services and PostgreSQL, diagnosed production issues and supported deployments.
+- **Full Stack Developer Intern, Siharilabs** · *Jan 2026 – Apr 2026*
+  Rebuilt the Chatverce frontend (Next.js, Tailwind), added React Query server-state caching, built responsive components and integrated backend APIs.
+- **Freelance, [Karmaadhar](https://karmaadhar.com)**
+  Built the Karmaadhar website and product.
+
+### Projects
+
+| Project | What | Stack |
+|---|---|---|
+| [Pankhuri](https://www.pankhuri.co) | Web and native app built at AMP | Next.js, Node.js, Expo |
+| [Karmaadhar](https://karmaadhar.com) | Freelance product | Next.js |
+| [Chatverce](https://chatverce.com) | Production CRM and automation platform: real-time data, WhatsApp API | Next.js, TypeScript, Tailwind, React Query |
+| [Acadma](https://acadma.com) | Learning platform: courses, video, payments, JWT/OTP auth | Next.js, Node, Express, Prisma, PostgreSQL |
+| [SihariLabs Studio](https://siharilabs.com) | Studio website with GSAP animations | Next.js, GSAP, Tailwind |
+| [AK Atelier](https://ak-atelier-topaz.vercel.app/) | Creative dev studio: scroll scrubbing and 3D | Next.js, GSAP, Lenis, Three.js |
+| [Intellix-AI](https://intellix-ai-orcin.vercel.app/) | Real-time AI chat: Socket.io, Redis caching | Next.js, Node, Socket.io, MongoDB, Redis |
+| [Foodii](https://foodii-app.vercel.app) | Food delivery app with cart and order APIs | Next.js, Node, Express, MongoDB |
+| [K72 Clone](https://k72-clone.vercel.app) | Award-winning site recreated with GSAP | React, Tailwind, GSAP |
+
+### Education
+
+- **B.C.A.**, S.R. College of Professional Studies, Jhansi · *Jul 2023 – May 2026*
+- **Intermediate (Class XII)**, Chhatrasal Inter College, Jalaun · *2022*
+
+### Skills
+
+- **Languages:** TypeScript, JavaScript, Python (basic), HTML5, CSS3
+- **Frontend:** Next.js, React, Tailwind CSS, GSAP, React Query, Lenis, Three.js
+- **Mobile:** Expo / React Native
+- **Backend:** Node.js, Express, REST APIs, Socket.io, JWT auth
+- **Databases:** PostgreSQL (Prisma), MongoDB, Redis
+- **Integrations:** Meta WhatsApp Business API, Webhooks, OAuth 2.0
+- **Tools:** Git, GitHub, Postman, Vercel, Render, Linux
+- **AI tools:** Claude, GitHub Copilot, ChatGPT, v0.dev, Antigravity
+
+</details>
+
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/anuragkanaujiya/anuragkanaujiya/fba26bcd7fda2ce21a2c9c448a892e27c154ab9f/assets/title-connect-light.svg"><img src="https://raw.githubusercontent.com/anuragkanaujiya/anuragkanaujiya/fba26bcd7fda2ce21a2c9c448a892e27c154ab9f/assets/title-connect.svg" width="100%" alt="06 Connect — Let's build something fast."/></picture>
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/anuragkanaujiya/anuragkanaujiya/771678e33df85f88edad24b9dcbec1ebb2ef8671/assets/connect-light.svg"><img src="https://raw.githubusercontent.com/anuragkanaujiya/anuragkanaujiya/771678e33df85f88edad24b9dcbec1ebb2ef8671/assets/connect.svg" width="100%" alt="Got something worth building? Open to collabs, open source and feedback."/></picture>
 
