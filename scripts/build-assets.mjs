@@ -269,9 +269,9 @@ function typed(arr, x, y, lh, attrs, start) {
     .map(([k, v], i) => `<g transform="translate(0 ${i * 44})"><text class="mono" font-size="10.5" letter-spacing="2" fill="${C.accentSoft}">${k}</text><text class="sans" y="20" font-size="14.5" fill="${C.text}">${esc(v)}</text></g>`)
     .join("\n    ");
   const body = `
-  <defs><clipPath id="about-face"><rect x="52" y="62" width="196" height="245" rx="24"/></clipPath></defs>
-  <rect x="38" y="48" width="224" height="273" rx="32" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="4s" repeatCount="indefinite"/></rect>
-  <rect x="50" y="60" width="200" height="249" rx="26" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6" stroke-width="2"/>
+  <defs><clipPath id="about-face"><rect x="52" y="62" width="196" height="245" rx="12"/></clipPath></defs>
+  <rect x="38" y="48" width="224" height="273" rx="22" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="4s" repeatCount="indefinite"/></rect>
+  <rect x="50" y="60" width="200" height="249" rx="14" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6" stroke-width="2"/>
   <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="52" y="62" width="196" height="245" clip-path="url(#about-face)" preserveAspectRatio="xMidYMid meet"/>
   ${typed(bio, 310, 82, 27, `class="sans" font-size="16" fill="${C.muted}"`, 0.7)}
   ${statSvg}
@@ -530,9 +530,9 @@ write(
   <text class="sans" x="54" y="130" font-size="42" font-weight="700" letter-spacing="-1.2" fill="${C.text}">Got something <tspan fill="url(#connect-grad)">worth building?</tspan></text>
   <text class="sans" x="56" y="170" font-size="16" fill="${C.muted}">Reach out through any of the links below. I reply fast.</text>
   <defs>${duotone("duo-blue", [0.25, 0.62, 1])}<clipPath id="connect-clip"><rect width="1200" height="240" rx="20"/></clipPath><linearGradient id="connect-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#fff"/></linearGradient><mask id="connect-fade" maskUnits="userSpaceOnUse" x="760" y="0" width="440" height="240"><rect x="760" y="0" width="440" height="240" fill="url(#connect-mf)"/></mask></defs>
-  <defs><clipPath id="connect-face"><rect x="972" y="22" width="156" height="195" rx="22"/></clipPath></defs>
-  <rect x="962" y="12" width="176" height="215" rx="30" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="4s" repeatCount="indefinite"/></rect>
-  <rect x="970" y="20" width="160" height="199" rx="24" fill="${C.surface}" stroke="${C.accent}" stroke-width="2"/>
+  <defs><clipPath id="connect-face"><rect x="972" y="22" width="156" height="195" rx="11"/></clipPath></defs>
+  <rect x="962" y="12" width="176" height="215" rx="20" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="4s" repeatCount="indefinite"/></rect>
+  <rect x="970" y="20" width="160" height="199" rx="13" fill="${C.surface}" stroke="${C.accent}" stroke-width="2"/>
   <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="972" y="22" width="156" height="195" clip-path="url(#connect-face)" preserveAspectRatio="xMidYMid meet"/>`)
 );
 
@@ -633,7 +633,7 @@ write(
     <filter id="idc-shadow" x="-50%" y="-30%" width="200%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity="${BD.shadow}"/></filter>
     <image id="idc-img" href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="174" y="253" width="188" height="235" preserveAspectRatio="xMidYMid meet" clip-path="url(#idc-portrait)"/>
     ${clips}
-    <clipPath id="idc-portrait"><rect x="174" y="253" width="188" height="235" rx="14"/></clipPath>
+    <clipPath id="idc-portrait"><rect x="174" y="253" width="188" height="235" rx="9"/></clipPath>
     <clipPath id="idc-photo"><rect x="115" y="253" width="306" height="235" rx="12"/></clipPath>
     <clipPath id="idc-badge"><rect x="93" y="191" width="350" height="473" rx="20"/></clipPath>
     <clipPath id="idc-outer"><rect x="0" y="0" width="1200" height="760" rx="22"/></clipPath>
@@ -780,7 +780,7 @@ write(
 write(
   "footer.svg",
   frame(1200, 230, "footer", `
-  <defs><clipPath id="foot-face"><rect x="570" y="20" width="60" height="75" rx="12"/></clipPath></defs>
+  <defs><clipPath id="foot-face"><rect x="570" y="20" width="60" height="75" rx="7"/></clipPath></defs>
   <g class="pop"><rect x="566" y="16" width="68" height="83" rx="15" fill="none" stroke="${C.accent}" stroke-opacity=".25"/>
   <rect x="566" y="16" width="68" height="83" rx="15" fill="none" stroke="${C.accentSoft}" stroke-width="2" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:5s"/>
   <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="570" y="20" width="60" height="75" clip-path="url(#foot-face)" preserveAspectRatio="xMidYMid meet"/></g>

@@ -56,3 +56,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: refresh profile graphics"
           git push
+          node scripts/version-readme.mjs
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: pin README to refreshed graphics"
+            git push
+          fi

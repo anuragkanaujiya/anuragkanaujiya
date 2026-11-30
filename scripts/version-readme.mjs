@@ -4,7 +4,7 @@
  *   https://raw.githubusercontent.com/<owner>/<repo>/<sha>/assets/<file>.svg
  * A commit-pinned URL is immutable, so GitHub's CDN can never serve a stale copy
  * (the plain `main` URL, even with ?v=, can lag behind by minutes).
- * The snake, stats, languages and ID card are skipped: the workflow refreshes them daily, so they must follow `main`.
+ * The workflow re-runs this after refreshing the snake, stats, languages and ID card.
  *
  * Run AFTER committing the assets (the SHA must exist), then commit the README:
  *   node scripts/version-readme.mjs
@@ -20,8 +20,7 @@ const dirty = execFileSync("git", ["status", "--porcelain", "--", "assets"], { e
 if (dirty) console.warn("Warning: assets have uncommitted changes; commit them first so the pinned SHA contains them.");
 let n = 0;
 md = md.replace(re, (m, file) => {
-  if (/^(contribution-snake|stats|langs|id-card)/.test(file)) return `./assets/${file}`;
-  const p = `assets/${file}`;
+    const p = `assets/${file}`;
   if (!fs.existsSync(p)) return m;
   const sha = execFileSync("git", ["log", "-n1", "--format=%H", "--", p], { encoding: "utf8" }).trim();
   if (!sha) return m;
