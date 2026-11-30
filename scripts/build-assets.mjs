@@ -269,10 +269,11 @@ function typed(arr, x, y, lh, attrs, start) {
     .map(([k, v], i) => `<g transform="translate(0 ${i * 44})"><text class="mono" font-size="10.5" letter-spacing="2" fill="${C.accentSoft}">${k}</text><text class="sans" y="20" font-size="14.5" fill="${C.text}">${esc(v)}</text></g>`)
     .join("\n    ");
   const body = `
-  <defs><clipPath id="about-face"><rect x="52" y="62" width="196" height="245" rx="12"/></clipPath></defs>
-  <rect x="38" y="48" width="224" height="273" rx="22" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="4s" repeatCount="indefinite"/></rect>
-  <rect x="50" y="60" width="200" height="249" rx="14" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6" stroke-width="2"/>
-  <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="52" y="62" width="196" height="245" clip-path="url(#about-face)" preserveAspectRatio="xMidYMid meet"/>
+  <defs><clipPath id="about-face"><circle cx="150" cy="190" r="92"/></clipPath></defs>
+  <circle cx="150" cy="190" r="118" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animateTransform attributeName="transform" type="rotate" from="0 150 190" to="360 150 190" dur="40s" repeatCount="indefinite"/></circle>
+  <circle cx="150" cy="190" r="98" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6" stroke-width="2"/>
+  <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="52" y="92" width="196" height="196" clip-path="url(#about-face)" preserveAspectRatio="xMidYMin slice"/>
+  <g transform="translate(150 190)"><circle cx="118" r="7" fill="${C.glow}"/><animateTransform attributeName="transform" type="rotate" from="0 150 190" to="360 150 190" dur="16s" repeatCount="indefinite"/></g>
   ${typed(bio, 310, 82, 27, `class="sans" font-size="16" fill="${C.muted}"`, 0.7)}
   ${statSvg}
   <g transform="translate(830 214)">
@@ -530,10 +531,9 @@ write(
   <text class="sans" x="54" y="130" font-size="42" font-weight="700" letter-spacing="-1.2" fill="${C.text}">Got something <tspan fill="url(#connect-grad)">worth building?</tspan></text>
   <text class="sans" x="56" y="170" font-size="16" fill="${C.muted}">Reach out through any of the links below. I reply fast.</text>
   <defs>${duotone("duo-blue", [0.25, 0.62, 1])}<clipPath id="connect-clip"><rect width="1200" height="240" rx="20"/></clipPath><linearGradient id="connect-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#fff"/></linearGradient><mask id="connect-fade" maskUnits="userSpaceOnUse" x="760" y="0" width="440" height="240"><rect x="760" y="0" width="440" height="240" fill="url(#connect-mf)"/></mask></defs>
-  <defs><clipPath id="connect-face"><rect x="972" y="22" width="156" height="195" rx="11"/></clipPath></defs>
-  <rect x="962" y="12" width="176" height="215" rx="20" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="4s" repeatCount="indefinite"/></rect>
-  <rect x="970" y="20" width="160" height="199" rx="13" fill="${C.surface}" stroke="${C.accent}" stroke-width="2"/>
-  <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="972" y="22" width="156" height="195" clip-path="url(#connect-face)" preserveAspectRatio="xMidYMid meet"/>`)
+  ${LIGHT
+    ? `<defs><clipPath id="connect-face"><circle cx="1040" cy="120" r="78"/></clipPath></defs><circle cx="1040" cy="120" r="94" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animateTransform attributeName="transform" type="rotate" from="0 1040 120" to="360 1040 120" dur="40s" repeatCount="indefinite"/></circle><circle cx="1040" cy="120" r="82" fill="#000" stroke="${C.accent}" stroke-width="2"/><image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="958" y="38" width="164" height="164" clip-path="url(#connect-face)"/>`
+    : `<g clip-path="url(#connect-clip)"><image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="790" y="-30" width="410" height="410" filter="url(#duo-blue)" opacity=".95" mask="url(#connect-fade)"/></g>`}`)
 );
 
 /* ---------------------------- ID BADGE CARD -------------------------- */
@@ -627,14 +627,13 @@ write(
     <pattern id="idc-carbon" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="${BD.carbon}" stroke-opacity=".12" stroke-width="2"/></pattern>
     <linearGradient id="idc-steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7EFFF"/><stop offset=".2" stop-color="#526178"/><stop offset=".45" stop-color="#ECF4FF"/><stop offset=".6" stop-color="#788AA7"/><stop offset="1" stop-color="#26364D"/></linearGradient>
     <linearGradient id="idc-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.accent}" stop-opacity="0"/><stop offset=".85" stop-color="${C.accentSoft}" stop-opacity=".35"/><stop offset="1" stop-color="${C.accentPale}" stop-opacity=".9"/></linearGradient>
-    <linearGradient id="idc-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="idc-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient>
     <radialGradient id="idc-halo"><stop stop-color="${C.accent}" stop-opacity="${C.glowA}"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient>
     <radialGradient id="idc-red"><stop stop-color="${C.glow}" stop-opacity="${C.glowA2}"/><stop offset="1" stop-color="${C.glow}" stop-opacity="0"/></radialGradient>
     <filter id="idc-shadow" x="-50%" y="-30%" width="200%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity="${BD.shadow}"/></filter>
-    <image id="idc-img" href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="115" y="253" width="306" height="382" preserveAspectRatio="xMidYMid slice"/>
+    <image id="idc-img" href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="100" y="238" width="336" height="420" preserveAspectRatio="xMidYMin slice"/>
     ${clips}
-    <clipPath id="idc-portrait"><rect x="115" y="253" width="306" height="382" rx="12"/></clipPath>
-    <clipPath id="idc-photo"><rect x="115" y="253" width="306" height="382" rx="12"/></clipPath>
+    <clipPath id="idc-photo"><rect x="115" y="253" width="306" height="235" rx="12"/></clipPath>
     <clipPath id="idc-badge"><rect x="93" y="191" width="350" height="473" rx="20"/></clipPath>
     <clipPath id="idc-outer"><rect x="0" y="0" width="1200" height="760" rx="22"/></clipPath>
   </defs>
@@ -671,18 +670,22 @@ write(
         <rect x="242" y="202" width="51" height="8" rx="4" fill="${BD.slotFill}" stroke="${BD.slotStroke}"/>
         <text class="bt" x="116" y="238" font-size="19">AK / BUILDER PASS</text>
         <text class="mono" x="400" y="237" font-size="15" text-anchor="end" style="fill:${C.accent}">2026</text>
-        <rect x="115" y="253" width="306" height="382" rx="12" fill="#050B18" stroke="#28558B"/>
+        <rect x="115" y="253" width="306" height="235" rx="12" fill="#050B18" stroke="#28558B"/>
         <g clip-path="url(#idc-photo)">
           <use href="#idc-img"/>
-          <rect x="115" y="253" width="306" height="382" fill="url(#idc-shade)"/>
+          <rect x="115" y="253" width="306" height="235" fill="url(#idc-shade)"/>
           <rect class="scan" x="115" y="253" width="306" height="70" fill="url(#idc-scan)"/>
         </g>
-        <rect x="116" y="254" width="304" height="380" rx="11" fill="none" stroke="#8CC3FF" stroke-width="2" stroke-dasharray="60 1308"><animate attributeName="stroke-dashoffset" dur="5.5s" values="0;-1368" repeatCount="indefinite"/></rect>
-        <rect x="127" y="523" width="164" height="26" rx="5" fill="${C.accent}"/>
-        <text class="mono" x="139" y="540" font-size="10" letter-spacing="1" style="fill:#fff;font-weight:400">FOUNDING ENGINEER</text>
-        <text class="bt" x="127" y="585" font-size="36" style="fill:#fff">ANURAG</text>
-        <text class="bt" x="127" y="621" font-size="36" style="fill:#fff">KANAUJIYA</text>
-        <text class="mono" x="116" y="658" font-size="9" letter-spacing="2" style="fill:${BD.foot}">JHANSI · @ AMP · github.com/anuragkanaujiya</text>
+        <rect x="116" y="254" width="304" height="233" rx="11" fill="none" stroke="#8CC3FF" stroke-width="2" stroke-dasharray="60 1014"><animate attributeName="stroke-dashoffset" dur="5.5s" values="0;-1074" repeatCount="indefinite"/></rect>
+        <rect x="126" y="452" width="164" height="26" rx="5" fill="${C.accent}"/>
+        <text class="mono" x="138" y="469" font-size="10" letter-spacing="1" style="fill:#fff;font-weight:400">FOUNDING ENGINEER</text>
+        <text class="bt" x="115" y="528" font-size="36">ANURAG</text>
+        <text class="bt" x="115" y="564" font-size="36">KANAUJIYA</text>
+        <text class="mono" x="116" y="588" font-size="10" style="fill:${BD.sub}">JHANSI / INDIA · @ AMP</text>
+        <rect x="366" y="508" width="49" height="39" rx="7" fill="#D2AD60" stroke="#F8D894"/>
+        <path d="M367 521 L414 521M367 534 L414 534M381 509 L381 546M400 509 L400 546" stroke="#917539" stroke-width="1.5" fill="none"/>
+        ${bars}
+        <text class="mono" x="116" y="658" font-size="9" letter-spacing="2" style="fill:${BD.foot}">AK-2026 · github.com/anuragkanaujiya</text>
       </g>
     </g>
 
@@ -691,7 +694,7 @@ write(
       <rect x="93" y="191" width="350" height="9" fill="${C.glow}" clip-path="url(#idc-badge)"/><rect x="93" y="191" width="350" height="473" rx="20" fill="none" stroke="#518FEA"/>
       <text class="bt" x="116" y="238" font-size="19">AK / BUILDER PASS</text>
       <use href="#idc-img" clip-path="url(#idc-photo)"/>
-      <text class="bt" x="127" y="585" font-size="36" style="fill:#fff">ANURAG</text><text class="bt" x="127" y="621" font-size="36" style="fill:#fff">KANAUJIYA</text>
+      <text class="bt" x="115" y="528" font-size="36">ANURAG</text><text class="bt" x="115" y="564" font-size="36">KANAUJIYA</text>
     </g>
   </g>`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="idc-t idc-d"><title id="idc-t">Anurag Kanaujiya — builder ID</title><desc id="idc-d">Animated ID badge: Founding Engineer at AMP Elevated Social India, Jhansi India. ${total} contributions in the last year, ${active} active days, longest streak ${best} days. Snapshot ${snap}.</desc><rect width="1200" height="760" rx="22" fill="${C.bg}"/><rect x=".5" y=".5" width="1199" height="759" rx="21.5" fill="none" stroke="${C.ink}" stroke-opacity=".12"/>${body}</svg>
@@ -776,10 +779,10 @@ write(
 write(
   "footer.svg",
   frame(1200, 230, "footer", `
-  <defs><clipPath id="foot-face"><rect x="570" y="20" width="60" height="75" rx="7"/></clipPath></defs>
-  <g class="pop"><rect x="566" y="16" width="68" height="83" rx="15" fill="none" stroke="${C.accent}" stroke-opacity=".25"/>
-  <rect x="566" y="16" width="68" height="83" rx="15" fill="none" stroke="${C.accentSoft}" stroke-width="2" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:5s"/>
-  <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="570" y="20" width="60" height="75" clip-path="url(#foot-face)" preserveAspectRatio="xMidYMid meet"/></g>
+  <defs><clipPath id="foot-face"><circle cx="600" cy="62" r="34"/></clipPath></defs>
+  <g class="pop"><circle cx="600" cy="62" r="42" fill="none" stroke="${C.accent}" stroke-opacity=".25"/>
+  <circle cx="600" cy="62" r="40" fill="none" stroke="${C.accentSoft}" stroke-width="2" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:5s"/>
+  <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="566" y="28" width="68" height="68" clip-path="url(#foot-face)"/></g>
   <text class="sans write" x="600" y="148" font-size="46" font-weight="600" letter-spacing="-1.2" text-anchor="middle" fill="${C.text}" stroke="${C.text}" stroke-width="1">Anurag Kanaujiya</text>
   <path d="M430 168 H770" stroke="${C.glow}" stroke-width="2.5" stroke-linecap="round" fill="none" pathLength="100" class="draw" style="animation-delay:2.4s"/>
   <g class="rise" style="animation-delay:3s"><text class="mono" x="600" y="198" font-size="12" letter-spacing="3" text-anchor="middle" fill="${C.dim}">FAST · ANIMATED · PRODUCTION-GRADE</text></g>
