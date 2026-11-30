@@ -530,10 +530,10 @@ write(
   <text class="mono" x="56" y="74" font-size="12" letter-spacing="3" fill="${C.accentSoft}">OPEN TO COLLABS · OPEN SOURCE · FEEDBACK</text>
   <text class="sans" x="54" y="130" font-size="42" font-weight="700" letter-spacing="-1.2" fill="${C.text}">Got something <tspan fill="url(#connect-grad)">worth building?</tspan></text>
   <text class="sans" x="56" y="170" font-size="16" fill="${C.muted}">Reach out through any of the links below. I reply fast.</text>
-  <defs>${duotone("duo-blue", [0.25, 0.62, 1])}<clipPath id="connect-clip"><rect width="1200" height="240" rx="20"/></clipPath><linearGradient id="connect-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#fff"/></linearGradient><mask id="connect-fade" maskUnits="userSpaceOnUse" x="760" y="0" width="440" height="240"><rect x="760" y="0" width="440" height="240" fill="url(#connect-mf)"/></mask></defs>
+  <defs>${duotone("duo-blue", [0.42, 0.62, 0.9])}<clipPath id="connect-clip"><rect width="1200" height="240" rx="20"/></clipPath><linearGradient id="connect-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#fff"/></linearGradient><mask id="connect-fade" maskUnits="userSpaceOnUse" x="880" y="0" width="320" height="240"><rect x="880" y="0" width="320" height="240" fill="url(#connect-mf)"/></mask></defs>
   ${LIGHT
-    ? `<defs><clipPath id="connect-face"><circle cx="1040" cy="120" r="78"/></clipPath></defs><circle cx="1040" cy="120" r="94" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animateTransform attributeName="transform" type="rotate" from="0 1040 120" to="360 1040 120" dur="40s" repeatCount="indefinite"/></circle><circle cx="1040" cy="120" r="82" fill="#000" stroke="${C.accent}" stroke-width="2"/><image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="958" y="38" width="164" height="164" clip-path="url(#connect-face)"/>`
-    : `<g clip-path="url(#connect-clip)"><image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="790" y="-30" width="410" height="410" filter="url(#duo-blue)" opacity=".95" mask="url(#connect-fade)"/></g>`}`)
+    ? `<defs><clipPath id="connect-face"><circle cx="1040" cy="120" r="78"/></clipPath></defs><circle cx="1040" cy="120" r="94" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animateTransform attributeName="transform" type="rotate" from="0 1040 120" to="360 1040 120" dur="40s" repeatCount="indefinite"/></circle><circle cx="1040" cy="120" r="82" fill="#000" stroke="${C.accent}" stroke-width="2"/><image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="958" y="38" width="164" height="164" clip-path="url(#connect-face)" preserveAspectRatio="xMidYMin slice"/>`
+    : `<g clip-path="url(#connect-clip)"><image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="880" y="0" width="320" height="400" preserveAspectRatio="xMidYMin slice" filter="url(#duo-blue)" opacity=".7" mask="url(#connect-fade)"/></g>`}`)
 );
 
 /* ---------------------------- ID BADGE CARD -------------------------- */
@@ -782,7 +782,7 @@ write(
   <defs><clipPath id="foot-face"><circle cx="600" cy="62" r="34"/></clipPath></defs>
   <g class="pop"><circle cx="600" cy="62" r="42" fill="none" stroke="${C.accent}" stroke-opacity=".25"/>
   <circle cx="600" cy="62" r="40" fill="none" stroke="${C.accentSoft}" stroke-width="2" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:5s"/>
-  <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="566" y="28" width="68" height="68" clip-path="url(#foot-face)"/></g>
+  <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="548" y="24" width="104" height="130" clip-path="url(#foot-face)" preserveAspectRatio="xMidYMin slice"/></g>
   <text class="sans write" x="600" y="148" font-size="46" font-weight="600" letter-spacing="-1.2" text-anchor="middle" fill="${C.text}" stroke="${C.text}" stroke-width="1">Anurag Kanaujiya</text>
   <path d="M430 168 H770" stroke="${C.glow}" stroke-width="2.5" stroke-linecap="round" fill="none" pathLength="100" class="draw" style="animation-delay:2.4s"/>
   <g class="rise" style="animation-delay:3s"><text class="mono" x="600" y="198" font-size="12" letter-spacing="3" text-anchor="middle" fill="${C.dim}">FAST · ANIMATED · PRODUCTION-GRADE</text></g>
