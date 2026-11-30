@@ -66,7 +66,7 @@ Full Stack Developer focused on scalable, high-performance web applications with
 | Project | What | Stack |
 |---|---|---|
 | [Pankhuri](https://www.pankhuri.co) | Web and native app built at AMP | Next.js, Node.js, Expo |
-| [Karmaadhar](https://karmaadhar.com) | Freelance product | Next.js |
+| [Karmaadhar](https://karmaadhar.com) | Freelance client product, live at karmaadhar.com | Full-stack web |
 | [Chatverce](https://chatverce.com) | Production CRM and automation platform: real-time data, WhatsApp API | Next.js, TypeScript, Tailwind, React Query |
 | [Acadma](https://acadma.com) | Learning platform: courses, video, payments, JWT/OTP auth | Next.js, Node, Express, Prisma, PostgreSQL |
 | [SihariLabs Studio](https://siharilabs.com) | Studio website with GSAP animations | Next.js, GSAP, Tailwind |
