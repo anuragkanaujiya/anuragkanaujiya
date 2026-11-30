@@ -1,1 +1,7 @@
-{"type":"module"}
+{
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-assets.mjs && THEME=light node scripts/build-assets.mjs",
+    "pin": "node scripts/version-readme.mjs"
+  }
+}

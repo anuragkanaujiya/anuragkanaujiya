@@ -115,7 +115,14 @@ function frame(w, h, id, body, { orb = true, trace = false, r = 20, traceColor, 
 `;
 }
 
+import { images as IMGCFG, projects as SHOTCFG } from "../profile.images.mjs";
 const b64 = (f) => fs.readFileSync(path.join(OUT, f)).toString("base64");
+const MIME = { jpg: "jpeg", jpeg: "jpeg", png: "png", webp: "webp", gif: "gif" };
+const mime = (f) => MIME[f.split(".").pop().toLowerCase()] || "jpeg";
+/** Data URI for a configured image (see profile.images.mjs). */
+const imgUri = (f) => `data:image/${mime(f)};base64,${b64(f)}`;
+/** preserveAspectRatio value for a configured image key. */
+const imgPar = (k) => `${IMGCFG[k].focus || "xMidYMin"} ${IMGCFG[k].fit || "slice"}`;
 const duotone = (id, rgb) => `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0 ${rgb[0]}"/><feFuncG type="table" tableValues="0 ${rgb[1]}"/><feFuncB type="table" tableValues="0 ${rgb[2]}"/></feComponentTransfer></filter>`;
 const write = (name, svg) => {
   if (LIGHT) name = name.replace(/\.svg$/, "-light.svg");
@@ -126,7 +133,7 @@ const write = (name, svg) => {
 
 /* ------------------------------- HERO ------------------------------- */
 {
-  const PHOTO = b64("anurag-hero.jpg");
+  const PHOTO = b64(IMGCFG.hero.file);
   const HH = 640; // hero height: tall enough to show most of the portrait
   const roles = ["Founding Engineer @ AMP", "Next.js & React Architect", "Real-Time & AI Systems"];
   const cycle = roles.length * 3;
@@ -157,7 +164,7 @@ const write = (name, svg) => {
   </defs>
   <rect width="1200" height="${HH}" fill="url(#hero-grid)" mask="url(#hero-gridmask)"/>
   <g clip-path="url(#hero-clip)">
-    <g class="photo-in"><image href="data:image/jpeg;base64,${PHOTO}" x="650" y="0" width="560" height="700" preserveAspectRatio="xMidYMin slice" mask="url(#hero-fade)"/></g>
+    <g class="photo-in"><image href="data:image/${mime(IMGCFG.hero.file)};base64,${PHOTO}" x="650" y="0" width="560" height="700" preserveAspectRatio="${imgPar("hero")}" mask="url(#hero-fade)"/></g>
     <rect x="0" y="${HH - 130}" width="1200" height="130" fill="url(#hero-bottom)"/>
   </g>
   <g transform="translate(0 100)">
@@ -272,7 +279,7 @@ function typed(arr, x, y, lh, attrs, start) {
   <defs><clipPath id="about-face"><circle cx="150" cy="190" r="92"/></clipPath></defs>
   <circle cx="150" cy="190" r="118" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animateTransform attributeName="transform" type="rotate" from="0 150 190" to="360 150 190" dur="40s" repeatCount="indefinite"/></circle>
   <circle cx="150" cy="190" r="98" fill="${C.surface}" stroke="${C.accent}" stroke-opacity=".6" stroke-width="2"/>
-  <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="52" y="92" width="196" height="196" clip-path="url(#about-face)" preserveAspectRatio="xMidYMin slice"/>
+  <image href="${imgUri(IMGCFG.about.file)}" x="52" y="92" width="196" height="196" clip-path="url(#about-face)" preserveAspectRatio="${imgPar("about")}"/>
   <g transform="translate(150 190)"><circle cx="118" r="7" fill="${C.glow}"/><animateTransform attributeName="transform" type="rotate" from="0 150 190" to="360 150 190" dur="16s" repeatCount="indefinite"/></g>
   ${typed(bio, 310, 82, 27, `class="sans" font-size="16" fill="${C.muted}"`, 0.7)}
   ${statSvg}
@@ -369,14 +376,14 @@ cards.forEach(([title, cat, tag, desc, hi, tech, date, url, shot], i) => {
   const isLink = url.startsWith("http");
   const host = isLink ? url.replace(/^https?:\/\//, "").replace(/\/$/, "").replace(/^www\./, "") : "private project";
   const tw = tag.length * 7 + 22;
-  const single = ["pankhuri", "karmaadhar", "chatverce-new"];
-  const shotFile = single.includes(shot) ? `shots/${shot}.jpg` : `shots/${shot}-${LIGHT ? "light" : "dark"}.jpg`;
+  const cfg = SHOTCFG[shot];
+  const shotFile = typeof cfg === "string" ? cfg : cfg ? cfg[LIGHT ? "light" : "dark"] : `shots/${shot}-${LIGHT ? "light" : "dark"}.jpg`;
   const chips = (y0) => chipRow(28, y0, tech, 534, { fill: hair(0.05), stroke: hair(0.16), color: C.text }).svg;
   const HY = 270 + ds.length * 19 + 14; // highlights row
   const CY = HY + 18; // chips row
   const hiSvg = hi.map((h, k) => { const x = 28 + k * 178; return `<circle cx="${x + 3}" cy="${HY - 4}" r="2.5" fill="${A}"/><text class="mono" x="${x + 12}" y="${HY}" font-size="11" fill="${C.muted}">${esc(h)}</text>`; }).join("");
   const prevY = 40, prevH = 148;
-  const preview = `<image href="data:image/jpeg;base64,${b64(shotFile)}" x="14" y="${prevY}" width="562" height="${prevH}" preserveAspectRatio="xMidYMin slice" clip-path="url(#${id}-pc)"/>`;
+  const preview = `<image href="${imgUri(shotFile)}" x="14" y="${prevY}" width="562" height="${prevH}" preserveAspectRatio="xMidYMin slice" clip-path="url(#${id}-pc)"/>`;
   const body = `
   <defs><linearGradient id="${id}-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.ink}" stop-opacity=".05"/><stop offset="1" stop-color="${C.ink}" stop-opacity="0"/></linearGradient>
   <clipPath id="${id}-pc"><path d="M14 ${prevY} H576 V${prevY + prevH - 12} a12 12 0 0 1 -12 12 H26 a12 12 0 0 1 -12 -12 Z"/></clipPath>
@@ -532,8 +539,8 @@ write(
   <text class="sans" x="56" y="170" font-size="16" fill="${C.muted}">Reach out through any of the links below. I reply fast.</text>
   <defs>${duotone("duo-blue", [0.42, 0.62, 0.9])}<clipPath id="connect-clip"><rect width="1200" height="240" rx="20"/></clipPath><linearGradient id="connect-mf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#fff"/></linearGradient><mask id="connect-fade" maskUnits="userSpaceOnUse" x="880" y="0" width="320" height="240"><rect x="880" y="0" width="320" height="240" fill="url(#connect-mf)"/></mask></defs>
   ${LIGHT
-    ? `<defs><clipPath id="connect-face"><circle cx="1040" cy="120" r="78"/></clipPath></defs><circle cx="1040" cy="120" r="94" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animateTransform attributeName="transform" type="rotate" from="0 1040 120" to="360 1040 120" dur="40s" repeatCount="indefinite"/></circle><circle cx="1040" cy="120" r="82" fill="#000" stroke="${C.accent}" stroke-width="2"/><image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="958" y="38" width="164" height="164" clip-path="url(#connect-face)" preserveAspectRatio="xMidYMin slice"/>`
-    : `<g clip-path="url(#connect-clip)"><image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="880" y="0" width="320" height="400" preserveAspectRatio="xMidYMin slice" filter="url(#duo-blue)" opacity=".7" mask="url(#connect-fade)"/></g>`}`)
+    ? `<defs><clipPath id="connect-face"><circle cx="1040" cy="120" r="78"/></clipPath></defs><circle cx="1040" cy="120" r="94" fill="none" stroke="${C.accent}" stroke-opacity=".35" stroke-dasharray="3 9"><animateTransform attributeName="transform" type="rotate" from="0 1040 120" to="360 1040 120" dur="40s" repeatCount="indefinite"/></circle><circle cx="1040" cy="120" r="82" fill="#000" stroke="${C.accent}" stroke-width="2"/><image href="${imgUri(IMGCFG.connect.file)}" x="958" y="38" width="164" height="164" clip-path="url(#connect-face)" preserveAspectRatio="${imgPar("connect")}"/>`
+    : `<g clip-path="url(#connect-clip)"><image href="${imgUri(IMGCFG.connect.file)}" x="880" y="0" width="320" height="400" preserveAspectRatio="${imgPar("connect")}" filter="url(#duo-blue)" opacity=".7" mask="url(#connect-fade)"/></g>`}`)
 );
 
 /* ---------------------------- ID BADGE CARD -------------------------- */
@@ -631,7 +638,7 @@ write(
     <radialGradient id="idc-halo"><stop stop-color="${C.accent}" stop-opacity="${C.glowA}"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient>
     <radialGradient id="idc-red"><stop stop-color="${C.glow}" stop-opacity="${C.glowA2}"/><stop offset="1" stop-color="${C.glow}" stop-opacity="0"/></radialGradient>
     <filter id="idc-shadow" x="-50%" y="-30%" width="200%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity="${BD.shadow}"/></filter>
-    <image id="idc-img" href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="100" y="238" width="336" height="420" preserveAspectRatio="xMidYMin slice"/>
+    <image id="idc-img" href="${imgUri(IMGCFG.idCard.file)}" x="100" y="238" width="336" height="420" preserveAspectRatio="${imgPar("idCard")}"/>
     ${clips}
     <clipPath id="idc-photo"><rect x="115" y="253" width="306" height="235" rx="12"/></clipPath>
     <clipPath id="idc-badge"><rect x="93" y="191" width="350" height="473" rx="20"/></clipPath>
@@ -782,7 +789,7 @@ write(
   <defs><clipPath id="foot-face"><circle cx="600" cy="62" r="34"/></clipPath></defs>
   <g class="pop"><circle cx="600" cy="62" r="42" fill="none" stroke="${C.accent}" stroke-opacity=".25"/>
   <circle cx="600" cy="62" r="40" fill="none" stroke="${C.accentSoft}" stroke-width="2" stroke-linecap="round" pathLength="100" class="trace" style="animation-duration:5s"/>
-  <image href="data:image/jpeg;base64,${b64("anurag-portrait.jpg")}" x="548" y="24" width="104" height="130" clip-path="url(#foot-face)" preserveAspectRatio="xMidYMin slice"/></g>
+  <image href="${imgUri(IMGCFG.footer.file)}" x="548" y="24" width="104" height="130" clip-path="url(#foot-face)" preserveAspectRatio="${imgPar("footer")}"/></g>
   <text class="sans write" x="600" y="148" font-size="46" font-weight="600" letter-spacing="-1.2" text-anchor="middle" fill="${C.text}" stroke="${C.text}" stroke-width="1">Anurag Kanaujiya</text>
   <path d="M430 168 H770" stroke="${C.glow}" stroke-width="2.5" stroke-linecap="round" fill="none" pathLength="100" class="draw" style="animation-delay:2.4s"/>
   <g class="rise" style="animation-delay:3s"><text class="mono" x="600" y="198" font-size="12" letter-spacing="3" text-anchor="middle" fill="${C.dim}">FAST · ANIMATED · PRODUCTION-GRADE</text></g>
