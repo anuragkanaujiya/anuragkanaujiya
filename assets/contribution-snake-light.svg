@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" width="1200" height="410" role="img" aria-labelledby="hm-title hm-desc">
   <title id="hm-title">GitHub contributions for @anuragkanaujiya</title>
-  <desc id="hm-desc">3678 contributions from 7 Dec 2025 to 11 Dec 2026: 233 active days, longest streak 20 days, busiest day 388 contributions on 15 Oct 2026. Source: GitHub GraphQL API, snapshot 11 Dec 2026.</desc>
+  <desc id="hm-desc">3771 contributions from 7 Dec 2025 to 12 Dec 2026: 236 active days, longest streak 20 days, busiest day 388 contributions on 15 Oct 2026. Source: GitHub GraphQL API, snapshot 12 Dec 2026.</desc>
   <defs>
     <linearGradient id="hm-bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8FAFC"/>
@@ -31,13 +31,13 @@
     <text class="hm-serif" x="54" y="110" font-size="27" font-weight="300" fill="#0F172A">A year of shipping, <tspan font-style="italic" fill="#2563EB">one square</tspan> at a time.</text>
     <g transform="translate(610 58)">
       <text class="hm-mono" font-size="10" letter-spacing="1.8" fill="#2563EB">CONTRIBUTIONS</text>
-      <text class="hm-serif" y="44" font-size="36" font-weight="300" fill="#0F172A">3,678</text>
+      <text class="hm-serif" y="44" font-size="36" font-weight="300" fill="#0F172A">3,771</text>
       <text class="hm-mono" y="64" font-size="9.5" fill="#64748B">Dec 2025 – Dec 2026</text>
     </g>
     <g transform="translate(760 58)">
       <text class="hm-mono" font-size="10" letter-spacing="1.8" fill="#2563EB">ACTIVE DAYS</text>
-      <text class="hm-serif" y="44" font-size="36" font-weight="300" fill="#0F172A">233</text>
-      <text class="hm-mono" y="64" font-size="9.5" fill="#64748B">of 370 days</text>
+      <text class="hm-serif" y="44" font-size="36" font-weight="300" fill="#0F172A">236</text>
+      <text class="hm-mono" y="64" font-size="9.5" fill="#64748B">of 371 days</text>
     </g>
     <g transform="translate(910 58)">
       <text class="hm-mono" font-size="10" letter-spacing="1.8" fill="#2563EB">LONGEST STREAK</text>
@@ -424,11 +424,12 @@
     <rect class="hm-c" style="animation-delay:1.362s" x="1087" y="277" width="15" height="15" rx="3.5" fill="#E2E8F0"><title>0 contributions · 4 Dec 2026</title></rect>
     <rect class="hm-c" style="animation-delay:1.391s" x="1087" y="296" width="15" height="15" rx="3.5" fill="#E2E8F0"><title>0 contributions · 5 Dec 2026</title></rect>
     <rect class="hm-c" style="animation-delay:1.236s" x="1106" y="182" width="15" height="15" rx="3.5" fill="#E2E8F0"><title>0 contributions · 6 Dec 2026</title></rect>
-    <rect class="hm-c" style="animation-delay:1.265s" x="1106" y="201" width="15" height="15" rx="3.5" fill="#E2E8F0"><title>0 contributions · 7 Dec 2026</title></rect>
-    <rect class="hm-c" style="animation-delay:1.294s" x="1106" y="220" width="15" height="15" rx="3.5" fill="#E2E8F0"><title>0 contributions · 8 Dec 2026</title></rect>
-    <rect class="hm-c" style="animation-delay:1.322s" x="1106" y="239" width="15" height="15" rx="3.5" fill="#BFDBFE"><title>3 contributions · 9 Dec 2026</title><animate attributeName="fill" values="#BFDBFE;#E2E8F0" keyTimes="0;0.8447" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
-    <rect class="hm-c" style="animation-delay:1.351s" x="1106" y="258" width="15" height="15" rx="3.5" fill="#BFDBFE"><title>4 contributions · 10 Dec 2026</title><animate attributeName="fill" values="#BFDBFE;#E2E8F0" keyTimes="0;0.8470" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
-    <rect class="hm-c" style="animation-delay:1.380s" x="1106" y="277" width="15" height="15" rx="3.5" fill="#BFDBFE"><title>4 contributions · 11 Dec 2026</title><animate attributeName="fill" values="#BFDBFE;#E2E8F0" keyTimes="0;0.8493" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
+    <rect class="hm-c" style="animation-delay:1.265s" x="1106" y="201" width="15" height="15" rx="3.5" fill="#BFDBFE"><title>3 contributions · 7 Dec 2026</title><animate attributeName="fill" values="#BFDBFE;#E2E8F0" keyTimes="0;0.8402" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
+    <rect class="hm-c" style="animation-delay:1.294s" x="1106" y="220" width="15" height="15" rx="3.5" fill="#BFDBFE"><title>11 contributions · 8 Dec 2026</title><animate attributeName="fill" values="#BFDBFE;#E2E8F0" keyTimes="0;0.8424" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
+    <rect class="hm-c" style="animation-delay:1.322s" x="1106" y="239" width="15" height="15" rx="3.5" fill="#7DB4FA"><title>27 contributions · 9 Dec 2026</title><animate attributeName="fill" values="#7DB4FA;#E2E8F0" keyTimes="0;0.8447" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
+    <rect class="hm-c" style="animation-delay:1.351s" x="1106" y="258" width="15" height="15" rx="3.5" fill="#7DB4FA"><title>23 contributions · 10 Dec 2026</title><animate attributeName="fill" values="#7DB4FA;#E2E8F0" keyTimes="0;0.8470" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
+    <rect class="hm-c" style="animation-delay:1.380s" x="1106" y="277" width="15" height="15" rx="3.5" fill="#7DB4FA"><title>39 contributions · 11 Dec 2026</title><animate attributeName="fill" values="#7DB4FA;#E2E8F0" keyTimes="0;0.8493" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
+    <rect class="hm-c" style="animation-delay:1.409s" x="1106" y="296" width="15" height="15" rx="3.5" fill="#BFDBFE"><title>1 contribution · 12 Dec 2026</title><animate attributeName="fill" values="#BFDBFE;#E2E8F0" keyTimes="0;0.8516" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
   </g>
 
   <g class="hm-motion">
@@ -485,7 +486,7 @@
     </g>
 
   <g class="hm-fade">
-    <text class="hm-mono" x="56" y="382" font-size="10.5" fill="#64748B">Source: public GitHub contribution calendar for @anuragkanaujiya · snapshot 11 Dec 2026 · refreshed daily</text>
+    <text class="hm-mono" x="56" y="382" font-size="10.5" fill="#64748B">Source: public GitHub contribution calendar for @anuragkanaujiya · snapshot 12 Dec 2026 · refreshed daily</text>
     <text class="hm-mono" x="984" y="382" font-size="10.5" fill="#64748B">Less</text>
     <rect x="1020" y="372" width="12" height="12" rx="3" fill="#E2E8F0"/><rect x="1038" y="372" width="12" height="12" rx="3" fill="#BFDBFE"/><rect x="1056" y="372" width="12" height="12" rx="3" fill="#7DB4FA"/><rect x="1074" y="372" width="12" height="12" rx="3" fill="#3B8CF5"/><rect x="1092" y="372" width="12" height="12" rx="3" fill="#0070F3"/>
     <text class="hm-mono" x="1114" y="382" font-size="10.5" fill="#64748B">More</text>
