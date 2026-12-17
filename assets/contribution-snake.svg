@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" width="1200" height="410" role="img" aria-labelledby="hm-title hm-desc">
   <title id="hm-title">GitHub contributions for @anuragkanaujiya</title>
-  <desc id="hm-desc">3776 contributions from 14 Dec 2025 to 17 Dec 2026: 234 active days, longest streak 20 days, busiest day 388 contributions on 15 Oct 2026. Source: GitHub GraphQL API, snapshot 17 Dec 2026.</desc>
+  <desc id="hm-desc">3785 contributions from 14 Dec 2025 to 17 Dec 2026: 235 active days, longest streak 20 days, busiest day 388 contributions on 15 Oct 2026. Source: GitHub GraphQL API, snapshot 17 Dec 2026.</desc>
   <defs>
     <linearGradient id="hm-bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0A0A0B"/><stop offset="1" stop-color="#000000"/>
@@ -31,12 +31,12 @@
     <text class="hm-serif" x="54" y="110" font-size="27" font-weight="300" fill="#FFFFFF">A year of shipping, <tspan font-style="italic" fill="#4DA6FF">one square</tspan> at a time.</text>
     <g transform="translate(610 58)">
       <text class="hm-mono" font-size="10" letter-spacing="1.8" fill="#4DA6FF">CONTRIBUTIONS</text>
-      <text class="hm-serif" y="44" font-size="36" font-weight="300" fill="#FFFFFF">3,776</text>
+      <text class="hm-serif" y="44" font-size="36" font-weight="300" fill="#FFFFFF">3,785</text>
       <text class="hm-mono" y="64" font-size="9.5" fill="#A1A1A6">Dec 2025 – Dec 2026</text>
     </g>
     <g transform="translate(760 58)">
       <text class="hm-mono" font-size="10" letter-spacing="1.8" fill="#4DA6FF">ACTIVE DAYS</text>
-      <text class="hm-serif" y="44" font-size="36" font-weight="300" fill="#FFFFFF">234</text>
+      <text class="hm-serif" y="44" font-size="36" font-weight="300" fill="#FFFFFF">235</text>
       <text class="hm-mono" y="64" font-size="9.5" fill="#A1A1A6">of 369 days</text>
     </g>
     <g transform="translate(910 58)">
@@ -425,9 +425,9 @@
     <rect class="hm-c" style="animation-delay:1.391s" x="1087" y="296" width="15" height="15" rx="3.5" fill="#003380"><title>1 contribution · 12 Dec 2026</title><animate attributeName="fill" values="#003380;#161618" keyTimes="0;0.8218" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
     <rect class="hm-c" style="animation-delay:1.236s" x="1106" y="182" width="15" height="15" rx="3.5" fill="#161618"><title>0 contributions · 13 Dec 2026</title></rect>
     <rect class="hm-c" style="animation-delay:1.265s" x="1106" y="201" width="15" height="15" rx="3.5" fill="#003380"><title>12 contributions · 14 Dec 2026</title><animate attributeName="fill" values="#003380;#161618" keyTimes="0;0.8402" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
-    <rect class="hm-c" style="animation-delay:1.294s" x="1106" y="220" width="15" height="15" rx="3.5" fill="#003380"><title>19 contributions · 15 Dec 2026</title><animate attributeName="fill" values="#003380;#161618" keyTimes="0;0.8424" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
-    <rect class="hm-c" style="animation-delay:1.322s" x="1106" y="239" width="15" height="15" rx="3.5" fill="#003380"><title>1 contribution · 16 Dec 2026</title><animate attributeName="fill" values="#003380;#161618" keyTimes="0;0.8447" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
-    <rect class="hm-c" style="animation-delay:1.351s" x="1106" y="258" width="15" height="15" rx="3.5" fill="#161618"><title>0 contributions · 17 Dec 2026</title></rect>
+    <rect class="hm-c" style="animation-delay:1.294s" x="1106" y="220" width="15" height="15" rx="3.5" fill="#003380"><title>21 contributions · 15 Dec 2026</title><animate attributeName="fill" values="#003380;#161618" keyTimes="0;0.8424" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
+    <rect class="hm-c" style="animation-delay:1.322s" x="1106" y="239" width="15" height="15" rx="3.5" fill="#003380"><title>4 contributions · 16 Dec 2026</title><animate attributeName="fill" values="#003380;#161618" keyTimes="0;0.8447" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
+    <rect class="hm-c" style="animation-delay:1.351s" x="1106" y="258" width="15" height="15" rx="3.5" fill="#003380"><title>4 contributions · 17 Dec 2026</title><animate attributeName="fill" values="#003380;#161618" keyTimes="0;0.8470" calcMode="discrete" dur="23.96s" begin="2.4s" repeatCount="indefinite"/></rect>
   </g>
 
   <g class="hm-motion">
